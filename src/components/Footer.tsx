@@ -146,6 +146,18 @@ export function Footer() {
           <p>
             © {year} {site.name}. {t.footer.rights}
           </p>
+          <p>
+            Crafted &amp; conceived by{" "}
+            <a
+              href="https://minmurasu.digital/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-sky transition-colors hover:text-cyan"
+            >
+              Minmurasu Digital
+            </a>{" "}
+            with AI
+          </p>
           <p>Saibaba Colony · K. K. Pudur · Coimbatore</p>
         </div>
       </div>

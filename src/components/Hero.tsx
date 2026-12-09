@@ -1,14 +1,14 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import Image from "next/image";
-import { ChevronDown, Star } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useLanguage } from "@/components/LanguageContext";
+import { StudioStatusBadge } from "@/components/StudioStatusBadge";
 import { heroSlides } from "@/content/portfolio";
 import { site } from "@/content/site";
 import { EDITORIAL_EASE } from "@/lib/motion";
-import { useLanguage } from "@/components/LanguageContext";
-import { StudioStatusBadge } from "@/components/StudioStatusBadge";
+import { ChevronDown, Star } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import Image from "next/image";
+import { useEffect, useState } from "react";
 
 const SLIDE_INTERVAL_MS = 6000;
 
@@ -64,9 +64,9 @@ export function Hero() {
           </motion.div>
         </AnimatePresence>
 
-        {/* Bottom-heavy editorial scrim for guaranteed text contrast */}
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/92 via-midnight/58 to-ink/45" />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/65 via-transparent to-transparent" />
+        {/* Lighter bottom-left editorial scrim so hero photographs shine clearly */}
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-midnight/20 to-ink/15" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/45 via-ink/10 to-transparent" />
       </div>
 
       {/* Foreground content */}
@@ -107,7 +107,7 @@ export function Hero() {
           />
 
           <h1
-            className="font-serif font-medium tracking-[-0.02em] text-white"
+            className="font-serif font-medium tracking-[-0.02em] text-white drop-shadow-[0_2px_14px_rgba(11,15,23,0.55)]"
             style={{
               fontSize: "clamp(2.5rem, 6vw, 5rem)",
               lineHeight: 1.05,
@@ -116,7 +116,7 @@ export function Hero() {
             {t.hero.h1}
           </h1>
 
-          <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-pearl/90 sm:text-lg">
+          <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-pearl/95 drop-shadow-[0_1px_10px_rgba(11,15,23,0.55)] sm:text-lg">
             {t.hero.sub}
           </p>
 
