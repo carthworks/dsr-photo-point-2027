@@ -48,8 +48,10 @@ export default function PrivacyPage() {
             <p className="mt-2">
               This website does not require an account or login. When you fill in the
               booking enquiry form (name, Indian mobile number, shoot type, optional event
-              date, deliverables, and notes), those details are formatted directly on your
-              device so you can send them to us via WhatsApp (<code>wa.me</code>). We do
+              date, deliverables, and notes), those details—along with basic enquiry
+              context (current date/time, approximate city/IP, language, device, and page
+              source) shown in your live message preview—are formatted on your device so
+              you can review and send them to us via WhatsApp (<code>wa.me</code>). We do
               not sell, rent, or trade your contact details to third parties.
             </p>
           </section>

@@ -136,4 +136,44 @@ describe("Services -> Booking integration & form UX", () => {
       screen.getByRole("button", { name: "Printed luxury album" })
     ).toBeInTheDocument();
   });
+
+  it("includes date/time, IP, city, language, device, and referrer in Send via WhatsApp message", async () => {
+    const user = userEvent.setup();
+    const openSpy = vi.spyOn(window, "open").mockImplementation(() => null);
+
+    render(
+      <ToastProvider>
+        <BookingProvider>
+          <Booking
+            clientContext={{
+              ip: "49.205.12.34",
+              city: "Coimbatore",
+              region: "TN",
+              country: "IN",
+              referrer: "instagram.com",
+            }}
+          />
+        </BookingProvider>
+      </ToastProvider>
+    );
+
+    await user.type(screen.getByLabelText(/your name/i), "Vikram");
+    await user.type(screen.getByLabelText(/mobile number/i), "9843619091");
+    await user.click(screen.getByRole("button", { name: "Candid" }));
+    await user.click(screen.getByRole("button", { name: /send via whatsapp/i }));
+
+    expect(openSpy).toHaveBeenCalledTimes(1);
+    const calledUrl = String(openSpy.mock.calls[0][0]);
+    const decoded = decodeURIComponent(calledUrl.split("?text=")[1]);
+
+    expect(decoded).toContain("*Enquiry Info:*");
+    expect(decoded).toContain("• Sent:");
+    expect(decoded).toContain("IST");
+    expect(decoded).toContain("• Location: Coimbatore, TN, IN");
+    expect(decoded).toContain("• IP: 49.205.12.34");
+    expect(decoded).toContain("• Language: English");
+    expect(decoded).toContain("• Referrer: instagram.com");
+
+    openSpy.mockRestore();
+  });
 });

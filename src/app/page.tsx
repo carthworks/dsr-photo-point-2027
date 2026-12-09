@@ -1,4 +1,5 @@
 import React from "react";
+import { headers } from "next/headers";
 import { LanguageProvider } from "@/components/LanguageContext";
 import { ToastProvider } from "@/components/ToastContext";
 import { BookingProvider } from "@/components/BookingContext";
@@ -13,8 +14,11 @@ import { Booking } from "@/components/Booking";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { ScrollProgressRail } from "@/components/ScrollProgressRail";
+import { extractClientContext } from "@/lib/clientContext";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const clientContext = extractClientContext(await headers());
+
   return (
     <LanguageProvider>
       <ToastProvider>
@@ -28,7 +32,7 @@ export default function HomePage() {
             <Services />
             <About />
             <Testimonials />
-            <Booking />
+            <Booking clientContext={clientContext} />
           </main>
           <Footer />
           <WhatsAppFab />

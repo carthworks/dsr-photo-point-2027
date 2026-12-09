@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import {
   Check,
@@ -27,12 +27,16 @@ import {
   buildWhatsAppUrl,
   DELIVERABLES,
   DURATIONS,
+  formatCurrentDateTimeIST,
+  formatLocationLabel,
   openWhatsAppSafely,
   SHOOT_TYPES,
   type Deliverable,
+  type InquiryMeta,
   type InquiryPayload,
   type ShootDuration,
 } from "@/lib/whatsapp";
+import type { ServerClientContext } from "@/lib/clientContext";
 import {
   getTodayIsoDate,
   hasErrors,
@@ -59,10 +63,61 @@ async function submitInquiry(data: InquiryPayload): Promise<{ ok: boolean }> {
   return { ok: true };
 }
 
-export function Booking() {
+interface ClientMetaSnapshot {
+  previewDate: string;
+  device: string;
+  timezone?: string;
+  source: string;
+}
+
+const emptySubscribe = () => () => {};
+const SERVER_META_SNAPSHOT: ClientMetaSnapshot | null = null;
+let cachedClientMeta: ClientMetaSnapshot | null = null;
+
+function getClientMetaSnapshot(): ClientMetaSnapshot | null {
+  if (typeof window === "undefined") return null;
+  if (cachedClientMeta) return cachedClientMeta;
+
+  const isMobile =
+    typeof navigator !== "undefined" &&
+    (/Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+      window.innerWidth < 768);
+
+  let timezone: string | undefined;
+  try {
+    timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || undefined;
+  } catch {
+    timezone = undefined;
+  }
+
+  const source = `${window.location.origin}${window.location.pathname}${window.location.search}`;
+
+  cachedClientMeta = {
+    previewDate: formatCurrentDateTimeIST(new Date()),
+    device: isMobile ? "Mobile" : "Desktop",
+    timezone,
+    source,
+  };
+  return cachedClientMeta;
+}
+
+function getServerMetaSnapshot(): ClientMetaSnapshot | null {
+  return SERVER_META_SNAPSHOT;
+}
+
+export function Booking({
+  clientContext,
+}: {
+  clientContext?: ServerClientContext;
+}) {
   const { selectedTypes, setSelectedTypes, toggleShootType } = useBooking();
   const { locale, t } = useLanguage();
   const { showToast } = useToast();
+  const clientMeta = useSyncExternalStore(
+    emptySubscribe,
+    getClientMetaSnapshot,
+    getServerMetaSnapshot
+  );
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -84,6 +139,25 @@ export function Booking() {
 
   const todayIso = useMemo(() => getTodayIsoDate(), []);
 
+  const buildEnquiryMeta = (liveTimestamp?: string): InquiryMeta => {
+    const location = formatLocationLabel(
+      clientContext?.city,
+      clientContext?.region,
+      clientContext?.country
+    );
+
+    return {
+      submittedAt: liveTimestamp ?? clientMeta?.previewDate,
+      location: location || undefined,
+      ip: clientContext?.ip,
+      language: locale === "ta" ? "Tamil (தமிழ்)" : "English",
+      device: clientMeta?.device,
+      timezone: clientMeta?.timezone,
+      source: clientMeta?.source,
+      referrer: clientContext?.referrer,
+    };
+  };
+
   const currentPayload: InquiryPayload = {
     name,
     phone: normalizeIndianPhone(phone),
@@ -100,12 +174,21 @@ export function Booking() {
     name: name.trim() || "Your Name",
     phone: normalizeIndianPhone(phone) || "98XXXXXXXX",
     shootTypes: selectedTypes.length > 0 ? selectedTypes : ["Wedding"],
+    meta: buildEnquiryMeta(),
   });
 
   const handleCopyMessage = async () => {
+    const freshMessage = buildWhatsAppMessage({
+      ...currentPayload,
+      name: name.trim() || "Your Name",
+      phone: normalizeIndianPhone(phone) || "98XXXXXXXX",
+      shootTypes: selectedTypes.length > 0 ? selectedTypes : ["Wedding"],
+      meta: buildEnquiryMeta(formatCurrentDateTimeIST(new Date())),
+    });
+
     try {
       if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(livePreviewMessage);
+        await navigator.clipboard.writeText(freshMessage);
       }
       setCopied(true);
       triggerHaptic(10);
@@ -165,7 +248,11 @@ export function Booking() {
   const handleSendWhatsApp = () => {
     if (honeypot.trim() !== "") return;
     if (!validateAllAndFocus()) return;
-    const url = buildWhatsAppUrl(currentPayload);
+    const payloadWithMeta: InquiryPayload = {
+      ...currentPayload,
+      meta: buildEnquiryMeta(formatCurrentDateTimeIST(new Date())),
+    };
+    const url = buildWhatsAppUrl(payloadWithMeta);
     setLastWhatsAppUrl(url);
     triggerHaptic([12, 30, 12]);
     trackEvent("whatsapp_click", {
@@ -191,11 +278,16 @@ export function Booking() {
     }
     if (!validateAllAndFocus()) return;
 
+    const payloadWithMeta: InquiryPayload = {
+      ...currentPayload,
+      meta: buildEnquiryMeta(formatCurrentDateTimeIST(new Date())),
+    };
+
     setIsSubmitting(true);
     try {
-      const result = await submitInquiry(currentPayload);
+      const result = await submitInquiry(payloadWithMeta);
       if (result.ok) {
-        const waUrl = buildWhatsAppUrl(currentPayload);
+        const waUrl = buildWhatsAppUrl(payloadWithMeta);
         setLastWhatsAppUrl(waUrl);
         trackEvent("inquiry_submit", {
           shoot_types: selectedTypes.join(","),
@@ -702,7 +794,7 @@ export function Booking() {
                           )}
                         </button>
                       </div>
-                      <pre className="mt-1.5 max-h-20 overflow-y-auto whitespace-pre-wrap font-sans text-xs leading-snug text-espresso/85">
+                      <pre className="mt-1.5 max-h-32 overflow-y-auto whitespace-pre-wrap font-sans text-xs leading-snug text-espresso/85">
                         {livePreviewMessage}
                       </pre>
                     </div>

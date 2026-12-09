@@ -2,6 +2,8 @@ import { describe, expect, it, vi } from "vitest";
 import {
   buildWhatsAppMessage,
   buildWhatsAppUrl,
+  formatCurrentDateTimeIST,
+  formatLocationLabel,
   openWhatsAppSafely,
   sanitizeText,
 } from "@/lib/whatsapp";
@@ -83,5 +85,51 @@ describe("WhatsApp message builder & security", () => {
       "noopener,noreferrer"
     );
     openSpy.mockRestore();
+  });
+
+  it("formats IST timestamp and location labels cleanly", () => {
+    const ist = formatCurrentDateTimeIST(new Date("2026-12-09T18:50:00Z"));
+    expect(ist).toContain("Dec 2026");
+    expect(ist).toContain("IST");
+
+    expect(formatLocationLabel("Coimbatore", "TN", "IN")).toBe(
+      "Coimbatore, TN, IN"
+    );
+    expect(formatLocationLabel("Coimbatore", undefined, "IN")).toBe(
+      "Coimbatore, IN"
+    );
+  });
+
+  it("appends Enquiry Info block when meta is provided and encodes it in wa.me URL", () => {
+    const payload = {
+      name: "Ananya",
+      phone: "9843619091",
+      shootTypes: ["Wedding" as const],
+      meta: {
+        submittedAt: "10 Dec 2026, 12:20 AM IST",
+        location: "Coimbatore, TN, IN",
+        ip: "49.205.12.34",
+        language: "English",
+        device: "Mobile",
+        timezone: "Asia/Kolkata",
+        source: "https://dsr-liart.vercel.app/?utm_source=ig",
+        referrer: "instagram.com",
+      },
+    };
+
+    const msg = buildWhatsAppMessage(payload);
+    expect(msg).toContain("*Enquiry Info:*");
+    expect(msg).toContain("• Sent: 10 Dec 2026, 12:20 AM IST");
+    expect(msg).toContain("• Location: Coimbatore, TN, IN");
+    expect(msg).toContain("• IP: 49.205.12.34");
+    expect(msg).toContain("• Language: English · Device: Mobile");
+    expect(msg).toContain("• Timezone: Asia/Kolkata");
+    expect(msg).toContain("• Source: https://dsr-liart.vercel.app/?utm_source=ig");
+    expect(msg).toContain("• Referrer: instagram.com");
+
+    const url = buildWhatsAppUrl(payload);
+    const decoded = decodeURIComponent(url.split("?text=")[1]);
+    expect(decoded).toContain("• Location: Coimbatore, TN, IN");
+    expect(decoded).toContain("• IP: 49.205.12.34");
   });
 });

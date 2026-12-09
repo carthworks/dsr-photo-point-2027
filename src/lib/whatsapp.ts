@@ -26,6 +26,17 @@ export const DELIVERABLES = [
 ] as const;
 export type Deliverable = (typeof DELIVERABLES)[number];
 
+export interface InquiryMeta {
+  submittedAt?: string;
+  ip?: string;
+  location?: string;
+  language?: string;
+  device?: string;
+  timezone?: string;
+  source?: string;
+  referrer?: string;
+}
+
 export interface InquiryPayload {
   name: string;
   phone: string;
@@ -35,6 +46,7 @@ export interface InquiryPayload {
   duration?: ShootDuration | "";
   deliverables?: Deliverable[];
   message?: string;
+  meta?: InquiryMeta;
 }
 
 /**
@@ -85,6 +97,69 @@ function formatReadableDate(isoDate: string): string {
 }
 
 /**
+ * Formats a timestamp in IST (Asia/Kolkata), e.g. "10 Dec 2026, 12:20 AM IST".
+ */
+export function formatCurrentDateTimeIST(date: Date = new Date()): string {
+  const formatted = new Intl.DateTimeFormat("en-IN", {
+    timeZone: "Asia/Kolkata",
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  })
+    .format(date)
+    .replace(/\b(am|pm)\b/gi, (m) => m.toUpperCase());
+
+  return `${formatted} IST`;
+}
+
+/**
+ * Joins non-empty location parts (city, region, country) cleanly.
+ */
+export function formatLocationLabel(
+  city?: string,
+  region?: string,
+  country?: string
+): string {
+  return [city, region, country]
+    .map((part) => (part ? sanitizeText(part, 64) : ""))
+    .filter(Boolean)
+    .join(", ");
+}
+
+function buildMetaLines(meta?: InquiryMeta): string[] {
+  if (!meta) return [];
+
+  const lines: string[] = [];
+  const submittedAt = meta.submittedAt ? sanitizeText(meta.submittedAt, 80) : "";
+  const location = meta.location ? sanitizeText(meta.location, 120) : "";
+  const ip = meta.ip ? sanitizeText(meta.ip, 45) : "";
+  const language = meta.language ? sanitizeText(meta.language, 40) : "";
+  const device = meta.device ? sanitizeText(meta.device, 30) : "";
+  const timezone = meta.timezone ? sanitizeText(meta.timezone, 60) : "";
+  const source = meta.source ? sanitizeText(meta.source, 200) : "";
+  const referrer = meta.referrer ? sanitizeText(meta.referrer, 100) : "";
+
+  if (submittedAt) lines.push(`• Sent: ${submittedAt}`);
+  if (location) lines.push(`• Location: ${location}`);
+  if (ip) lines.push(`• IP: ${ip}`);
+  if (language && device) {
+    lines.push(`• Language: ${language} · Device: ${device}`);
+  } else if (language) {
+    lines.push(`• Language: ${language}`);
+  } else if (device) {
+    lines.push(`• Device: ${device}`);
+  }
+  if (timezone) lines.push(`• Timezone: ${timezone}`);
+  if (source) lines.push(`• Source: ${source}`);
+  if (referrer) lines.push(`• Referrer: ${referrer}`);
+
+  return lines;
+}
+
+/**
  * Formats the inquiry into a clean, WhatsApp-native message with bold labels,
  * readable dates, spaced phone numbers, and empty optional lines omitted.
  */
@@ -126,6 +201,11 @@ export function buildWhatsAppMessage(data: InquiryPayload): string {
 
   if (cleanMessage) {
     sections.push(`*Notes:*\n${cleanMessage}`);
+  }
+
+  const metaLines = buildMetaLines(data.meta);
+  if (metaLines.length > 0) {
+    sections.push(`---\n*Enquiry Info:*\n${metaLines.join("\n")}`);
   }
 
   return sections.join("\n\n");
