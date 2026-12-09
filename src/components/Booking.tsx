@@ -867,99 +867,114 @@ export function Booking({
           </div>
 
           {/* Studio Details (order-2 on mobile, order-1 left on desktop) */}
-          <div className="order-2 flex flex-col justify-between gap-6 lg:order-1 lg:col-span-5">
-            <div className="rounded-2xl border border-espresso/12 bg-white p-6 sm:p-7">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-serif text-2xl font-medium text-espresso">
-                  {t.booking.visitStudio}
-                </h3>
-                <StudioStatusBadge variant="light" showDetail={false} />
-              </div>
-              <p className="mt-1 text-sm text-espresso/65">
-                {site.name} ({site.alternateName})
-              </p>
-
-              <dl className="mt-6 space-y-5 text-sm">
-                <div className="flex items-start gap-3.5">
-                  <MapPin
-                    className="mt-0.5 h-5 w-5 shrink-0 text-royal"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <dt className="font-semibold text-espresso">Address</dt>
-                    <dd className="mt-1 leading-relaxed text-espresso/80">
-                      {formatFullAddress()}
-                    </dd>
-                    <a
-                      href={site.links.googleMaps}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-2 inline-flex min-h-10 items-center gap-1.5 font-semibold text-royal hover:text-brand"
-                    >
-                      <span>Get Directions</span>
-                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                    </a>
-                  </div>
+          <div className="order-2 flex flex-col justify-between gap-5 lg:order-1 lg:col-span-5">
+            <div className="surface-midnight relative overflow-hidden rounded-2xl border border-navy/80 bg-gradient-to-br from-midnight via-midnight to-navy p-6 text-pearl shadow-lg sm:p-7">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-24 -right-24 h-56 w-56 rounded-full bg-sky/12 blur-3xl"
+              />
+              <div className="relative">
+                <div
+                  aria-hidden="true"
+                  className="dsr-accent-line mb-4 h-1 w-14 rounded-full"
+                />
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-serif text-2xl font-medium text-white">
+                    {t.booking.visitStudio}
+                  </h3>
+                  <StudioStatusBadge variant="dark" showDetail={false} />
                 </div>
+                <p className="mt-1 text-sm text-pearl/70">
+                  {site.name} ({site.alternateName})
+                </p>
 
-                <div className="flex items-start gap-3.5">
-                  <Clock
-                    className="mt-0.5 h-5 w-5 shrink-0 text-royal"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <dt className="font-semibold text-espresso">Hours</dt>
-                    <dd className="mt-1 text-espresso/80">{site.hours}</dd>
-                    <dd className="text-xs text-espresso/65">Sunday closed</dd>
+                <dl className="mt-6 space-y-5 text-sm">
+                  <div className="flex items-start gap-3.5">
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/12 bg-white/5 text-sky">
+                      <MapPin className="h-4.5 w-4.5" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <dt className="text-xs font-semibold tracking-[0.14em] uppercase text-sky">
+                        {t.booking.addressLabel}
+                      </dt>
+                      <dd className="mt-1 leading-relaxed text-pearl/90">
+                        {formatFullAddress()}
+                      </dd>
+                      <a
+                        href={site.links.googleMaps}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-2 inline-flex min-h-9 items-center gap-1.5 text-xs font-semibold text-cyan transition-colors hover:text-white"
+                      >
+                        <span>{t.booking.getDirections}</span>
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
+                    </div>
                   </div>
-                </div>
 
-                <div className="flex items-start gap-3.5">
-                  <Phone
-                    className="mt-0.5 h-5 w-5 shrink-0 text-royal"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <dt className="font-semibold text-espresso">Phone</dt>
-                    <dd className="mt-1 flex flex-col gap-1">
-                      {site.phones.map((ph) => (
-                        <a
-                          key={ph}
-                          href={phoneToTelHref(ph)}
-                          className="inline-flex min-h-9 items-center font-medium text-espresso hover:text-royal"
-                        >
-                          {ph}
-                        </a>
-                      ))}
-                    </dd>
+                  <div className="flex items-start gap-3.5">
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/12 bg-white/5 text-sky">
+                      <Clock className="h-4.5 w-4.5" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <dt className="text-xs font-semibold tracking-[0.14em] uppercase text-sky">
+                        {t.booking.hoursLabel}
+                      </dt>
+                      <dd className="mt-1 text-pearl/90">{site.hours}</dd>
+                      <dd className="text-xs text-pearl/65">
+                        {t.booking.sundayClosed}
+                      </dd>
+                    </div>
                   </div>
-                </div>
-              </dl>
 
-              <div className="mt-6 flex flex-wrap gap-3 border-t border-espresso/10 pt-5">
-                <a
-                  href={buildWhatsAppUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-espresso/15 px-4 text-sm font-semibold text-espresso transition-colors hover:border-brand hover:text-royal"
-                >
-                  <WhatsAppIcon size={16} className="text-emerald-700" />
-                  <span>WhatsApp</span>
-                </a>
-                <a
-                  href={site.links.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-espresso/15 px-4 text-sm font-semibold text-espresso transition-colors hover:border-brand hover:text-royal"
-                >
-                  <InstagramIcon size={16} className="text-royal" />
-                  <span>Instagram</span>
-                </a>
+                  <div className="flex items-start gap-3.5">
+                    <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/12 bg-white/5 text-sky">
+                      <Phone className="h-4.5 w-4.5" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <dt className="text-xs font-semibold tracking-[0.14em] uppercase text-sky">
+                        {t.booking.phoneTitle}
+                      </dt>
+                      <dd className="mt-1 flex flex-col gap-1">
+                        {site.phones.map((ph) => (
+                          <a
+                            key={ph}
+                            href={phoneToTelHref(ph)}
+                            className="inline-flex min-h-9 items-center font-medium text-white transition-colors hover:text-cyan"
+                          >
+                            {ph}
+                          </a>
+                        ))}
+                      </dd>
+                    </div>
+                  </div>
+                </dl>
+
+                <div className="mt-6 flex flex-wrap gap-3 border-t border-white/12 pt-5">
+                  <a
+                    href={buildWhatsAppUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-whatsapp px-5 text-sm font-bold text-ink shadow-sm transition-opacity hover:opacity-95"
+                  >
+                    <WhatsAppIcon size={16} />
+                    <span>WhatsApp</span>
+                  </a>
+                  <a
+                    href={site.links.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 bg-white/5 px-5 text-sm font-semibold text-pearl transition-colors hover:border-cyan hover:text-cyan"
+                  >
+                    <InstagramIcon size={16} className="text-sky" />
+                    <span>Instagram</span>
+                  </a>
+                </div>
               </div>
             </div>
 
             {/* Click-to-load hardened Google Maps facade */}
-            <div className="overflow-hidden rounded-2xl border border-espresso/12 bg-white shadow-xs">
+            <div className="surface-midnight overflow-hidden rounded-2xl border border-navy/80 bg-gradient-to-br from-midnight to-[#122447] text-pearl shadow-md">
               {mapLoaded ? (
                 <iframe
                   src={site.mapEmbedUrl}
@@ -967,19 +982,19 @@ export function Booking({
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   sandbox="allow-scripts allow-same-origin allow-popups"
-                  className="h-44 w-full border-0 lg:h-48"
+                  className="h-48 w-full border-0 lg:h-52"
                 />
               ) : (
-                <div className="flex flex-col justify-between gap-3 bg-midnight/[0.03] p-5">
+                <div className="flex flex-col justify-between gap-4 p-5 sm:p-6">
                   <div className="flex items-start gap-3">
-                    <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-royal">
+                    <div className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan/30 bg-brand/25 text-cyan">
                       <MapPin className="h-5 w-5" aria-hidden="true" />
                     </div>
                     <div>
-                      <p className="font-serif text-base font-medium text-espresso">
+                      <p className="font-serif text-base font-medium text-white">
                         Saibaba Colony · K. K. Pudur, Coimbatore
                       </p>
-                      <p className="mt-0.5 text-xs leading-relaxed text-espresso/75">
+                      <p className="mt-0.5 text-xs leading-relaxed text-pearl/75">
                         {formatFullAddress()}
                       </p>
                     </div>
@@ -988,7 +1003,7 @@ export function Booking({
                     <button
                       type="button"
                       onClick={() => setMapLoaded(true)}
-                      className="btn-brand inline-flex min-h-10 items-center justify-center gap-2 rounded-full px-4 text-xs font-semibold"
+                      className="btn-brand inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-full px-4 text-xs font-semibold"
                     >
                       <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Load Interactive Map</span>
@@ -997,7 +1012,7 @@ export function Booking({
                       href={site.links.googleMaps}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border border-espresso/20 px-4 text-xs font-semibold text-espresso transition-colors hover:border-brand hover:text-royal"
+                      className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-4 text-xs font-semibold text-pearl transition-colors hover:border-cyan hover:text-cyan"
                     >
                       <span>Open in Google Maps</span>
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
