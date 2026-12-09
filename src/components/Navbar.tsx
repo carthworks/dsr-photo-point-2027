@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { Home, Menu, Phone, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { site, phoneToTelHref } from "@/content/site";
@@ -9,6 +8,7 @@ import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { trackEvent } from "@/lib/analytics";
 import { useLanguage } from "@/components/LanguageContext";
 import { WhatsAppIcon } from "@/components/ui/BrandIcons";
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import logoDark from "../../public/images/logo-dark.webp";
 import logoLight from "../../public/images/logo-light.webp";
 
@@ -132,10 +132,10 @@ export function Navbar() {
             aria-label={`${site.name} — Back to top`}
             className="flex items-center rounded-md py-1"
           >
-            <Image
+            <OptimizedImage
               src={scrolled ? logoLight : logoDark}
               alt={site.name}
-              priority
+              loading="eager"
               className="h-10 w-auto object-contain md:h-12"
               sizes="(max-width: 768px) 120px, 145px"
             />
@@ -271,7 +271,7 @@ export function Navbar() {
             className="surface-midnight fixed inset-0 z-50 flex flex-col justify-between overflow-y-auto bg-midnight px-6 py-6 text-pearl"
           >
             <div className="flex items-center justify-between border-b border-navy pb-5">
-              <Image
+              <OptimizedImage
                 src={logoDark}
                 alt={site.name}
                 className="h-10 w-auto object-contain"

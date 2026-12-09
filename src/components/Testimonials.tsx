@@ -2,10 +2,9 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, ExternalLink, Star } from "lucide-react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
 import { site } from "@/content/site";
 import { testimonials } from "@/content/testimonials";
-import { EDITORIAL_EASE, fadeUp, VIEWPORT_ONCE } from "@/lib/motion";
 import { useLanguage } from "@/components/LanguageContext";
 
 const AUTO_ADVANCE_MS = 6500;
@@ -57,13 +56,7 @@ export function Testimonials() {
       className="surface-midnight border-t border-gold/25 bg-midnight py-20 text-pearl sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_ONCE}
-          className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end"
-        >
+        <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
           <div>
             <p className="text-xs font-semibold tracking-[0.2em] uppercase text-sky">
               {t.reviews.eyebrow}
@@ -112,7 +105,7 @@ export function Testimonials() {
               </p>
             </div>
           </a>
-        </motion.div>
+        </div>
 
         {/* Accessible carousel */}
         <div
@@ -169,38 +162,32 @@ export function Testimonials() {
 
           {/* Mobile & tablet single active slide */}
           <div className="lg:hidden" aria-live="polite">
-            <AnimatePresence mode="wait">
-              <motion.article
-                key={current.id}
-                initial={prefersReducedMotion ? false : { opacity: 0, x: 18 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={prefersReducedMotion ? undefined : { opacity: 0, x: -18 }}
-                transition={{ duration: 0.3, ease: EDITORIAL_EASE }}
-                className="rounded-2xl border border-sky/50 bg-navy/35 p-7"
-              >
-                <div className="mb-4 h-0.5 w-10 bg-gold/60" aria-hidden="true" />
-                <h3 className="font-serif text-2xl font-medium text-white">
-                  {current.theme}
-                </h3>
-                {current.quote ? (
-                  <>
-                    <p className="mt-3 text-base leading-relaxed text-pearl/85">
-                      &ldquo;{current.quote}&rdquo;
-                    </p>
-                    {current.name && (
-                      <p className="mt-4 text-sm font-semibold text-sky">
-                        {current.name}
-                        {current.event ? ` · ${current.event}` : ""}
-                      </p>
-                    )}
-                  </>
-                ) : (
-                  <p className="mt-3 text-base leading-relaxed text-pearl/80">
-                    {current.summary}
+            <article
+              key={current.id}
+              className="rounded-2xl border border-sky/50 bg-navy/35 p-7 transition-opacity duration-300"
+            >
+              <div className="mb-4 h-0.5 w-10 bg-gold/60" aria-hidden="true" />
+              <h3 className="font-serif text-2xl font-medium text-white">
+                {current.theme}
+              </h3>
+              {current.quote ? (
+                <>
+                  <p className="mt-3 text-base leading-relaxed text-pearl/85">
+                    &ldquo;{current.quote}&rdquo;
                   </p>
-                )}
-              </motion.article>
-            </AnimatePresence>
+                  {current.name && (
+                    <p className="mt-4 text-sm font-semibold text-sky">
+                      {current.name}
+                      {current.event ? ` · ${current.event}` : ""}
+                    </p>
+                  )}
+                </>
+              ) : (
+                <p className="mt-3 text-base leading-relaxed text-pearl/80">
+                  {current.summary}
+                </p>
+              )}
+            </article>
           </div>
 
           {/* Controls: arrows + pagination dots */}

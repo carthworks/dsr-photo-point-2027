@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef } from "react";
-import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import type { PortfolioItem } from "@/content/portfolio";
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import { buildYouTubeEmbedUrl } from "@/lib/youtube";
 
 interface LightboxProps {
@@ -191,14 +191,13 @@ export function Lightbox({
                   />
                 </div>
               ) : (
-                <Image
+                <OptimizedImage
                   key={currentItem.id}
                   src={currentItem.src}
                   alt={currentItem.alt}
                   width={currentItem.width}
                   height={currentItem.height}
-                  placeholder="blur"
-                  blurDataURL={currentItem.blurDataURL}
+                  loading="eager"
                   sizes="90vw"
                   className="max-h-[75vh] w-auto max-w-full rounded-lg object-contain shadow-2xl"
                 />
@@ -230,7 +229,7 @@ export function Lightbox({
           {/* Preload adjacent images off-screen */}
           <div className="sr-only" aria-hidden="true">
             {prevItem && (
-              <Image
+              <OptimizedImage
                 src={prevItem.src}
                 alt=""
                 width={prevItem.width}
@@ -240,7 +239,7 @@ export function Lightbox({
               />
             )}
             {nextItem && nextItem.id !== prevItem?.id && (
-              <Image
+              <OptimizedImage
                 src={nextItem.src}
                 alt=""
                 width={nextItem.width}

@@ -28,7 +28,7 @@ describe("Portfolio & Lightbox accessibility", () => {
     });
 
     await user.click(openButtons[0]);
-    const dialog = screen.getByRole("dialog");
+    const dialog = await screen.findByRole("dialog");
     expect(dialog).toBeInTheDocument();
     expect(screen.getByText("1 / 7")).toBeInTheDocument();
 
@@ -60,11 +60,25 @@ describe("Portfolio & Lightbox accessibility", () => {
     const playBtn = screen.getAllByRole("button", { name: /play .* in lightbox/i })[0];
     await user.click(playBtn);
 
-    const iframe = screen.getByTitle(/engagement film/i);
+    const iframe = await screen.findByTitle(/engagement film/i);
     expect(iframe).toHaveAttribute(
       "src",
       "https://www.youtube-nocookie.com/embed/5t5PsrCJ7vQ?autoplay=1&rel=0&modestbranding=1"
     );
+  });
+
+  it("shows 9 items initially on All tab and expands to all 29 on Show All click", async () => {
+    const user = userEvent.setup();
+    render(<Portfolio />);
+
+    expect(
+      screen.getAllByRole("button", { name: /in lightbox/i })
+    ).toHaveLength(9);
+
+    await user.click(screen.getByRole("button", { name: /show all work/i }));
+    expect(
+      screen.getAllByRole("button", { name: /in lightbox/i })
+    ).toHaveLength(29);
   });
 });
 

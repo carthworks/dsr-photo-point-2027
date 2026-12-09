@@ -145,6 +145,8 @@ export const copy = {
       durationPlaceholder: "Select duration (optional)",
       deliverablesLabel: "Deliverables",
       optional: "(Optional)",
+      addOptionalDetails: "Add optional shoot details (duration & deliverables)",
+      hideOptionalDetails: "Hide optional shoot details",
       notesLabel: "Venue / Notes",
       notesPlaceholder:
         "Venue in Coimbatore, tentative timings, or anything special you have in mind...",
@@ -325,6 +327,8 @@ export const copy = {
       durationPlaceholder: "கால அளவைத் தேர்ந்தெடுக்கவும் (விருப்பம்)",
       deliverablesLabel: "தேவையானவை",
       optional: "(விருப்பம்)",
+      addOptionalDetails: "கூடுதல் விவரங்கள் சேர்க்க (கால அளவு & ஆல்பம்)",
+      hideOptionalDetails: "கூடுதல் விவரங்களை மறை",
       notesLabel: "மண்டபம் / கூடுதல் குறிப்பு",
       notesPlaceholder:
         "கோயம்புத்தூர் மண்டபம், நேரம் அல்லது பிற விவரங்கள்...",

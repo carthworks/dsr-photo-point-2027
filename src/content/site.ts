@@ -1,3 +1,18 @@
+function resolveSiteUrl(): string {
+  const candidates = [
+    process.env.NEXT_PUBLIC_SITE_URL,
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : undefined,
+    process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined,
+    "https://dsr-liart.vercel.app",
+  ];
+  const resolved = candidates.find(
+    (value) => typeof value === "string" && value.trim().length > 0
+  );
+  return (resolved ?? "https://dsr-liart.vercel.app").replace(/\/+$/, "");
+}
+
 export const site = {
   name: "DSR Photo Point",
   alternateName: "DSR Photos & Videos",
@@ -28,8 +43,7 @@ export const site = {
     latitude: 11.0283,
     longitude: 76.9437,
   },
-  // PLACEHOLDER: set NEXT_PUBLIC_SITE_URL in Vercel project environment variables
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://dsrphotopoint.in",
+  url: resolveSiteUrl(),
   mapEmbedUrl:
     "https://www.google.com/maps?q=DSR+Photo+Point+Saibaba+Colony+K+K+Pudur+Coimbatore+641038&output=embed",
 } as const;

@@ -173,3 +173,28 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+img[data-opt-img] {
+  color: transparent;
+}
+
+.hero-h1 {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1.05;
+}
+
+.wa-fab-safe {
+  bottom: calc(1.25rem + env(safe-area-inset-bottom));
+}
+
+.mobile-bar-safe {
+  padding-bottom: calc(0.625rem + env(safe-area-inset-bottom));
+}
+
+.before-after-clip-50 {
+  clip-path: inset(0 50% 0 0);
+}
+
+.before-after-divider-50 {
+  left: 50%;
+}

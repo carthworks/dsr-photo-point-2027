@@ -1,27 +1,33 @@
 "use client";
 
 import React, { useMemo, useRef, useState } from "react";
-import Image from "next/image";
+import dynamic from "next/dynamic";
 import { ExternalLink, Play } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
 import {
   PORTFOLIO_CATEGORIES,
   portfolioItems,
   type PortfolioCategory,
 } from "@/content/portfolio";
 import { site } from "@/content/site";
-import { EDITORIAL_EASE, fadeUp, VIEWPORT_ONCE } from "@/lib/motion";
 import { trackEvent } from "@/lib/analytics";
 import { triggerHaptic } from "@/lib/feedback";
 import { useLanguage } from "@/components/LanguageContext";
 import { InstagramIcon } from "@/components/ui/BrandIcons";
 import { EmptyState } from "@/components/ui/EmptyState";
-import { Lightbox } from "@/components/Lightbox";
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
+
+const INITIAL_ALL_COUNT = 9;
+
+const Lightbox = dynamic(
+  () => import("@/components/Lightbox").then((mod) => mod.Lightbox),
+  { ssr: false }
+);
 
 export function Portfolio() {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   const [activeCategory, setActiveCategory] =
     useState<PortfolioCategory>("All");
+  const [showAll, setShowAll] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
 
@@ -33,11 +39,23 @@ export function Portfolio() {
     return portfolioItems.filter((item) => item.category === activeCategory);
   }, [activeCategory]);
 
+  const visibleItems = useMemo(() => {
+    if (activeCategory === "All" && !showAll) {
+      return filteredItems.slice(0, INITIAL_ALL_COUNT);
+    }
+    return filteredItems;
+  }, [activeCategory, filteredItems, showAll]);
+
+  const hasMoreInAll =
+    activeCategory === "All" &&
+    !showAll &&
+    filteredItems.length > INITIAL_ALL_COUNT;
+
   const handleOpenLightbox = (
     index: number,
     buttonEl: HTMLButtonElement | null
   ) => {
-    const item = filteredItems[index];
+    const item = visibleItems[index];
     if (item?.mediaType === "video") {
       trackEvent("video_play", { video_id: item.youtubeId ?? item.id });
     }
@@ -59,13 +77,7 @@ export function Portfolio() {
       className="bg-ivory py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_ONCE}
-          className="flex flex-col justify-between gap-6 md:flex-row md:items-end"
-        >
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="text-xs font-semibold tracking-[0.2em] uppercase text-royal">
               {t.portfolio.eyebrow}
@@ -80,7 +92,7 @@ export function Portfolio() {
           <p className="max-w-[46ch] text-base text-espresso/75">
             {t.portfolio.sub}
           </p>
-        </motion.div>
+        </div>
 
         {/* Wrapping editorial filter pills — every category including Films is always visible */}
         <div
@@ -105,18 +117,10 @@ export function Portfolio() {
                 }}
                 className={`relative inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition-all active:scale-[0.97] sm:min-h-11 sm:px-4 sm:text-sm ${
                   isSelected
-                    ? "border-brand text-white"
+                    ? "border-brand bg-brand text-white"
                     : "border-espresso/15 bg-white text-espresso/80 hover:border-brand/50 hover:text-royal"
                 }`}
               >
-                {isSelected && (
-                  <motion.span
-                    layoutId="portfolio-tab-pill"
-                    transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
-                    className="absolute inset-0 rounded-full bg-brand"
-                    aria-hidden="true"
-                  />
-                )}
                 {isFilms && (
                   <Play
                     className={`relative z-10 h-3.5 w-3.5 fill-current ${
@@ -134,7 +138,7 @@ export function Portfolio() {
         </div>
 
         {/* CSS columns masonry or clean EmptyState fallback */}
-        {filteredItems.length === 0 ? (
+        {visibleItems.length === 0 ? (
           <EmptyState
             title="No work in this category yet"
             description="New studio frames are being curated. Browse all categories to explore our latest weddings, portraits, and commercial shoots."
@@ -142,22 +146,13 @@ export function Portfolio() {
             onAction={() => setActiveCategory("All")}
           />
         ) : (
-        <div
-          role="tabpanel"
-          aria-label={`${activeCategory} portfolio photographs`}
-          className="mt-10 columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3"
-        >
-          <AnimatePresence mode="popLayout">
-            {filteredItems.map((item, idx) => (
-              <motion.figure
-                key={item.id}
-                layout
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
-                className="break-inside-avoid"
-              >
+          <div
+            role="tabpanel"
+            aria-label={`${activeCategory} portfolio photographs`}
+            className="mt-10 columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3"
+          >
+            {visibleItems.map((item, idx) => (
+              <figure key={item.id} className="break-inside-avoid">
                 <button
                   type="button"
                   onClick={(e) => handleOpenLightbox(idx, e.currentTarget)}
@@ -168,13 +163,12 @@ export function Portfolio() {
                   }
                   className="group relative block w-full overflow-hidden rounded-xl bg-midnight/10 text-left shadow-xs focus-visible:ring-2 focus-visible:ring-brand"
                 >
-                  <Image
+                  <OptimizedImage
                     src={item.src}
                     alt={item.alt}
                     width={item.width}
                     height={item.height}
-                    placeholder="blur"
-                    blurDataURL={item.blurDataURL}
+                    loading="lazy"
                     sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
                     className="h-auto w-full object-cover transition-transform duration-500 ease-out [@media(hover:hover)]:group-hover:scale-[1.04]"
                   />
@@ -214,10 +208,26 @@ export function Portfolio() {
                     </p>
                   </div>
                 </button>
-              </motion.figure>
+              </figure>
             ))}
-          </AnimatePresence>
-        </div>
+          </div>
+        )}
+
+        {hasMoreInAll && (
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => {
+                triggerHaptic(8);
+                setShowAll(true);
+              }}
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-espresso/20 bg-white px-7 text-sm font-semibold text-espresso shadow-xs transition-colors hover:border-brand hover:text-royal"
+            >
+              {locale === "ta"
+                ? `அனைத்துப் படைப்புகளையும் காண்க (${filteredItems.length})`
+                : `Show All Work (${filteredItems.length})`}
+            </button>
+          </div>
         )}
 
         {/* Watch more on YouTube & Instagram strip */}
@@ -266,12 +276,14 @@ export function Portfolio() {
         </div>
       </div>
 
-      <Lightbox
-        items={filteredItems}
-        currentIndex={lightboxIndex}
-        onClose={handleCloseLightbox}
-        onChangeIndex={setLightboxIndex}
-      />
+      {lightboxIndex !== null && (
+        <Lightbox
+          items={visibleItems}
+          currentIndex={lightboxIndex}
+          onClose={handleCloseLightbox}
+          onChangeIndex={setLightboxIndex}
+        />
+      )}
     </section>
   );
 }

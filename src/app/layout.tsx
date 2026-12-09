@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
 import localFont from "next/font/local";
 import { MotionConfig } from "motion/react";
 import { site } from "@/content/site";
@@ -23,6 +24,11 @@ const plusJakarta = localFont({
   preload: true,
 });
 
+const SITE_TITLE = "Wedding & Candid Photographer Coimbatore | DSR Photo Point";
+const SITE_DESCRIPTION =
+  "Wedding, candid, maternity, and commercial photography & films in Saibaba Colony, Coimbatore — crafted personally by Muralidharan & team.";
+const OG_IMAGE_ALT = `${site.name} — Wedding & Candid Photography in Coimbatore`;
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -31,26 +37,39 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: `${site.name} | Wedding & Candid Photographer in Coimbatore`,
-  description:
-    "Wedding, candid, maternity, and commercial photography & films in Saibaba Colony, Coimbatore — crafted personally by Muralidharan & team.",
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: site.url,
+    url: "/",
     siteName: site.name,
-    title: `${site.name} | Wedding & Candid Photographer in Coimbatore`,
-    description:
-      "Wedding, candid, maternity, and commercial photography & films in Saibaba Colony, Coimbatore — crafted personally by Muralidharan & team.",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: OG_IMAGE_ALT,
+        type: "image/png",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} | Wedding & Candid Photographer in Coimbatore`,
+    title: SITE_TITLE,
     description:
       "Wedding, candid, maternity, and commercial photography & films in Saibaba Colony, Coimbatore.",
+    images: [
+      {
+        url: "/og-image.png",
+        alt: OG_IMAGE_ALT,
+      },
+    ],
   },
   robots: {
     index: true,
@@ -65,6 +84,7 @@ function buildLocalBusinessJsonLd() {
     name: site.name,
     alternateName: site.alternateName,
     url: site.url,
+    image: `${site.url}/og-image.png`,
     telephone: site.phones,
     address: {
       "@type": "PostalAddress",
@@ -91,12 +111,13 @@ function buildLocalBusinessJsonLd() {
   };
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   const jsonLdString = safeJsonLd(buildLocalBusinessJsonLd());
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
 
   return (
     <html
@@ -116,6 +137,7 @@ export default function RootLayout({
         </a>
         <script
           type="application/ld+json"
+          nonce={nonce}
           dangerouslySetInnerHTML={{ __html: jsonLdString }}
         />
         <MotionConfig reducedMotion="user">{children}</MotionConfig>

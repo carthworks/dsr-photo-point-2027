@@ -1,12 +1,12 @@
 import type { StaticImageData } from "next/image";
 import type { ShootType } from "@/lib/whatsapp";
 
-import sliderWedding from "../../public/images/slider-wedding.jpg";
-import bridePullsGroom from "../../public/images/bride_pulls_groom_funny01.jpg";
+import sliderWedding from "../../public/images/slider-wedding.webp";
+import bridePullsGroom from "../../public/images/bride-pulls-groom-funny01.webp";
 import maternityYellow from "../../public/images/gallery-03.webp";
-import carShowroom01 from "../../public/images/car01.jpg";
-import sliderFashion from "../../public/images/slider-fashion.jpg";
-import ishaAdiyogi from "../../public/images/isha_lordshiva.jpg";
+import carShowroom01 from "../../public/images/car01.webp";
+import sliderFashion from "../../public/images/slider-fashion.webp";
+import ishaAdiyogi from "../../public/images/isha-lordshiva.webp";
 
 export type ServiceIconName =
   | "heart"
@@ -28,13 +28,11 @@ export interface ServiceItem {
   image: {
     src: StaticImageData | string;
     alt: string;
-    objectPosition?: string;
-    blurDataURL?: string;
+    width: number;
+    height: number;
+    objectPositionClass?: string;
   };
 }
-
-const REMOTE_BLUR_DATA_URL =
-  "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjE2IiBoZWlnaHQ9IjEwIiBmaWxsPSIjMUMyQTQ0Ii8+PC9zdmc+";
 
 export const services: ServiceItem[] = [
   {
@@ -49,7 +47,9 @@ export const services: ServiceItem[] = [
     image: {
       src: sliderWedding,
       alt: "Bride and groom framed in warm ceremonial light during a South Indian wedding",
-      objectPosition: "center 30%",
+      width: 1280,
+      height: 731,
+      objectPositionClass: "object-[center_30%]",
     },
   },
   {
@@ -63,7 +63,9 @@ export const services: ServiceItem[] = [
     image: {
       src: bridePullsGroom,
       alt: "Playful candid moment of bride pulling groom by wedding garland outdoors",
-      objectPosition: "center 35%",
+      width: 960,
+      height: 1201,
+      objectPositionClass: "object-[center_35%]",
     },
   },
   {
@@ -77,7 +79,9 @@ export const services: ServiceItem[] = [
     image: {
       src: maternityYellow,
       alt: "Expectant couple celebrating their baby shower in traditional yellow silk saree",
-      objectPosition: "center 22%",
+      width: 960,
+      height: 1200,
+      objectPositionClass: "object-[center_22%]",
     },
   },
   {
@@ -91,7 +95,9 @@ export const services: ServiceItem[] = [
     image: {
       src: carShowroom01,
       alt: "Red Mercedes-Benz GLA automotive showcase photographed by DSR Photo Point",
-      objectPosition: "center center",
+      width: 960,
+      height: 640,
+      objectPositionClass: "object-center",
     },
   },
   {
@@ -104,10 +110,11 @@ export const services: ServiceItem[] = [
     hashKey: "commercial",
     image: {
       // PLACEHOLDER: replace with studio corporate / product photo
-      src: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=80",
+      src: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=960&q=75",
       alt: "Precision commercial product photography with clean studio lighting",
-      objectPosition: "center center",
-      blurDataURL: REMOTE_BLUR_DATA_URL,
+      width: 960,
+      height: 640,
+      objectPositionClass: "object-center",
     },
   },
   {
@@ -121,7 +128,9 @@ export const services: ServiceItem[] = [
     image: {
       src: sliderFashion,
       alt: "Editorial studio fashion and model portrait lit with dual softboxes",
-      objectPosition: "center 25%",
+      width: 1280,
+      height: 731,
+      objectPositionClass: "object-[center_25%]",
     },
   },
   {
@@ -135,7 +144,9 @@ export const services: ServiceItem[] = [
     image: {
       src: ishaAdiyogi,
       alt: "Adiyogi statue at twilight in Coimbatore photographed by DSR Photo Point",
-      objectPosition: "center 35%",
+      width: 960,
+      height: 640,
+      objectPositionClass: "object-[center_35%]",
     },
   },
 ];

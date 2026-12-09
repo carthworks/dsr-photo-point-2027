@@ -77,5 +77,15 @@ WhatsApp is the primary enquiry channel and works with zero backend. To also rec
 
 1. Push this repository to GitHub / GitLab / Bitbucket.
 2. Import the repository in [Vercel](https://vercel.com/new).
-3. Add environment variable `NEXT_PUBLIC_SITE_URL` (e.g. `https://dsrphotopoint.in`).
-4. Deploy — Vercel automatically detects Next.js, applies `vercel.json` security headers, and serves the static output.
+3. Add environment variable `NEXT_PUBLIC_SITE_URL` once your custom domain is live (e.g. `https://dsrphotopoint.in`). On preview/default `*.vercel.app` deployments, `src/content/site.ts` resolves the active Vercel URL automatically.
+4. Deploy — Vercel automatically detects Next.js, runs `src/proxy.ts` for per-request nonce CSP and cross-origin isolation headers, and serves optimized AVIF/WebP images.
+
+## DNS & Custom Domain Security (`dsrphotopoint.in`)
+
+Email authentication and Certificate Authority Authorization must be configured at the DNS registrar / DNS provider for `dsrphotopoint.in` (they cannot be set in Next.js or on `*.vercel.app`):
+
+| Record Type | Host / Name | Value | Purpose |
+|---|---|---|---|
+| `TXT` | `@` | `v=spf1 -all` | Block unauthorized senders when the domain has no mail servers (or replace with your mail host's `include:` if email is added later) |
+| `TXT` | `_dmarc` | `v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s` | Reject spoofed email claiming to originate from the domain |
+| `CAA` | `@` | `0 issue "letsencrypt.org"` | Restrict SSL certificate issuance to Let's Encrypt (used by Vercel) |

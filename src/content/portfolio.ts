@@ -1,15 +1,15 @@
 import type { StaticImageData } from "next/image";
 
-import heroCoupleGrass from "../../public/images/hero-couple-grass.jpg";
-import sliderWedding from "../../public/images/slider-wedding.jpg";
-import sliderPortrait from "../../public/images/slider-portrait.jpg";
-import muraliTeamAction from "../../public/images/murali_01.jpg";
-import processCoupleLaughing from "../../public/images/process-couple-laughing.jpg";
-import portfolioCeremonyWalk from "../../public/images/portfolio-ceremony-walk.jpg";
-import portfolioVows from "../../public/images/portfolio-vows.jpg";
-import portfolioDance from "../../public/images/portfolio-dance.jpg";
-import detailsRingsMacro from "../../public/images/details-rings-macro.jpg";
-import sliderFashion from "../../public/images/slider-fashion.jpg";
+import heroCoupleGrass from "../../public/images/hero-couple-grass.webp";
+import sliderWedding from "../../public/images/slider-wedding.webp";
+import sliderPortrait from "../../public/images/slider-portrait.webp";
+import muraliTeamAction from "../../public/images/murali-01.webp";
+import processCoupleLaughing from "../../public/images/process-couple-laughing.webp";
+import portfolioCeremonyWalk from "../../public/images/portfolio-ceremony-walk.webp";
+import portfolioVows from "../../public/images/portfolio-vows.webp";
+import portfolioDance from "../../public/images/portfolio-dance.webp";
+import detailsRingsMacro from "../../public/images/details-rings-macro.webp";
+import sliderFashion from "../../public/images/slider-fashion.webp";
 import gallery01 from "../../public/images/gallery-01.webp";
 import gallery02 from "../../public/images/gallery-02.webp";
 import gallery03 from "../../public/images/gallery-03.webp";
@@ -21,11 +21,11 @@ import gallery08 from "../../public/images/gallery-08.webp";
 import gallery09 from "../../public/images/gallery-09.webp";
 import gallery10 from "../../public/images/gallery-10.webp";
 import gallery11 from "../../public/images/gallery-11.webp";
-import galleryBabyPurple from "../../public/images/gallery-02.jpg";
-import galleryBeachSunset from "../../public/images/gallery-03.jpg";
-import carShowroom01 from "../../public/images/car01.jpg";
-import ishaAdiyogi from "../../public/images/isha_lordshiva.jpg";
-import bridePullsGroom from "../../public/images/bride_pulls_groom_funny01.jpg";
+import galleryBabyPurple from "../../public/images/gallery-baby-purple.webp";
+import galleryBeachSunset from "../../public/images/gallery-beach-sunset.webp";
+import carShowroom01 from "../../public/images/car01.webp";
+import ishaAdiyogi from "../../public/images/isha-lordshiva.webp";
+import bridePullsGroom from "../../public/images/bride-pulls-groom-funny01.webp";
 
 export const PORTFOLIO_CATEGORIES = [
   "All",
@@ -48,31 +48,26 @@ export interface HeroSlide {
   alt: string;
   width: number;
   height: number;
-  blurDataURL?: string;
   caption?: string;
   isPlaceholder?: boolean;
 }
-
-const REMOTE_BLUR_DATA_URL =
-  "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjE2IiBoZWlnaHQ9IjIwIiBmaWxsPSIjMUMyQTQ0Ii8+PC9zdmc+";
 
 export const heroSlides: HeroSlide[] = [
   {
     id: "hero-1",
     src: heroCoupleGrass,
     alt: "Couple walking hand in hand across sunlit open grounds during a pre-wedding portrait session",
-    width: 1344,
-    height: 768,
+    width: 1280,
+    height: 731,
     caption: "Pre-Wedding & Outdoor",
   },
   {
     id: "hero-drone",
     // PLACEHOLDER: replace with DSR Photo Point's real aerial drone photograph
-    src: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1600&q=80",
+    src: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1280&q=75",
     alt: "Cinematic aerial drone shot sweeping over misty mountain ridges and golden light",
-    width: 1600,
-    height: 900,
-    blurDataURL: REMOTE_BLUR_DATA_URL,
+    width: 1280,
+    height: 720,
     caption: "Aerial Drone Cinematography",
     isPlaceholder: true,
   },
@@ -80,32 +75,32 @@ export const heroSlides: HeroSlide[] = [
     id: "hero-2",
     src: sliderWedding,
     alt: "Bride and groom framed in warm ceremonial light during a South Indian wedding celebration",
-    width: 1344,
-    height: 768,
+    width: 1280,
+    height: 731,
     caption: "Wedding & Candid",
   },
   {
     id: "hero-car",
     src: carShowroom01,
     alt: "Red Mercedes-Benz GLA photographed in action at an automotive showcase by DSR Photo Point",
-    width: 1080,
-    height: 720,
+    width: 960,
+    height: 640,
     caption: "Showroom & Commercial",
   },
   {
     id: "hero-fashion",
     src: sliderFashion,
     alt: "Editorial studio fashion and model portrait lit with dual softboxes",
-    width: 1344,
-    height: 768,
+    width: 1280,
+    height: 731,
     caption: "Model & Studio Portfolios",
   },
   {
     id: "hero-adiyogi",
     src: ishaAdiyogi,
     alt: "Adiyogi Shiva statue at Isha Yoga Center, Coimbatore photographed at twilight by DSR Photo Point",
-    width: 1080,
-    height: 720,
+    width: 960,
+    height: 640,
     caption: "Coimbatore Documentary",
   },
 ];
@@ -114,15 +109,15 @@ export const aboutAssets = {
   portrait: {
     src: muraliTeamAction,
     alt: "Muralidharan and the DSR Photo Point photography & film crew capturing a traditional ceremony live on location with cameras and studio strobes",
-    width: 1200,
-    height: 1398,
+    width: 960,
+    height: 1118,
   },
   beforeAfter: {
     // PLACEHOLDER: replace with a true ungraded RAW vs final graded image pair from the studio
     src: processCoupleLaughing,
     alt: "Couple sharing an unscripted laugh, comparing flat ungraded tones against DSR Photo Point colour grading",
-    width: 1184,
-    height: 864,
+    width: 960,
+    height: 701,
   },
 };
 
@@ -134,7 +129,6 @@ export interface PortfolioItem {
   category: ItemCategory;
   width: number;
   height: number;
-  blurDataURL?: string;
   isPlaceholder?: boolean;
   /** Set to "video" and provide a YouTube video ID or URL to play in the lightbox. */
   mediaType?: "image" | "video";
@@ -149,8 +143,8 @@ export const portfolioItems: PortfolioItem[] = [
     alt: "Bride and groom walking together during their wedding ceremony surrounded by family",
     title: "The Ceremonial Walk",
     category: "Weddings & Pre-Wedding",
-    width: 1184,
-    height: 864,
+    width: 960,
+    height: 701,
   },
   {
     id: "film-engagement-cibbiram-jaya",
@@ -160,9 +154,44 @@ export const portfolioItems: PortfolioItem[] = [
     category: "Weddings & Pre-Wedding",
     width: 480,
     height: 360,
-    blurDataURL: REMOTE_BLUR_DATA_URL,
     mediaType: "video",
     youtubeId: "5t5PsrCJ7vQ",
+  },
+  {
+    id: "bride-pulls-groom-candid",
+    src: bridePullsGroom,
+    alt: "Playful South Indian bride in sunglasses pulling the groom by his wedding garland outdoors",
+    title: "Playful Wedding Candid",
+    category: "Candid",
+    width: 960,
+    height: 1201,
+  },
+  {
+    id: "gallery-03",
+    src: gallery03,
+    alt: "Expectant mother in yellow silk saree with husband during a traditional baby shower session",
+    title: "Baby Shower Glow",
+    category: "Maternity & Baby",
+    width: 960,
+    height: 1200,
+  },
+  {
+    id: "showroom-mercedes-gla",
+    src: carShowroom01,
+    alt: "Red Mercedes-Benz GLA photographed in action at the Star Off-Road Adventure automobile showcase by DSR Photo Point",
+    title: "Mercedes-Benz GLA — Automotive Showcase",
+    category: "Showroom & Exhibition",
+    width: 960,
+    height: 640,
+  },
+  {
+    id: "slider-fashion",
+    src: sliderFashion,
+    alt: "Studio fashion model portfolio portrait lit with dual editorial softboxes",
+    title: "Studio Fashion & Model Portfolio",
+    category: "Model & Artist Portfolio",
+    width: 1280,
+    height: 731,
   },
   {
     id: "gallery-11",
@@ -174,13 +203,22 @@ export const portfolioItems: PortfolioItem[] = [
     height: 800,
   },
   {
+    id: "documentary-isha-adiyogi",
+    src: ishaAdiyogi,
+    alt: "Adiyogi Shiva statue at Isha Yoga Center in Coimbatore photographed at twilight by DSR Photo Point",
+    title: "Adiyogi at Twilight — Coimbatore",
+    category: "Nature & Documentary",
+    width: 960,
+    height: 640,
+  },
+  {
     id: "gallery-01",
     src: gallery01,
     alt: "Pre-wedding couple portrait framed against misty hill-station sunset skies",
     title: "Hillside Sunset Pre-Wedding",
     category: "Weddings & Pre-Wedding",
-    width: 1440,
-    height: 1800,
+    width: 960,
+    height: 1200,
   },
   {
     id: "gallery-02",
@@ -188,17 +226,8 @@ export const portfolioItems: PortfolioItem[] = [
     alt: "Reception couple portrait in silk saree and embroidered sherwani",
     title: "Reception Editorial",
     category: "Weddings & Pre-Wedding",
-    width: 1440,
-    height: 1800,
-  },
-  {
-    id: "gallery-03",
-    src: gallery03,
-    alt: "Expectant mother in yellow silk saree with husband during a traditional baby shower session",
-    title: "Baby Shower Glow",
-    category: "Maternity & Baby",
-    width: 1440,
-    height: 1800,
+    width: 960,
+    height: 1200,
   },
   {
     id: "gallery-05",
@@ -206,8 +235,8 @@ export const portfolioItems: PortfolioItem[] = [
     alt: "Expectant couple celebrating their maternity milestone in traditional silk attire",
     title: "Waiting With Love",
     category: "Maternity & Baby",
-    width: 1440,
-    height: 1800,
+    width: 960,
+    height: 1200,
   },
   {
     id: "gallery-baby-purple",
@@ -215,8 +244,8 @@ export const portfolioItems: PortfolioItem[] = [
     alt: "Joyful baby girl in a sparkling purple dress smiling with open arms outdoors",
     title: "Little Star Portrait",
     category: "Maternity & Baby",
-    width: 1440,
-    height: 1152,
+    width: 960,
+    height: 768,
   },
   {
     id: "gallery-04",
@@ -224,8 +253,8 @@ export const portfolioItems: PortfolioItem[] = [
     alt: "Toddler smiling on a tricycle outdoors in natural morning park light",
     title: "Playful Childhood",
     category: "Maternity & Baby",
-    width: 1440,
-    height: 1800,
+    width: 960,
+    height: 1200,
   },
   {
     id: "film-baby-shower-jeevitha-sankar",
@@ -235,18 +264,8 @@ export const portfolioItems: PortfolioItem[] = [
     category: "Maternity & Baby",
     width: 480,
     height: 360,
-    blurDataURL: REMOTE_BLUR_DATA_URL,
     mediaType: "video",
     youtubeId: "TMX1y0lTDFE",
-  },
-  {
-    id: "bride-pulls-groom-candid",
-    src: bridePullsGroom,
-    alt: "Playful South Indian bride in sunglasses pulling the groom by his wedding garland outdoors",
-    title: "Playful Wedding Candid",
-    category: "Candid",
-    width: 1440,
-    height: 1801,
   },
   {
     id: "portfolio-dance",
@@ -254,8 +273,8 @@ export const portfolioItems: PortfolioItem[] = [
     alt: "Couple celebrating joyfully on the dance floor under warm evening lights",
     title: "Evening Celebration",
     category: "Candid",
-    width: 1184,
-    height: 864,
+    width: 960,
+    height: 701,
   },
   {
     id: "gallery-07",
@@ -263,8 +282,8 @@ export const portfolioItems: PortfolioItem[] = [
     alt: "Candid couple moment indoors in warm ambient golden lighting",
     title: "Quiet In-Between",
     category: "Candid",
-    width: 1440,
-    height: 1800,
+    width: 960,
+    height: 1200,
   },
   {
     id: "gallery-08",
@@ -272,8 +291,8 @@ export const portfolioItems: PortfolioItem[] = [
     alt: "Couple sharing a candid glance beneath garden fairy lights and floral canopy",
     title: "Under the Fairy Lights",
     category: "Candid",
-    width: 1152,
-    height: 1440,
+    width: 960,
+    height: 1200,
   },
   {
     id: "gallery-09",
@@ -281,8 +300,8 @@ export const portfolioItems: PortfolioItem[] = [
     alt: "Warm candid embrace between newlywed couple in vibrant silk saree",
     title: "Warmth & Grace",
     category: "Candid",
-    width: 1439,
-    height: 1440,
+    width: 960,
+    height: 961,
   },
   {
     id: "gallery-10",
@@ -290,8 +309,8 @@ export const portfolioItems: PortfolioItem[] = [
     alt: "Radiant bridal candid portrait framed against carved heritage temple stone",
     title: "Heritage Bridal Smile",
     category: "Candid",
-    width: 1440,
-    height: 1800,
+    width: 960,
+    height: 1200,
   },
   {
     id: "gallery-beach-sunset",
@@ -308,8 +327,8 @@ export const portfolioItems: PortfolioItem[] = [
     alt: "Couple walking along a sunlit tree-lined avenue during an outdoor shoot",
     title: "Avenue Walk",
     category: "Weddings & Pre-Wedding",
-    width: 1440,
-    height: 1800,
+    width: 960,
+    height: 1200,
   },
   {
     id: "details-rings",
@@ -317,8 +336,8 @@ export const portfolioItems: PortfolioItem[] = [
     alt: "Macro close-up photograph of wedding rings with soft bokeh highlights",
     title: "Heirloom Details",
     category: "Weddings & Pre-Wedding",
-    width: 1184,
-    height: 864,
+    width: 960,
+    height: 701,
   },
   {
     id: "portfolio-vows",
@@ -326,17 +345,8 @@ export const portfolioItems: PortfolioItem[] = [
     alt: "Emotional wedding ritual moment captured with crisp editorial depth",
     title: "Sacred Promises",
     category: "Weddings & Pre-Wedding",
-    width: 1184,
-    height: 864,
-  },
-  {
-    id: "slider-fashion",
-    src: sliderFashion,
-    alt: "Studio fashion model portfolio portrait lit with dual editorial softboxes",
-    title: "Studio Fashion & Model Portfolio",
-    category: "Model & Artist Portfolio",
-    width: 1344,
-    height: 768,
+    width: 960,
+    height: 701,
   },
   {
     id: "slider-portrait",
@@ -344,52 +354,40 @@ export const portfolioItems: PortfolioItem[] = [
     alt: "Natural window-light artist and editorial portrait in emerald silk",
     title: "Editorial Artist Portrait",
     category: "Model & Artist Portfolio",
-    width: 1344,
-    height: 768,
-  },
-  {
-    id: "showroom-mercedes-gla",
-    src: carShowroom01,
-    alt: "Red Mercedes-Benz GLA photographed in action at the Star Off-Road Adventure automobile showcase by DSR Photo Point",
-    title: "Mercedes-Benz GLA — Automotive Showcase",
-    category: "Showroom & Exhibition",
-    width: 1080,
-    height: 720,
+    width: 1280,
+    height: 731,
   },
   {
     id: "exhibition-placeholder",
     // PLACEHOLDER: replace with studio trade exhibition / stall photo
-    src: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1200&q=80",
+    src: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=960&q=75",
     alt: "Trade exhibition hall and brand showcase event coverage",
     title: "Exhibition & Trade Fair Coverage",
     category: "Showroom & Exhibition",
-    width: 1200,
-    height: 800,
-    blurDataURL: REMOTE_BLUR_DATA_URL,
+    width: 960,
+    height: 640,
     isPlaceholder: true,
   },
   {
     id: "corporate-placeholder-1",
     // PLACEHOLDER: replace with studio corporate event photo
-    src: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=1200&q=80",
+    src: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=960&q=75",
     alt: "Corporate team conference and workspace documentary photography",
     title: "Corporate & Leadership Coverage",
     category: "Corporate & Product",
-    width: 1200,
-    height: 800,
-    blurDataURL: REMOTE_BLUR_DATA_URL,
+    width: 960,
+    height: 640,
     isPlaceholder: true,
   },
   {
     id: "product-placeholder-1",
     // PLACEHOLDER: replace with studio product / industrial photo
-    src: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=80",
+    src: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=960&q=75",
     alt: "Precision commercial product photography on clean studio backdrop",
     title: "Commercial Product Studio",
     category: "Corporate & Product",
-    width: 1200,
-    height: 800,
-    blurDataURL: REMOTE_BLUR_DATA_URL,
+    width: 960,
+    height: 640,
     isPlaceholder: true,
   },
   {
@@ -400,29 +398,18 @@ export const portfolioItems: PortfolioItem[] = [
     category: "Candid",
     width: 480,
     height: 360,
-    blurDataURL: REMOTE_BLUR_DATA_URL,
     mediaType: "video",
     youtubeId: "CMY4TcKaN-o",
   },
   {
     id: "nature-placeholder-1",
     // PLACEHOLDER: replace with studio nature / landscape photo
-    src: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
+    src: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=960&q=75",
     alt: "Misty mountain valley and reflective river landscape at golden hour",
     title: "Western Ghats & Nature Studies",
     category: "Nature & Documentary",
-    width: 1200,
-    height: 800,
-    blurDataURL: REMOTE_BLUR_DATA_URL,
+    width: 960,
+    height: 640,
     isPlaceholder: true,
-  },
-  {
-    id: "documentary-isha-adiyogi",
-    src: ishaAdiyogi,
-    alt: "Adiyogi Shiva statue at Isha Yoga Center in Coimbatore photographed at twilight by DSR Photo Point",
-    title: "Adiyogi at Twilight — Coimbatore",
-    category: "Nature & Documentary",
-    width: 1080,
-    height: 720,
   },
 ];

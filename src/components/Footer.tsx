@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, MapPin, Phone } from "lucide-react";
 import { formatFullAddress, phoneToTelHref, site } from "@/content/site";
@@ -10,6 +9,7 @@ import { useLanguage } from "@/components/LanguageContext";
 import { StudioStatusBadge } from "@/components/StudioStatusBadge";
 import { trackEvent } from "@/lib/analytics";
 import { InstagramIcon, WhatsAppIcon } from "@/components/ui/BrandIcons";
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import logoDark from "../../public/images/logo-dark.webp";
 
 export function Footer() {
@@ -67,9 +67,10 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
           {/* Brand & address */}
           <div className="sm:col-span-2 lg:col-span-5">
-            <Image
+            <OptimizedImage
               src={logoDark}
               alt={site.name}
+              loading="lazy"
               className="h-11 w-auto object-contain"
               sizes="140px"
             />

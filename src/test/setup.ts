@@ -3,34 +3,53 @@ import React from "react";
 import { vi } from "vitest";
 
 // Mock next/image cleanly for jsdom component tests
-vi.mock("next/image", () => ({
-  default: (props: Record<string, unknown>) => {
-    const {
-      src,
-      alt,
-      fill: _fill,
-      priority: _priority,
-      placeholder: _placeholder,
-      blurDataURL: _blurDataURL,
-      ...rest
-    } = props;
-    void _fill;
-    void _priority;
-    void _placeholder;
-    void _blurDataURL;
-    const resolvedSrc =
-      typeof src === "string"
-        ? src
-        : typeof src === "object" && src !== null && "src" in src
-          ? String((src as { src: string }).src)
-          : "/images/mock.jpg";
-    return React.createElement("img", {
-      src: resolvedSrc,
-      alt: String(alt ?? ""),
-      ...rest,
-    });
-  },
-}));
+vi.mock("next/image", () => {
+  const resolveSrc = (src: unknown) =>
+    typeof src === "string"
+      ? src
+      : typeof src === "object" && src !== null && "src" in src
+        ? String((src as { src: string }).src)
+        : "/images/mock.jpg";
+
+  return {
+    default: (props: Record<string, unknown>) => {
+      const {
+        src,
+        alt,
+        fill: _fill,
+        priority: _priority,
+        placeholder: _placeholder,
+        blurDataURL: _blurDataURL,
+        ...rest
+      } = props;
+      void _fill;
+      void _priority;
+      void _placeholder;
+      void _blurDataURL;
+      return React.createElement("img", {
+        src: resolveSrc(src),
+        alt: String(alt ?? ""),
+        ...rest,
+      });
+    },
+    getImageProps: (props: Record<string, unknown>) => {
+      const { src, alt, width, height, sizes, loading, decoding, fetchPriority } =
+        props;
+      return {
+        props: {
+          src: resolveSrc(src),
+          alt: String(alt ?? ""),
+          width,
+          height,
+          sizes,
+          loading,
+          decoding,
+          fetchPriority,
+        },
+      };
+    },
+  };
+});
 
 // Mock matchMedia for Motion reduced-motion checks
 Object.defineProperty(window, "matchMedia", {

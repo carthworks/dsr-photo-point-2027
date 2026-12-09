@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import { MoveHorizontal } from "lucide-react";
 import { aboutAssets } from "@/content/portfolio";
 import { useLanguage } from "@/components/LanguageContext";
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
 
 export function BeforeAfter() {
   const { t } = useLanguage();
@@ -25,30 +25,38 @@ export function BeforeAfter() {
       </div>
 
       {/* PLACEHOLDER: Replace CSS-filter flattened preview with an authentic studio RAW vs graded image pair */}
-      <div className="relative aspect-[1184/864] w-full select-none overflow-hidden rounded-xl border border-navy bg-ink">
+      <div className="relative aspect-[960/701] w-full select-none overflow-hidden rounded-xl border border-navy bg-ink">
         {/* After (Graded) — full base layer */}
-        <Image
+        <OptimizedImage
           src={aboutAssets.beforeAfter.src}
           alt={aboutAssets.beforeAfter.alt}
-          fill
-          placeholder="blur"
+          width={aboutAssets.beforeAfter.width}
+          height={aboutAssets.beforeAfter.height}
+          loading="lazy"
           sizes="(max-width: 1024px) 100vw, 960px"
-          className="object-cover"
+          className="absolute inset-0 h-full w-full object-cover"
         />
 
         {/* Before (Flat ungraded preview) — clipped by slider position */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 overflow-hidden"
-          style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
+          className={`absolute inset-0 overflow-hidden ${
+            position === 50 ? "before-after-clip-50" : ""
+          }`}
+          style={
+            position === 50
+              ? undefined
+              : { clipPath: `inset(0 ${100 - position}% 0 0)` }
+          }
         >
-          <Image
+          <OptimizedImage
             src={aboutAssets.beforeAfter.src}
             alt=""
-            fill
-            placeholder="blur"
+            width={aboutAssets.beforeAfter.width}
+            height={aboutAssets.beforeAfter.height}
+            loading="lazy"
             sizes="(max-width: 1024px) 100vw, 960px"
-            className="object-cover brightness-95 contrast-[0.78] saturate-[0.52] sepia-[0.08]"
+            className="absolute inset-0 h-full w-full object-cover brightness-95 contrast-[0.78] saturate-[0.52] sepia-[0.08]"
           />
         </div>
 
@@ -69,8 +77,10 @@ export function BeforeAfter() {
         {/* Divider line & visual handle */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 z-10 w-0.5 bg-cyan shadow-[0_0_14px_rgba(53,231,253,0.75)]"
-          style={{ left: `${position}%` }}
+          className={`pointer-events-none absolute inset-y-0 z-10 w-0.5 bg-cyan shadow-[0_0_14px_rgba(53,231,253,0.75)] ${
+            position === 50 ? "before-after-divider-50" : ""
+          }`}
+          style={position === 50 ? undefined : { left: `${position}%` }}
         >
           <div className="absolute top-1/2 left-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-cyan bg-midnight text-cyan shadow-lg">
             <MoveHorizontal className="h-5 w-5" />

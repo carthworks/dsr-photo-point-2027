@@ -114,4 +114,26 @@ describe("Services -> Booking integration & form UX", () => {
       screen.getByRole("link", { name: /terms & booking guidelines/i })
     ).toHaveAttribute("href", "/terms");
   });
+
+  it("renders at most 5 visible form fields by default and reveals optional details on click", async () => {
+    const user = userEvent.setup();
+    const { container } = renderBookingFlow();
+
+    const form = container.querySelector("form");
+    expect(form).not.toBeNull();
+    const visibleControls = Array.from(
+      form!.querySelectorAll("input, select, textarea")
+    ).filter((el) => !el.closest("[hidden]"));
+
+    expect(visibleControls.length).toBeLessThanOrEqual(5);
+    expect(screen.queryByLabelText(/duration/i)).not.toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("button", { name: /add optional shoot details/i })
+    );
+    expect(screen.getByLabelText(/duration/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Printed luxury album" })
+    ).toBeInTheDocument();
+  });
 });

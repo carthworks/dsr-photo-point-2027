@@ -2,20 +2,25 @@
 
 import { useLanguage } from "@/components/LanguageContext";
 import { StudioStatusBadge } from "@/components/StudioStatusBadge";
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import { heroSlides } from "@/content/portfolio";
 import { site } from "@/content/site";
-import { EDITORIAL_EASE } from "@/lib/motion";
 import { ChevronDown, Star } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 const SLIDE_INTERVAL_MS = 6000;
+const emptySubscribe = () => () => {};
 
 export function Hero() {
   const { t } = useLanguage();
   const prefersReducedMotion = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
+  const hasMounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -36,33 +41,48 @@ export function Hero() {
     >
       {/* Background crossfade slideshow */}
       <div className="absolute inset-0 z-0" aria-hidden="true">
-        <AnimatePresence mode="sync" initial={false}>
-          <motion.div
-            key={currentSlide.id}
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 1 }}
-            animate={{
-              opacity: 1,
-              scale: prefersReducedMotion ? 1 : 1.08,
-            }}
-            exit={prefersReducedMotion ? undefined : { opacity: 0 }}
-            transition={{
-              opacity: { duration: 1.1, ease: "easeInOut" },
-              scale: { duration: 6.5, ease: "linear" },
-            }}
-            className="absolute inset-0"
-          >
-            <Image
+        {hasMounted ? (
+          <AnimatePresence mode="sync" initial={false}>
+            <motion.div
+              key={currentSlide.id}
+              initial={prefersReducedMotion ? false : { opacity: 0, scale: 1 }}
+              animate={{
+                opacity: 1,
+                scale: prefersReducedMotion ? 1 : 1.08,
+              }}
+              exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+              transition={{
+                opacity: { duration: 1.1, ease: "easeInOut" },
+                scale: { duration: 6.5, ease: "linear" },
+              }}
+              className="absolute inset-0"
+            >
+              <OptimizedImage
+                src={currentSlide.src}
+                alt={currentSlide.alt}
+                width={currentSlide.width}
+                height={currentSlide.height}
+                loading="eager"
+                fetchPriority={displayedIndex === 0 ? "high" : undefined}
+                sizes="100vw"
+                className="h-full w-full object-cover object-center"
+              />
+            </motion.div>
+          </AnimatePresence>
+        ) : (
+          <div className="absolute inset-0">
+            <OptimizedImage
               src={currentSlide.src}
               alt={currentSlide.alt}
-              fill
-              priority={displayedIndex === 0}
-              placeholder="blur"
-              blurDataURL={currentSlide.blurDataURL}
+              width={currentSlide.width}
+              height={currentSlide.height}
+              loading="eager"
+              fetchPriority="high"
               sizes="100vw"
-              className="object-cover object-center"
+              className="h-full w-full object-cover object-center"
             />
-          </motion.div>
-        </AnimatePresence>
+          </div>
+        )}
 
         {/* Lighter bottom-left editorial scrim so hero photographs shine clearly */}
         <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-midnight/20 to-ink/15" />
@@ -71,12 +91,7 @@ export function Hero() {
 
       {/* Foreground content */}
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: EDITORIAL_EASE }}
-          className="max-w-3xl"
-        >
+        <div className="max-w-3xl">
           {/* Trust pill + live IST status */}
           <div className="mb-6 flex flex-wrap items-center gap-2.5">
             <a
@@ -106,13 +121,7 @@ export function Hero() {
             className="dsr-accent-line mb-5 h-1 w-16 rounded-full"
           />
 
-          <h1
-            className="font-serif font-medium tracking-[-0.02em] text-white drop-shadow-[0_2px_14px_rgba(11,15,23,0.55)]"
-            style={{
-              fontSize: "clamp(2.5rem, 6vw, 5rem)",
-              lineHeight: 1.05,
-            }}
-          >
+          <h1 className="hero-h1 font-serif font-medium tracking-[-0.02em] text-white drop-shadow-[0_2px_14px_rgba(11,15,23,0.55)]">
             {t.hero.h1}
           </h1>
 
@@ -134,7 +143,7 @@ export function Hero() {
               {t.hero.ctaSecondary}
             </a>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       {/* Subtle slide indicators + caption (desktop) */}
@@ -179,12 +188,9 @@ export function Hero() {
           className="absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-1 text-xs font-medium tracking-[0.2em] uppercase text-pearl/70 transition-colors hover:text-cyan sm:inline-flex"
         >
           <span>Scroll</span>
-          <motion.span
-            animate={{ y: [0, 5, 0] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-          >
+          <span className="animate-bounce">
             <ChevronDown className="h-4 w-4 text-sky" aria-hidden="true" />
-          </motion.span>
+          </span>
         </a>
       )}
     </section>

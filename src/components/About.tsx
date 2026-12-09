@@ -1,12 +1,10 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
-import { motion } from "motion/react";
 import { aboutAssets } from "@/content/portfolio";
-import { fadeUp, staggerContainer, VIEWPORT_ONCE } from "@/lib/motion";
 import { BeforeAfter } from "@/components/BeforeAfter";
 import { useLanguage } from "@/components/LanguageContext";
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
 
 export function About() {
   const { locale, t } = useLanguage();
@@ -20,20 +18,14 @@ export function About() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           {/* Founder & crew on location — first on mobile, left on desktop */}
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT_ONCE}
-            className="lg:col-span-5"
-          >
+          <div className="lg:col-span-5">
             <figure className="relative overflow-hidden rounded-2xl border border-navy shadow-2xl">
-              <Image
+              <OptimizedImage
                 src={aboutAssets.portrait.src}
                 alt={aboutAssets.portrait.alt}
                 width={aboutAssets.portrait.width}
                 height={aboutAssets.portrait.height}
-                placeholder="blur"
+                loading="lazy"
                 sizes="(max-width: 1024px) 100vw, 42vw"
                 className="h-auto w-full object-cover"
               />
@@ -51,16 +43,10 @@ export function About() {
                 </span>
               </figcaption>
             </figure>
-          </motion.div>
+          </div>
 
           {/* Editorial story right */}
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={VIEWPORT_ONCE}
-            className="lg:col-span-7"
-          >
+          <div className="lg:col-span-7">
             <p className="text-xs font-semibold tracking-[0.2em] uppercase text-sky">
               {t.about.eyebrow}
             </p>
@@ -77,17 +63,10 @@ export function About() {
             </div>
 
             {/* 3-step mini process */}
-            <motion.ol
-              variants={staggerContainer}
-              initial="hidden"
-              whileInView="visible"
-              viewport={VIEWPORT_ONCE}
-              className="mt-10 grid grid-cols-1 gap-4 border-t border-gold/30 pt-8 sm:grid-cols-3"
-            >
+            <ol className="mt-10 grid grid-cols-1 gap-4 border-t border-gold/30 pt-8 sm:grid-cols-3">
               {t.about.steps.map((item) => (
-                <motion.li
+                <li
                   key={item.step}
-                  variants={fadeUp}
                   className="rounded-xl border border-navy bg-navy/25 p-5"
                 >
                   <span className="text-xs font-semibold tracking-[0.2em] text-sky">
@@ -99,21 +78,16 @@ export function About() {
                   <p className="mt-1.5 text-sm leading-relaxed text-pearl/75">
                     {item.detail}
                   </p>
-                </motion.li>
+                </li>
               ))}
-            </motion.ol>
-          </motion.div>
+            </ol>
+          </div>
         </div>
 
         {/* Before / After colour grading slider */}
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_ONCE}
-        >
+        <div>
           <BeforeAfter />
-        </motion.div>
+        </div>
       </div>
     </section>
   );

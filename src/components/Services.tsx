@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import {
   ArrowRight,
   Baby,
@@ -12,14 +11,13 @@ import {
   Heart,
   UserCheck,
 } from "lucide-react";
-import { motion } from "motion/react";
 import { services, type ServiceIconName } from "@/content/services";
 import { useBooking } from "@/components/BookingContext";
 import { useLanguage } from "@/components/LanguageContext";
 import { useToast } from "@/components/ToastContext";
+import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import { trackEvent } from "@/lib/analytics";
 import { triggerHaptic } from "@/lib/feedback";
-import { fadeUp, staggerContainer, VIEWPORT_ONCE } from "@/lib/motion";
 
 const ICONS: Record<
   ServiceIconName,
@@ -46,13 +44,7 @@ export function Services() {
       className="border-t border-espresso/10 bg-ivory py-20 sm:py-28"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_ONCE}
-          className="max-w-2xl"
-        >
+        <div className="max-w-2xl">
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-royal">
             {t.services.eyebrow}
           </p>
@@ -63,22 +55,15 @@ export function Services() {
             {t.services.heading}
           </h2>
           <p className="mt-4 text-base text-espresso/75">{t.services.sub}</p>
-        </motion.div>
+        </div>
 
-        <motion.div
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={VIEWPORT_ONCE}
-          className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
-        >
+        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => {
             const Icon = ICONS[service.icon];
             const localized = t.services.items[service.id];
             return (
-              <motion.article
+              <article
                 key={service.id}
-                variants={fadeUp}
                 className={`group flex flex-col overflow-hidden rounded-2xl border border-espresso/12 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-[0_18px_38px_-18px_rgba(26,95,204,0.32)] ${
                   service.featured ? "lg:col-span-2" : ""
                 }`}
@@ -91,22 +76,20 @@ export function Services() {
                       : "aspect-[16/10]"
                   }`}
                 >
-                  <Image
+                  <OptimizedImage
                     src={service.image.src}
                     alt={service.image.alt}
-                    fill
-                    placeholder="blur"
-                    blurDataURL={service.image.blurDataURL}
+                    width={service.image.width}
+                    height={service.image.height}
+                    loading="lazy"
                     sizes={
                       service.featured
                         ? "(max-width: 1023px) 100vw, 66vw"
                         : "(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
                     }
-                    style={{
-                      objectPosition:
-                        service.image.objectPosition ?? "center center",
-                    }}
-                    className="object-cover transition-transform duration-500 ease-out [@media(hover:hover)]:group-hover:scale-[1.05]"
+                    className={`h-full w-full object-cover transition-transform duration-500 ease-out [@media(hover:hover)]:group-hover:scale-[1.05] ${
+                      service.image.objectPositionClass ?? "object-center"
+                    }`}
                   />
                   <div
                     aria-hidden="true"
@@ -154,10 +137,10 @@ export function Services() {
                     </button>
                   </div>
                 </div>
-              </motion.article>
+              </article>
             );
           })}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

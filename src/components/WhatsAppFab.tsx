@@ -61,8 +61,7 @@ export function WhatsAppFab() {
         rel="noopener noreferrer"
         onClick={() => trackEvent("whatsapp_click", { location: "floating_fab" })}
         aria-label={`Message ${site.name} on WhatsApp`}
-        style={{ bottom: "calc(1.25rem + env(safe-area-inset-bottom))" }}
-        className={`animate-wa-pulse fixed right-5 z-30 inline-flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp text-ink shadow-xl transition-transform hover:scale-105 ${
+        className={`wa-fab-safe animate-wa-pulse fixed right-5 z-30 inline-flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp text-ink shadow-xl transition-transform hover:scale-105 ${
           pastHero ? "hidden md:inline-flex" : "inline-flex"
         }`}
       >
@@ -74,8 +73,7 @@ export function WhatsAppFab() {
         <div
           role="region"
           aria-label="Quick contact actions"
-          style={{ paddingBottom: "calc(0.625rem + env(safe-area-inset-bottom))" }}
-          className="surface-midnight fixed inset-x-0 bottom-0 z-30 border-t border-navy bg-midnight/95 px-4 pt-2.5 backdrop-blur-md md:hidden"
+          className="mobile-bar-safe surface-midnight fixed inset-x-0 bottom-0 z-30 border-t border-navy bg-midnight/95 px-4 pt-2.5 backdrop-blur-md md:hidden"
         >
           <div className="mx-auto grid max-w-md grid-cols-2 gap-3">
             <a

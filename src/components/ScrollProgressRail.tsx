@@ -79,8 +79,10 @@ export function ScrollProgressRail() {
         {/* Filled depth progress bar */}
         <span
           aria-hidden="true"
-          style={{ transform: `scaleY(${progress})` }}
-          className="dsr-accent-line pointer-events-none absolute top-4 bottom-4 left-1/2 w-[2px] origin-top -translate-x-1/2 rounded-full transition-transform duration-150 ease-out"
+          style={progress > 0 ? { transform: `scaleY(${progress})` } : undefined}
+          className={`dsr-accent-line pointer-events-none absolute top-4 bottom-4 left-1/2 w-[2px] origin-top -translate-x-1/2 rounded-full transition-transform duration-150 ease-out ${
+            progress === 0 ? "scale-y-0" : ""
+          }`}
         />
 
         {SECTIONS.map((sec) => {
