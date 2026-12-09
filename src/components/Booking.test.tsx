@@ -3,15 +3,18 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { BookingProvider } from "@/components/BookingContext";
+import { ToastProvider } from "@/components/ToastContext";
 import { Services } from "@/components/Services";
 import { Booking } from "@/components/Booking";
 
 function renderBookingFlow() {
   return render(
-    <BookingProvider>
-      <Services />
-      <Booking />
-    </BookingProvider>
+    <ToastProvider>
+      <BookingProvider>
+        <Services />
+        <Booking />
+      </BookingProvider>
+    </ToastProvider>
   );
 }
 
@@ -101,5 +104,14 @@ describe("Services -> Booking integration & form UX", () => {
     expect(writeText).toHaveBeenCalledTimes(1);
     expect(writeText.mock.calls[0][0]).toContain("*Name:* Karthikeyan");
     expect(await screen.findByText(/copied!/i)).toBeInTheDocument();
+    expect(
+      await screen.findByText(/whatsapp message copied to clipboard/i)
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /privacy policy/i })
+    ).toHaveAttribute("href", "/privacy");
+    expect(
+      screen.getByRole("link", { name: /terms & booking guidelines/i })
+    ).toHaveAttribute("href", "/terms");
   });
 });

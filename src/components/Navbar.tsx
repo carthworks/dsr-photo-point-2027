@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Menu, Phone, X } from "lucide-react";
+import { Home, Menu, Phone, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { site, phoneToTelHref } from "@/content/site";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -145,6 +145,21 @@ export function Navbar() {
             aria-label="Primary navigation"
             className="hidden items-center gap-8 lg:flex"
           >
+            <a
+              href="#top"
+              aria-label={locale === "ta" ? "முகப்பு" : "Home"}
+              aria-current={!scrolled ? "location" : undefined}
+              className={`group relative inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors ${
+                scrolled
+                  ? "text-espresso/80 hover:bg-brand/10 hover:text-royal"
+                  : "text-cyan hover:bg-white/10 hover:text-white"
+              }`}
+            >
+              <Home
+                className="h-4.5 w-4.5 transition-transform duration-200 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            </a>
             {NAV_LINKS.map((link) => {
               const isActive = activeId === link.id;
               const label = t.nav[link.key];
@@ -276,6 +291,14 @@ export function Navbar() {
               aria-label="Mobile navigation links"
               className="my-8 flex flex-col gap-3"
             >
+              <a
+                href="#top"
+                onClick={() => setDrawerOpen(false)}
+                className="inline-flex items-center gap-3 py-2 font-serif text-3xl font-medium tracking-tight text-pearl transition-colors hover:text-cyan"
+              >
+                <Home className="h-6 w-6 text-sky" aria-hidden="true" />
+                <span>{locale === "ta" ? "முகப்பு" : "Home"}</span>
+              </a>
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.id}

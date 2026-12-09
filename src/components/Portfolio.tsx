@@ -12,8 +12,10 @@ import {
 import { site } from "@/content/site";
 import { EDITORIAL_EASE, fadeUp, VIEWPORT_ONCE } from "@/lib/motion";
 import { trackEvent } from "@/lib/analytics";
+import { triggerHaptic } from "@/lib/feedback";
 import { useLanguage } from "@/components/LanguageContext";
 import { InstagramIcon } from "@/components/ui/BrandIcons";
+import { EmptyState } from "@/components/ui/EmptyState";
 import { Lightbox } from "@/components/Lightbox";
 
 export function Portfolio() {
@@ -96,11 +98,12 @@ export function Portfolio() {
                 type="button"
                 aria-selected={isSelected}
                 onClick={() => {
+                  triggerHaptic(8);
                   setActiveCategory(category);
                   setLightboxIndex(null);
                   trackEvent("portfolio_tab_select", { category });
                 }}
-                className={`relative inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors sm:min-h-11 sm:px-4 sm:text-sm ${
+                className={`relative inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-semibold transition-all active:scale-[0.97] sm:min-h-11 sm:px-4 sm:text-sm ${
                   isSelected
                     ? "border-brand text-white"
                     : "border-espresso/15 bg-white text-espresso/80 hover:border-brand/50 hover:text-royal"
@@ -130,7 +133,15 @@ export function Portfolio() {
           })}
         </div>
 
-        {/* CSS columns masonry */}
+        {/* CSS columns masonry or clean EmptyState fallback */}
+        {filteredItems.length === 0 ? (
+          <EmptyState
+            title="No work in this category yet"
+            description="New studio frames are being curated. Browse all categories to explore our latest weddings, portraits, and commercial shoots."
+            actionLabel="Show All Work"
+            onAction={() => setActiveCategory("All")}
+          />
+        ) : (
         <div
           role="tabpanel"
           aria-label={`${activeCategory} portfolio photographs`}
@@ -207,6 +218,7 @@ export function Portfolio() {
             ))}
           </AnimatePresence>
         </div>
+        )}
 
         {/* Watch more on YouTube & Instagram strip */}
         <div className="mt-12 flex flex-col items-start justify-between gap-5 rounded-2xl border border-espresso/12 bg-white px-6 py-6 sm:flex-row sm:items-center sm:px-8">

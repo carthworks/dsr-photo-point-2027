@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Link from "next/link";
 import {
   Check,
   CheckCircle2,
@@ -15,9 +16,11 @@ import { AnimatePresence, motion } from "motion/react";
 import { formatFullAddress, phoneToTelHref, site } from "@/content/site";
 import { useBooking } from "@/components/BookingContext";
 import { useLanguage } from "@/components/LanguageContext";
+import { useToast } from "@/components/ToastContext";
 import { StudioStatusBadge } from "@/components/StudioStatusBadge";
 import { InstagramIcon, WhatsAppIcon } from "@/components/ui/BrandIcons";
 import { trackEvent } from "@/lib/analytics";
+import { triggerHaptic } from "@/lib/feedback";
 import {
   buildWhatsAppMessage,
   buildWhatsAppUrl,
@@ -57,7 +60,8 @@ async function submitInquiry(data: InquiryPayload): Promise<{ ok: boolean }> {
 
 export function Booking() {
   const { selectedTypes, setSelectedTypes, toggleShootType } = useBooking();
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
+  const { showToast } = useToast();
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -101,12 +105,19 @@ export function Booking() {
         await navigator.clipboard.writeText(livePreviewMessage);
       }
       setCopied(true);
+      triggerHaptic(10);
+      showToast(
+        locale === "ta"
+          ? "WhatsApp செய்தி நகலெடுக்கப்பட்டது!"
+          : "WhatsApp message copied to clipboard",
+        "success"
+      );
       trackEvent("copy_whatsapp_message", {
         shoot_count: selectedTypes.length,
       });
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
-      // Clipboard blocked in restricted contexts
+      showToast("Unable to copy automatically — please select and copy.", "error");
     }
   };
 
@@ -153,11 +164,18 @@ export function Booking() {
     if (!validateAllAndFocus()) return;
     const url = buildWhatsAppUrl(currentPayload);
     setLastWhatsAppUrl(url);
+    triggerHaptic([12, 30, 12]);
     trackEvent("whatsapp_click", {
       location: "booking_form",
       shoot_types: selectedTypes.join(","),
     });
     openWhatsAppSafely(url);
+    showToast(
+      locale === "ta"
+        ? "உங்கள் விவரங்களுடன் WhatsApp திறக்கப்படுகிறது..."
+        : "Opening WhatsApp with your shoot details",
+      "success"
+    );
     resetForm();
   };
 
@@ -665,7 +683,7 @@ export function Booking() {
                       <button
                         type="button"
                         onClick={handleSendWhatsApp}
-                        className="inline-flex min-h-13 flex-1 items-center justify-center gap-2.5 rounded-full bg-whatsapp px-6 text-base font-bold text-ink shadow-sm transition-transform hover:-translate-y-0.5 hover:shadow-md"
+                        className="inline-flex min-h-12 flex-1 items-center justify-center gap-2.5 rounded-full bg-whatsapp px-6 text-base font-bold text-ink shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md active:scale-[0.98]"
                       >
                         <WhatsAppIcon size={20} />
                         <span>{t.booking.sendWhatsApp}</span>
@@ -674,7 +692,7 @@ export function Booking() {
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="btn-brand inline-flex min-h-13 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold disabled:opacity-60"
+                        className="btn-brand inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold disabled:opacity-60"
                       >
                         <Send className="h-4 w-4" aria-hidden="true" />
                         <span>
@@ -682,6 +700,46 @@ export function Booking() {
                         </span>
                       </button>
                     </div>
+
+                    <p className="text-[11px] leading-relaxed text-espresso/60">
+                      {locale === "ta" ? (
+                        <>
+                          விவரங்களை அனுப்புவதன் மூலம் எங்கள்{" "}
+                          <Link
+                            href="/privacy/"
+                            className="font-semibold text-royal underline-offset-2 hover:underline"
+                          >
+                            தனியுரிமைக் கொள்கை
+                          </Link>{" "}
+                          மற்றும்{" "}
+                          <Link
+                            href="/terms/"
+                            className="font-semibold text-royal underline-offset-2 hover:underline"
+                          >
+                            விதிமுறைகளுக்கு
+                          </Link>{" "}
+                          ஒப்புக்கொள்கிறீர்கள்.
+                        </>
+                      ) : (
+                        <>
+                          No spam, no hidden fees. View our{" "}
+                          <Link
+                            href="/privacy/"
+                            className="font-semibold text-royal underline-offset-2 hover:underline"
+                          >
+                            Privacy Policy
+                          </Link>{" "}
+                          and{" "}
+                          <Link
+                            href="/terms/"
+                            className="font-semibold text-royal underline-offset-2 hover:underline"
+                          >
+                            Terms &amp; Booking Guidelines
+                          </Link>
+                          .
+                        </>
+                      )}
+                    </p>
                   </motion.form>
                 )}
               </AnimatePresence>

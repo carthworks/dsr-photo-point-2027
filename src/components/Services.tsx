@@ -16,7 +16,9 @@ import { motion } from "motion/react";
 import { services, type ServiceIconName } from "@/content/services";
 import { useBooking } from "@/components/BookingContext";
 import { useLanguage } from "@/components/LanguageContext";
+import { useToast } from "@/components/ToastContext";
 import { trackEvent } from "@/lib/analytics";
+import { triggerHaptic } from "@/lib/feedback";
 import { fadeUp, staggerContainer, VIEWPORT_ONCE } from "@/lib/motion";
 
 const ICONS: Record<
@@ -34,7 +36,8 @@ const ICONS: Record<
 
 export function Services() {
   const { selectShootTypesAndScroll } = useBooking();
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
+  const { showToast } = useToast();
 
   return (
     <section
@@ -129,12 +132,19 @@ export function Services() {
                     <button
                       type="button"
                       onClick={() => {
+                        triggerHaptic(10);
                         trackEvent("service_quote_click", {
                           service: service.id,
                         });
                         selectShootTypesAndScroll(service.preselectTypes);
+                        showToast(
+                          locale === "ta"
+                            ? `${localized?.title ?? service.title} தேர்ந்தெடுக்கப்பட்டது`
+                            : `Selected ${localized?.title ?? service.title} — pick your date below`,
+                          "info"
+                        );
                       }}
-                      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-royal transition-colors hover:text-brand"
+                      className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-royal transition-all hover:text-brand active:scale-[0.98]"
                     >
                       <span>{t.services.getQuote}</span>
                       <ArrowRight
