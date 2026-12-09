@@ -147,12 +147,13 @@ export function Navbar() {
           >
             {NAV_LINKS.map((link) => {
               const isActive = activeId === link.id;
+              const label = t.nav[link.key];
               return (
                 <a
                   key={link.id}
                   href={link.href}
                   aria-current={isActive ? "location" : undefined}
-                  className={`relative py-2 text-sm font-medium tracking-wide transition-colors ${
+                  className={`group relative py-2 text-sm font-medium tracking-wide transition-colors ${
                     scrolled
                       ? isActive
                         ? "text-royal"
@@ -162,7 +163,16 @@ export function Navbar() {
                         : "text-pearl/85 hover:text-white"
                   }`}
                 >
-                  {t.nav[link.key]}
+                  <span
+                    data-label={label}
+                    className={`relative inline-block h-[1.4em] overflow-hidden align-middle after:pointer-events-none after:absolute after:inset-x-0 after:top-full after:block after:content-[attr(data-label)] after:transition-transform after:duration-300 after:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:after:hidden group-hover:after:-translate-y-full ${
+                      scrolled ? "after:text-brand" : "after:text-cyan"
+                    }`}
+                  >
+                    <span className="block origin-left transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none group-hover:-translate-y-full group-hover:-rotate-6 group-hover:opacity-0">
+                      {label}
+                    </span>
+                  </span>
                   {isActive && (
                     <span
                       aria-hidden="true"
