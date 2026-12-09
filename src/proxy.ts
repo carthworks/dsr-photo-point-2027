@@ -12,11 +12,11 @@ export function proxy(request: NextRequest) {
     font-src 'self' data:;
     object-src 'none';
     frame-src https://www.google.com https://maps.google.com https://www.youtube-nocookie.com;
-    connect-src 'self';
+    connect-src 'self'${isDev ? " ws: wss:" : ""};
     base-uri 'self';
     form-action 'self';
     frame-ancestors 'none';
-    upgrade-insecure-requests;
+    ${isDev ? "" : "upgrade-insecure-requests;"}
   `
     .replace(/\s{2,}/g, " ")
     .trim();

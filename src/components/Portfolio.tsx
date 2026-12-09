@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useMemo, useRef, useState } from "react";
-import dynamic from "next/dynamic";
 import { ExternalLink, Play } from "lucide-react";
 import {
   PORTFOLIO_CATEGORIES,
@@ -15,13 +14,9 @@ import { useLanguage } from "@/components/LanguageContext";
 import { InstagramIcon } from "@/components/ui/BrandIcons";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
+import { Lightbox } from "@/components/Lightbox";
 
 const INITIAL_ALL_COUNT = 9;
-
-const Lightbox = dynamic(
-  () => import("@/components/Lightbox").then((mod) => mod.Lightbox),
-  { ssr: false }
-);
 
 export function Portfolio() {
   const { locale, t } = useLanguage();
@@ -161,7 +156,7 @@ export function Portfolio() {
                       ? `Play ${item.title} (${item.category} film) in lightbox`
                       : `Open ${item.title} (${item.category}) in lightbox`
                   }
-                  className="group relative block w-full overflow-hidden rounded-xl bg-midnight/10 text-left shadow-xs focus-visible:ring-2 focus-visible:ring-brand"
+                  className="group relative block w-full cursor-pointer overflow-hidden rounded-xl bg-midnight/10 text-left shadow-xs focus-visible:ring-2 focus-visible:ring-brand"
                 >
                   <OptimizedImage
                     src={item.src}
@@ -276,14 +271,12 @@ export function Portfolio() {
         </div>
       </div>
 
-      {lightboxIndex !== null && (
-        <Lightbox
-          items={visibleItems}
-          currentIndex={lightboxIndex}
-          onClose={handleCloseLightbox}
-          onChangeIndex={setLightboxIndex}
-        />
-      )}
+      <Lightbox
+        items={visibleItems}
+        currentIndex={lightboxIndex}
+        onClose={handleCloseLightbox}
+        onChangeIndex={setLightboxIndex}
+      />
     </section>
   );
 }

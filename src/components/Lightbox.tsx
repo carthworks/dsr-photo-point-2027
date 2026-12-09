@@ -198,7 +198,7 @@ export function Lightbox({
                   width={currentItem.width}
                   height={currentItem.height}
                   loading="eager"
-                  sizes="90vw"
+                  sizes="(max-width: 1024px) 92vw, 960px"
                   className="max-h-[75vh] w-auto max-w-full rounded-lg object-contain shadow-2xl"
                 />
               )}
@@ -228,26 +228,28 @@ export function Lightbox({
 
           {/* Preload adjacent images off-screen */}
           <div className="sr-only" aria-hidden="true">
-            {prevItem && (
+            {prevItem && prevItem.mediaType !== "video" && (
               <OptimizedImage
                 src={prevItem.src}
                 alt=""
                 width={prevItem.width}
                 height={prevItem.height}
-                sizes="90vw"
+                sizes="(max-width: 1024px) 92vw, 960px"
                 loading="eager"
               />
             )}
-            {nextItem && nextItem.id !== prevItem?.id && (
-              <OptimizedImage
-                src={nextItem.src}
-                alt=""
-                width={nextItem.width}
-                height={nextItem.height}
-                sizes="90vw"
-                loading="eager"
-              />
-            )}
+            {nextItem &&
+              nextItem.mediaType !== "video" &&
+              nextItem.id !== prevItem?.id && (
+                <OptimizedImage
+                  src={nextItem.src}
+                  alt=""
+                  width={nextItem.width}
+                  height={nextItem.height}
+                  sizes="(max-width: 1024px) 92vw, 960px"
+                  loading="eager"
+                />
+              )}
           </div>
         </motion.div>
       )}

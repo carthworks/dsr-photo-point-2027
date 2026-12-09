@@ -1,3 +1,6 @@
+"use client";
+
+import React from "react";
 import { getImageProps, type StaticImageData } from "next/image";
 
 export interface OptimizedImageProps {
@@ -25,6 +28,7 @@ export function OptimizedImage({
   decoding = "async",
   fetchPriority,
 }: OptimizedImageProps) {
+  const rawSrc = typeof src === "string" ? src : src.src;
   const resolvedWidth =
     width ?? (typeof src === "object" && "width" in src ? src.width : undefined);
   const resolvedHeight =
@@ -46,6 +50,14 @@ export function OptimizedImage({
   const { style: _ignoredStyle, ...imgProps } = props;
   void _ignoredStyle;
 
+  const handleError = (e: React.SyntheticEvent<HTMLImageElement>) => {
+    const img = e.currentTarget;
+    if (img.dataset.fallbackApplied === "true") return;
+    img.dataset.fallbackApplied = "true";
+    img.srcset = "";
+    img.src = rawSrc;
+  };
+
   /* eslint-disable @next/next/no-img-element */
   return (
     <img
@@ -53,6 +65,7 @@ export function OptimizedImage({
       alt={alt}
       width={resolvedWidth}
       height={resolvedHeight}
+      onError={handleError}
       data-opt-img=""
       className={className}
     />
