@@ -3,7 +3,7 @@ import type { StaticImageData } from "next/image";
 import heroCoupleGrass from "../../public/images/hero-couple-grass.jpg";
 import sliderWedding from "../../public/images/slider-wedding.jpg";
 import sliderPortrait from "../../public/images/slider-portrait.jpg";
-import philosophyBridePortrait from "../../public/images/philosophy-bride-portrait.jpg";
+import muraliTeamAction from "../../public/images/murali_01.jpg";
 import processCoupleLaughing from "../../public/images/process-couple-laughing.jpg";
 import portfolioCeremonyWalk from "../../public/images/portfolio-ceremony-walk.jpg";
 import portfolioVows from "../../public/images/portfolio-vows.jpg";
@@ -112,10 +112,10 @@ export const heroSlides: HeroSlide[] = [
 
 export const aboutAssets = {
   portrait: {
-    src: philosophyBridePortrait,
-    alt: "Intimate bridal portrait showcasing refined natural-light framing and skin-tone colour grading",
-    width: 1184,
-    height: 864,
+    src: muraliTeamAction,
+    alt: "Muralidharan and the DSR Photo Point photography & film crew capturing a traditional ceremony live on location with cameras and studio strobes",
+    width: 1200,
+    height: 1398,
   },
   beforeAfter: {
     // PLACEHOLDER: replace with a true ungraded RAW vs final graded image pair from the studio

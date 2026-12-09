@@ -9,7 +9,7 @@ import { BeforeAfter } from "@/components/BeforeAfter";
 import { useLanguage } from "@/components/LanguageContext";
 
 export function About() {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
 
   return (
     <section
@@ -19,7 +19,7 @@ export function About() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          {/* Portrait image — first on mobile, left on desktop */}
+          {/* Founder & crew on location — first on mobile, left on desktop */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
@@ -27,7 +27,7 @@ export function About() {
             viewport={VIEWPORT_ONCE}
             className="lg:col-span-5"
           >
-            <div className="relative overflow-hidden rounded-2xl border border-navy shadow-2xl">
+            <figure className="relative overflow-hidden rounded-2xl border border-navy shadow-2xl">
               <Image
                 src={aboutAssets.portrait.src}
                 alt={aboutAssets.portrait.alt}
@@ -37,7 +37,20 @@ export function About() {
                 sizes="(max-width: 1024px) 100vw, 42vw"
                 className="h-auto w-full object-cover"
               />
-            </div>
+              <figcaption className="border-t border-navy bg-midnight/90 px-4 py-3 text-xs font-medium text-pearl/85">
+                <span className="font-semibold text-white">
+                  {locale === "ta"
+                    ? "முரளிதரன் & DSR குழுவினர்"
+                    : "Muralidharan & DSR Team"}
+                </span>
+                <span className="mx-2 text-sky">·</span>
+                <span>
+                  {locale === "ta"
+                    ? "கோயம்புத்தூர் நிகழ்வு படப்பிடிப்பில்"
+                    : "Behind the lens on location"}
+                </span>
+              </figcaption>
+            </figure>
           </motion.div>
 
           {/* Editorial story right */}
