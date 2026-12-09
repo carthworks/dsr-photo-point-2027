@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useMemo, useState, useSyncExternalStore } from "react";
+import React, {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import Link from "next/link";
 import {
   Check,
@@ -25,10 +31,12 @@ import { triggerHaptic } from "@/lib/feedback";
 import {
   buildWhatsAppMessage,
   buildWhatsAppUrl,
+  COUNTRY_CODES,
   DELIVERABLES,
   DURATIONS,
   formatCurrentDateTimeIST,
   formatLocationLabel,
+  normalizeCountryCode,
   openWhatsAppSafely,
   SHOOT_TYPES,
   type Deliverable,
@@ -40,7 +48,7 @@ import type { ServerClientContext } from "@/lib/clientContext";
 import {
   getTodayIsoDate,
   hasErrors,
-  normalizeIndianPhone,
+  normalizePhoneForCountry,
   validateField,
   validateInquiry,
   type InquiryErrors,
@@ -120,7 +128,10 @@ export function Booking({
   );
 
   const [name, setName] = useState("");
+  const [countryCode, setCountryCode] = useState("+91");
+  const [codeMenuOpen, setCodeMenuOpen] = useState(false);
   const [phone, setPhone] = useState("");
+  const codeDropdownRef = useRef<HTMLDivElement>(null);
   const [date, setDate] = useState("");
   const [dateNotFixed, setDateNotFixed] = useState(false);
   const [duration, setDuration] = useState<ShootDuration | "">("");
@@ -138,6 +149,29 @@ export function Booking({
   const [mapLoaded, setMapLoaded] = useState(false);
 
   const todayIso = useMemo(() => getTodayIsoDate(), []);
+
+  useEffect(() => {
+    if (!codeMenuOpen) return;
+    const handlePointerDown = (e: MouseEvent) => {
+      if (
+        codeDropdownRef.current &&
+        !codeDropdownRef.current.contains(e.target as Node)
+      ) {
+        setCodeMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setCodeMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [codeMenuOpen]);
 
   const buildEnquiryMeta = (liveTimestamp?: string): InquiryMeta => {
     const location = formatLocationLabel(
@@ -160,7 +194,8 @@ export function Booking({
 
   const currentPayload: InquiryPayload = {
     name,
-    phone: normalizeIndianPhone(phone),
+    countryCode,
+    phone: normalizePhoneForCountry(phone, countryCode),
     shootTypes: selectedTypes,
     date: dateNotFixed ? "" : date,
     dateNotFixed,
@@ -172,7 +207,11 @@ export function Booking({
   const livePreviewMessage = buildWhatsAppMessage({
     ...currentPayload,
     name: name.trim() || "Your Name",
-    phone: normalizeIndianPhone(phone) || "98XXXXXXXX",
+    phone:
+      normalizePhoneForCountry(phone, countryCode) ||
+      (normalizeCountryCode(countryCode) === "+91"
+        ? "98XXXXXXXX"
+        : "XXXXXXXX"),
     shootTypes: selectedTypes.length > 0 ? selectedTypes : ["Wedding"],
     meta: buildEnquiryMeta(),
   });
@@ -181,7 +220,11 @@ export function Booking({
     const freshMessage = buildWhatsAppMessage({
       ...currentPayload,
       name: name.trim() || "Your Name",
-      phone: normalizeIndianPhone(phone) || "98XXXXXXXX",
+      phone:
+        normalizePhoneForCountry(phone, countryCode) ||
+        (normalizeCountryCode(countryCode) === "+91"
+          ? "98XXXXXXXX"
+          : "XXXXXXXX"),
       shootTypes: selectedTypes.length > 0 ? selectedTypes : ["Wedding"],
       meta: buildEnquiryMeta(formatCurrentDateTimeIST(new Date())),
     });
@@ -234,6 +277,8 @@ export function Booking({
 
   const resetForm = () => {
     setName("");
+    setCountryCode("+91");
+    setCodeMenuOpen(false);
     setPhone("");
     setSelectedTypes([]);
     setDate("");
@@ -445,13 +490,80 @@ export function Booking({
                         >
                           {t.booking.phoneLabel} <span className="text-royal">*</span>
                         </label>
-                        <div className="mt-2 flex min-h-11 items-center overflow-hidden rounded-xl border border-espresso/20 bg-ivory/40 focus-within:border-brand focus-within:bg-white focus-within:ring-2 focus-within:ring-brand/20">
-                          <span
-                            aria-hidden="true"
-                            className="border-r border-espresso/15 px-3.5 py-2.5 text-sm font-semibold text-espresso/75"
-                          >
-                            +91
-                          </span>
+                        <div
+                          ref={codeDropdownRef}
+                          className="relative mt-2 flex min-h-11 items-center rounded-xl border border-espresso/20 bg-ivory/40 focus-within:border-brand focus-within:bg-white focus-within:ring-2 focus-within:ring-brand/20"
+                        >
+                          <div className="flex shrink-0 items-center border-r border-espresso/15">
+                            <input
+                              id="booking-country-code"
+                              name="countryCode"
+                              type="text"
+                              inputMode="tel"
+                              autoComplete="tel-country-code"
+                              aria-label="Country code"
+                              maxLength={5}
+                              value={countryCode}
+                              onChange={(e) => {
+                                const digits = e.target.value
+                                  .replace(/\D/g, "")
+                                  .slice(0, 4);
+                                const nextCode = digits ? `+${digits}` : "+";
+                                setCountryCode(nextCode);
+                                if (touched.phone) {
+                                  setErrors((prev) => ({
+                                    ...prev,
+                                    phone: validateField("phone", {
+                                      ...currentPayload,
+                                      countryCode: nextCode,
+                                      phone: normalizePhoneForCountry(
+                                        phone,
+                                        nextCode
+                                      ),
+                                    }),
+                                  }));
+                                }
+                              }}
+                              onBlur={() => {
+                                const normalized =
+                                  countryCode.replace(/\D/g, "") === ""
+                                    ? "+91"
+                                    : countryCode;
+                                if (normalized !== countryCode) {
+                                  setCountryCode(normalized);
+                                }
+                                if (touched.phone) {
+                                  setErrors((prev) => ({
+                                    ...prev,
+                                    phone: validateField("phone", {
+                                      ...currentPayload,
+                                      countryCode: normalized,
+                                      phone: normalizePhoneForCountry(
+                                        phone,
+                                        normalized
+                                      ),
+                                    }),
+                                  }));
+                                }
+                              }}
+                              className="min-h-11 w-14 bg-transparent py-2.5 pr-0.5 pl-2.5 text-center text-sm font-semibold text-espresso focus:outline-none"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => setCodeMenuOpen((prev) => !prev)}
+                              aria-label="Choose country code"
+                              aria-expanded={codeMenuOpen}
+                              aria-haspopup="listbox"
+                              className="inline-flex min-h-11 cursor-pointer items-center justify-center pr-2 pl-0.5 text-espresso/65 transition-colors hover:text-royal"
+                            >
+                              <ChevronDown
+                                className={`h-3.5 w-3.5 transition-transform duration-150 ${
+                                  codeMenuOpen ? "rotate-180" : ""
+                                }`}
+                                aria-hidden="true"
+                              />
+                            </button>
+                          </div>
                           <input
                             id="booking-phone"
                             name="phone"
@@ -459,17 +571,24 @@ export function Booking({
                             inputMode="numeric"
                             autoComplete="tel-national"
                             required
-                            maxLength={14}
+                            maxLength={18}
                             value={phone}
                             onChange={(e) => {
-                              const cleaned = e.target.value.replace(/[^\d\s-]/g, "");
+                              const cleaned = e.target.value.replace(
+                                /[^\d\s-]/g,
+                                ""
+                              );
                               setPhone(cleaned);
                               if (touched.phone) {
                                 setErrors((prev) => ({
                                   ...prev,
                                   phone: validateField("phone", {
                                     ...currentPayload,
-                                    phone: normalizeIndianPhone(cleaned),
+                                    countryCode,
+                                    phone: normalizePhoneForCountry(
+                                      cleaned,
+                                      countryCode
+                                    ),
                                   }),
                                 }));
                               }
@@ -481,9 +600,66 @@ export function Booking({
                                 ? "booking-phone-error"
                                 : undefined
                             }
-                            placeholder="98436 19091"
+                            placeholder={
+                              normalizeCountryCode(countryCode) === "+91"
+                                ? "98436 19091"
+                                : "Mobile number"
+                            }
                             className="min-h-11 w-full bg-transparent px-3.5 py-2.5 text-base text-espresso placeholder:text-espresso/45 focus:outline-none"
                           />
+
+                          {codeMenuOpen && (
+                            <ul
+                              role="listbox"
+                              aria-label="Country calling codes"
+                              className="absolute top-full left-0 z-30 mt-1.5 max-h-60 w-60 overflow-y-auto rounded-xl border border-espresso/15 bg-white p-1.5 shadow-xl"
+                            >
+                              {COUNTRY_CODES.map((item) => {
+                                const selected =
+                                  normalizeCountryCode(countryCode) ===
+                                  item.code;
+                                return (
+                                  <li key={item.code}>
+                                    <button
+                                      type="button"
+                                      role="option"
+                                      aria-selected={selected}
+                                      onClick={() => {
+                                        setCountryCode(item.code);
+                                        setCodeMenuOpen(false);
+                                        if (touched.phone) {
+                                          setErrors((prev) => ({
+                                            ...prev,
+                                            phone: validateField("phone", {
+                                              ...currentPayload,
+                                              countryCode: item.code,
+                                              phone: normalizePhoneForCountry(
+                                                phone,
+                                                item.code
+                                              ),
+                                            }),
+                                          }));
+                                        }
+                                      }}
+                                      className={`flex w-full cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-left text-xs font-medium transition-colors ${
+                                        selected
+                                          ? "bg-brand/10 font-semibold text-royal"
+                                          : "text-espresso hover:bg-ivory"
+                                      }`}
+                                    >
+                                      <span>{item.label}</span>
+                                      {selected && (
+                                        <Check
+                                          className="h-3.5 w-3.5 text-brand"
+                                          aria-hidden="true"
+                                        />
+                                      )}
+                                    </button>
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          )}
                         </div>
                         {touched.phone && errors.phone && (
                           <p

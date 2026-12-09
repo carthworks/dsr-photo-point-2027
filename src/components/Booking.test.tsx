@@ -176,4 +176,37 @@ describe("Services -> Booking integration & form UX", () => {
 
     openSpy.mockRestore();
   });
+
+  it("supports selecting country code from dropdown and editing it directly", async () => {
+    const user = userEvent.setup();
+    const openSpy = vi.spyOn(window, "open").mockImplementation(() => null);
+    renderBookingFlow();
+
+    const codeInput = screen.getByLabelText("Country code");
+    expect(codeInput).toHaveValue("+91");
+
+    // Pick UAE (+971) from dropdown
+    await user.click(
+      screen.getByRole("button", { name: /choose country code/i })
+    );
+    await user.click(screen.getByRole("option", { name: /uae \(\+971\)/i }));
+    expect(codeInput).toHaveValue("+971");
+
+    // Edit directly to UK (+44)
+    await user.clear(codeInput);
+    await user.type(codeInput, "44");
+    expect(codeInput).toHaveValue("+44");
+
+    await user.type(screen.getByLabelText(/your name/i), "Nikhil");
+    await user.type(screen.getByLabelText(/mobile number/i), "7911123456");
+    await user.click(screen.getByRole("button", { name: "Candid" }));
+    await user.click(screen.getByRole("button", { name: /send via whatsapp/i }));
+
+    expect(openSpy).toHaveBeenCalledTimes(1);
+    const decoded = decodeURIComponent(
+      String(openSpy.mock.calls[0][0]).split("?text=")[1]
+    );
+    expect(decoded).toContain("*Phone:* +44 7911123456");
+    openSpy.mockRestore();
+  });
 });

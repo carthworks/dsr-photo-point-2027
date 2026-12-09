@@ -132,4 +132,15 @@ describe("WhatsApp message builder & security", () => {
     expect(decoded).toContain("• Location: Coimbatore, TN, IN");
     expect(decoded).toContain("• IP: 49.205.12.34");
   });
+
+  it("formats non-India country codes cleanly in WhatsApp message", () => {
+    const msg = buildWhatsAppMessage({
+      name: "Meera",
+      countryCode: "+971",
+      phone: "50 123 4567",
+      shootTypes: ["Pre-Wedding"],
+    });
+
+    expect(msg).toContain("*Phone:* +971 501234567");
+  });
 });

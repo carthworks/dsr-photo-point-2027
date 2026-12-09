@@ -26,6 +26,21 @@ export const DELIVERABLES = [
 ] as const;
 export type Deliverable = (typeof DELIVERABLES)[number];
 
+export const COUNTRY_CODES = [
+  { code: "+91", label: "India (+91)", short: "IN" },
+  { code: "+971", label: "UAE (+971)", short: "AE" },
+  { code: "+1", label: "USA / Canada (+1)", short: "US" },
+  { code: "+44", label: "UK (+44)", short: "GB" },
+  { code: "+65", label: "Singapore (+65)", short: "SG" },
+  { code: "+60", label: "Malaysia (+60)", short: "MY" },
+  { code: "+61", label: "Australia (+61)", short: "AU" },
+  { code: "+974", label: "Qatar (+974)", short: "QA" },
+  { code: "+966", label: "Saudi Arabia (+966)", short: "SA" },
+  { code: "+968", label: "Oman (+968)", short: "OM" },
+  { code: "+965", label: "Kuwait (+965)", short: "KW" },
+  { code: "+49", label: "Germany (+49)", short: "DE" },
+] as const;
+
 export interface InquiryMeta {
   submittedAt?: string;
   ip?: string;
@@ -39,6 +54,7 @@ export interface InquiryMeta {
 
 export interface InquiryPayload {
   name: string;
+  countryCode?: string;
   phone: string;
   shootTypes: ShootType[];
   date?: string;
@@ -60,6 +76,15 @@ export function sanitizeText(value: string, maxLength = 500): string {
 }
 
 /**
+ * Normalizes a dialing country code to "+<1-4 digits>", defaulting to "+91".
+ */
+export function normalizeCountryCode(raw?: string): string {
+  const digits = (raw ?? "").replace(/\D/g, "").slice(0, 4);
+  if (!digits) return "+91";
+  return `+${digits}`;
+}
+
+/**
  * Formats a 10-digit Indian mobile number as "+91 XXXXX XXXXX".
  */
 function formatIndianPhoneDisplay(rawPhone: string): string {
@@ -68,6 +93,15 @@ function formatIndianPhoneDisplay(rawPhone: string): string {
     return `+91 ${digits.slice(0, 5)} ${digits.slice(5)}`;
   }
   return `+91 ${digits}`;
+}
+
+function formatPhoneDisplay(rawPhone: string, rawCode?: string): string {
+  const code = normalizeCountryCode(rawCode);
+  if (code === "+91") {
+    return formatIndianPhoneDisplay(rawPhone);
+  }
+  const digits = rawPhone.replace(/\D/g, "").slice(0, 15);
+  return `${code} ${digits}`;
 }
 
 /**
@@ -165,7 +199,7 @@ function buildMetaLines(meta?: InquiryMeta): string[] {
  */
 export function buildWhatsAppMessage(data: InquiryPayload): string {
   const cleanName = sanitizeText(data.name, 100);
-  const formattedPhone = formatIndianPhoneDisplay(data.phone);
+  const formattedPhone = formatPhoneDisplay(data.phone, data.countryCode);
   const cleanTypes = data.shootTypes.join(", ");
   const cleanMessage = data.message ? sanitizeText(data.message, 500) : "";
 

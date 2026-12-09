@@ -56,6 +56,32 @@ describe("Inquiry validation", () => {
     });
     expect(flexibleErrors.date).toBeUndefined();
   });
+
+  it("validates international phone numbers when country code is not +91", () => {
+    const validIntl = validateInquiry({
+      name: "Arjun",
+      countryCode: "+971",
+      phone: "501234567",
+      shootTypes: ["Wedding"],
+    });
+    expect(hasErrors(validIntl)).toBe(false);
+
+    const shortIntl = validateInquiry({
+      name: "Arjun",
+      countryCode: "+1",
+      phone: "12345",
+      shootTypes: ["Wedding"],
+    });
+    expect(shortIntl.phone).toBeDefined();
+
+    const invalidCode = validateInquiry({
+      name: "Arjun",
+      countryCode: "+",
+      phone: "501234567",
+      shootTypes: ["Wedding"],
+    });
+    expect(invalidCode.phone).toBeDefined();
+  });
 });
 
 describe("Security utilities", () => {

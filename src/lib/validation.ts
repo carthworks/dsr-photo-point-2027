@@ -1,5 +1,5 @@
 import type { InquiryPayload } from "@/lib/whatsapp";
-import { sanitizeText } from "@/lib/whatsapp";
+import { normalizeCountryCode, sanitizeText } from "@/lib/whatsapp";
 
 export interface InquiryErrors {
   name?: string;
@@ -10,6 +10,8 @@ export interface InquiryErrors {
 }
 
 const INDIAN_MOBILE_REGEX = /^[6-9]\d{9}$/;
+const INTL_MOBILE_REGEX = /^\d{6,15}$/;
+const COUNTRY_CODE_REGEX = /^\+\d{1,4}$/;
 
 export function normalizeIndianPhone(raw: string): string {
   const digits = raw.replace(/\D/g, "");
@@ -20,6 +22,17 @@ export function normalizeIndianPhone(raw: string): string {
     return digits.slice(1);
   }
   return digits.slice(0, 10);
+}
+
+export function normalizePhoneForCountry(
+  raw: string,
+  countryCode = "+91"
+): string {
+  const code = normalizeCountryCode(countryCode);
+  if (code === "+91") {
+    return normalizeIndianPhone(raw);
+  }
+  return raw.replace(/\D/g, "").slice(0, 15);
 }
 
 export function getTodayIsoDate(): string {
@@ -43,9 +56,23 @@ export function validateField(
       return undefined;
     }
     case "phone": {
-      const normalized = normalizeIndianPhone(data.phone);
-      if (!INDIAN_MOBILE_REGEX.test(normalized)) {
-        return "Enter a valid 10-digit Indian mobile number (starting with 6–9).";
+      if (
+        data.countryCode !== undefined &&
+        !COUNTRY_CODE_REGEX.test(data.countryCode.trim())
+      ) {
+        return "Enter a valid country code (e.g. +91 or +1).";
+      }
+      const code = normalizeCountryCode(data.countryCode);
+      if (code === "+91") {
+        const normalized = normalizeIndianPhone(data.phone);
+        if (!INDIAN_MOBILE_REGEX.test(normalized)) {
+          return "Enter a valid 10-digit Indian mobile number (starting with 6–9).";
+        }
+        return undefined;
+      }
+      const digits = normalizePhoneForCountry(data.phone, code);
+      if (!INTL_MOBILE_REGEX.test(digits)) {
+        return "Enter a valid mobile number (6–15 digits).";
       }
       return undefined;
     }
