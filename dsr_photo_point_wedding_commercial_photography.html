@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSR Photo Point — Luxury Wedding & Commercial Photography in Coimbatore</title>
+  <meta name="description" content="DSR Photo Point (DSR Photos & Videos) in Saibaba Colony, K. K. Pudur, Coimbatore. Led by Muralidharan. Wedding, candid, maternity, event & industrial photography." />
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F5',
+            obsidian: '#141414',
+            charcoal: '#1C1B19',
+            gold: '#C6A25E',
+            goldHover: '#B08D4A',
+            espresso: '#1F1D1B',
+            pearl: '#F5F2EB',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Typography & Smoothness */
+    body {
+      background-color: #FAF8F5;
+      color: #1F1D1B;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Ken Burns Slow Zoom Animation for Hero */
+    @keyframes kenBurns {
+      0% {
+        transform: scale(1) translate3d(0, 0, 0);
+      }
+      50% {
+        transform: scale(1.08) translate3d(-1%, -1%, 0);
+      }
+      100% {
+        transform: scale(1) translate3d(0, 0, 0);
+      }
+    }
+    .animate-ken-burns {
+      animation: kenBurns 22s ease-in-out infinite;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Before / After Color Grading Slider Styles */
+    .ba-slider-container {
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+    }
+    .ba-raw-filter {
+      filter: saturate(0.42) contrast(0.82) brightness(1.06) sepia(0.08);
+    }
+    .ba-range-input {
+      -webkit-appearance: none;
+      appearance: none;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      cursor: ew-resize;
+      z-index: 30;
+      margin: 0;
+    }
+    .ba-range-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 44px;
+      height: 44px;
+      background: transparent;
+      cursor: ew-resize;
+    }
+    .ba-range-input::-moz-range-thumb {
+      width: 44px;
+      height: 44px;
+      background: transparent;
+      border: none;
+      cursor: ew-resize;
+    }
+
+    /* Subtle Pulsing Ring for WhatsApp FAB */
+    @keyframes pulseRing {
+      0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55);
+      }
+      70% {
+        transform: scale(1);
+        box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
+      }
+      100% {
+        transform: scale(0.95);
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+      }
+    }
+    .whatsapp-pulse {
+      animation: pulseRing 2.4s infinite;
+    }
+
+    /* Masonry Columns Utility */
+    .masonry-grid {
+      column-count: 1;
+      column-gap: 1.25rem;
+    }
+    @media (min-width: 640px) {
+      .masonry-grid {
+        column-count: 2;
+      }
+    }
+    @media (min-width: 1024px) {
+      .masonry-grid {
+        column-count: 3;
+      }
+    }
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 1.25rem;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/30 selection:text-espresso">
+
+  <!-- =========================================================
+       1. STICKY GLASSMORPHIC NAVBAR
+  ========================================================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-obsidian/70 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#hero" class="flex flex-col group">
+          <span class="font-serif text-xl sm:text-2xl font-semibold tracking-wide text-pearl group-hover:text-gold transition-colors">
+            DSR Photo Point
+          </span>
+          <span class="text-[10px] tracking-[0.28em] uppercase text-gold font-medium -mt-0.5">
+            Coimbatore
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium text-pearl/85">
+          <a href="#portfolio" class="hover:text-gold transition-colors">Portfolio</a>
+          <a href="#films" class="hover:text-gold transition-colors">Films</a>
+          <a href="#services" class="hover:text-gold transition-colors">Services</a>
+          <a href="#instagram" class="hover:text-gold transition-colors">Instagram</a>
+          <a href="#reviews" class="hover:text-gold transition-colors">Reviews</a>
+          <a href="#contact" class="hover:text-gold transition-colors">Contact</a>
+        </nav>
+
+        <!-- Right Actions -->
+        <div class="hidden md:flex items-center space-x-4">
+          <a href="tel:+919345143445" class="flex items-center gap-2 text-sm text-pearl/90 hover:text-gold transition-colors px-3 py-2 rounded-full border border-white/15 hover:border-gold/50" aria-label="Call DSR Photo Point">
+            <i data-lucide="phone" class="w-4 h-4 text-gold"></i>
+            <span class="hidden xl:inline">+91 93451 43445</span>
+          </a>
+          <a href="#contact" class="bg-gold hover:bg-goldHover text-obsidian font-semibold text-sm px-5 py-2.5 rounded-full transition-all shadow-lg shadow-gold/20 hover:shadow-gold/30">
+            Book a Shoot
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <div class="flex items-center gap-3 lg:hidden">
+          <a href="tel:+919345143445" class="p-2.5 rounded-full bg-white/10 text-gold hover:bg-white/20 transition-colors" aria-label="Call Studio">
+            <i data-lucide="phone" class="w-4 h-4"></i>
+          </a>
+          <button id="mobileMenuBtn" class="p-2.5 rounded-xl bg-white/10 text-pearl hover:bg-white/20 transition-colors" aria-label="Open Menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-Out Drawer -->
+  <div id="mobileDrawerOverlay" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300"></div>
+  <aside id="mobileDrawer" class="fixed top-0 right-0 z-50 h-full w-80 max-w-[85vw] bg-obsidian text-pearl border-l border-white/10 transform translate-x-full transition-transform duration-300 flex flex-col justify-between p-6">
+    <div>
+      <div class="flex items-center justify-between pb-6 border-b border-white/10">
+        <div>
+          <p class="font-serif text-xl font-semibold text-pearl">DSR Photo Point</p>
+          <p class="text-[10px] tracking-[0.25em] uppercase text-gold">Coimbatore</p>
+        </div>
+        <button id="closeMobileMenuBtn" class="p-2 rounded-xl bg-white/10 text-pearl hover:text-gold transition-colors" aria-label="Close Menu">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <nav class="mt-8 flex flex-col space-y-5 text-lg font-medium">
+        <a href="#portfolio" class="mobile-nav-link hover:text-gold transition-colors">Portfolio</a>
+        <a href="#films" class="mobile-nav-link hover:text-gold transition-colors">Wedding Films</a>
+        <a href="#services" class="mobile-nav-link hover:text-gold transition-colors">Services</a>
+        <a href="#experience" class="mobile-nav-link hover:text-gold transition-colors">Our Craft</a>
+        <a href="#instagram" class="mobile-nav-link hover:text-gold transition-colors">Instagram</a>
+        <a href="#reviews" class="mobile-nav-link hover:text-gold transition-colors">Reviews</a>
+        <a href="#contact" class="mobile-nav-link hover:text-gold transition-colors">Contact & Booking</a>
+      </nav>
+    </div>
+    <div class="pt-6 border-t border-white/10 space-y-3">
+      <a href="#contact" class="mobile-nav-link block w-full text-center bg-gold hover:bg-goldHover text-obsidian font-semibold py-3 rounded-full transition-colors">
+        Check Date Availability
+      </a>
+      <a href="tel:+919345143445" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-full border border-white/20 text-sm text-pearl/90 hover:border-gold">
+        <i data-lucide="phone" class="w-4 h-4 text-gold"></i>
+        +91 93451 43445
+      </a>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       2. CINEMATIC HERO SECTION
+  ========================================================== -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-obsidian pt-20">
+    <!-- Background Image with Ken Burns Slow Zoom -->
+    <div class="absolute inset-0 z-0 overflow-hidden">
+      <img
+        src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=2000&q=85"
+        onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/141414/C6A25E?text=DSR+Photo+Point+Coimbatore';"
+        alt="Luxury South Indian Wedding Photography by DSR Photo Point"
+        class="w-full h-full object-cover animate-ken-burns opacity-60"
+      />
+      <!-- Dark Editorial Vignette Overlay -->
+      <div class="absolute inset-0 bg-gradient-to-b from-obsidian/80 via-obsidian/45 to-obsidian/95"></div>
+      <div class="absolute inset-0 bg-radial from-transparent to-obsidian/60"></div>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center py-20">
+      <!-- Floating Glass Trust Pill -->
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs sm:text-sm text-pearl mb-8 shadow-xl">
+        <span class="text-gold font-semibold">★ 5.0 Rated on Google</span>
+        <span class="text-white/40">•</span>
+        <span class="text-pearl/90">14 Reviews • Saibaba Colony, Coimbatore</span>
+      </div>
+
+      <!-- Headline -->
+      <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-semibold text-pearl leading-[1.12] tracking-tight mb-6">
+        Framing Moments That <span class="italic text-gold font-normal">Outlive Time.</span>
+      </h1>
+
+      <!-- Subheadline -->
+      <p class="max-w-2xl mx-auto text-base sm:text-lg text-pearl/80 leading-relaxed mb-10 font-light">
+        Luxury wedding, candid, and commercial photography &amp; videography in Coimbatore—crafted with timeless elegance and passion by <strong class="text-pearl font-medium">Muralidharan &amp; team</strong>.
+      </p>
+
+      <!-- Dual CTAs -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#contact" class="w-full sm:w-auto bg-gold hover:bg-goldHover text-obsidian font-semibold px-8 py-4 rounded-full transition-all shadow-xl shadow-gold/20 hover:-translate-y-0.5 flex items-center justify-center gap-2">
+          <span>Check Date Availability</span>
+          <i data-lucide="calendar-check" class="w-4 h-4"></i>
+        </a>
+        <a href="#portfolio" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 backdrop-blur-md text-pearl border border-white/25 font-medium px-8 py-4 rounded-full transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
+          <span>Explore Portfolio</span>
+          <i data-lucide="arrow-down-right" class="w-4 h-4 text-gold"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Subtle Scroll Indicator -->
+    <a href="#stats" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-pearl/60 hover:text-gold transition-colors">
+      <span class="text-[10px] uppercase tracking-[0.25em]">Scroll</span>
+      <div class="w-5 h-8 rounded-full border border-white/30 flex justify-center pt-1.5">
+        <div class="w-1 h-2 bg-gold rounded-full animate-bounce"></div>
+      </div>
+    </a>
+  </section>
+
+  <!-- =========================================================
+       3. TRUST & STATS STRIP (DARK CHARCOAL)
+  ========================================================== -->
+  <section id="stats" class="bg-obsidian border-y border-white/10 text-pearl py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
+        <div class="flex items-center gap-4 pt-4 sm:pt-0 sm:pl-4 first:pl-0 first:pt-0">
+          <div class="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold shrink-0">
+            <i data-lucide="star" class="w-6 h-6 fill-gold"></i>
+          </div>
+          <div>
+            <p class="font-serif text-xl font-semibold text-pearl">5.0 ★ Google Rating</p>
+            <p class="text-xs text-pearl/65">14 Verified Client Reviews</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 pt-6 sm:pt-0 sm:pl-6">
+          <div class="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold shrink-0">
+            <i data-lucide="book-open" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <p class="font-serif text-xl font-semibold text-pearl">Luxury Albums</p>
+            <p class="text-xs text-pearl/65">Signature Post-Processing</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 pt-6 sm:pt-0 sm:pl-6">
+          <div class="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold shrink-0">
+            <i data-lucide="camera" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <p class="font-serif text-xl font-semibold text-pearl">Full-Service Studio</p>
+            <p class="text-xs text-pearl/65">Weddings to Industrial</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 pt-6 sm:pt-0 sm:pl-6">
+          <div class="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/30 flex items-center justify-center text-gold shrink-0">
+            <i data-lucide="clock" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <p class="font-serif text-xl font-semibold text-pearl">Mon–Sat | 9AM–9PM</p>
+            <p class="text-xs text-pearl/65">Saibaba Colony, K. K. Pudur</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. INTERACTIVE PORTFOLIO SHOWCASE
+  ========================================================== -->
+  <section id="portfolio" class="py-24 bg-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <p class="text-xs uppercase tracking-[0.28em] text-gold font-semibold mb-3">Selected Works</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-espresso mb-4">Our Visual Stories</h2>
+        <p class="text-espresso/70 text-sm sm:text-base">
+          From vibrant South Indian muhurthams to intimate maternity portraits and precision commercial shoots.
+        </p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div id="portfolioFilters" class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12 reveal">
+        <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-obsidian text-pearl shadow-md">
+          All
+        </button>
+        <button data-filter="wedding" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-espresso/80 border border-espresso/10 hover:border-gold">
+          Weddings &amp; Pre-Wedding
+        </button>
+        <button data-filter="candid" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-espresso/80 border border-espresso/10 hover:border-gold">
+          Candid
+        </button>
+        <button data-filter="maternity" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-espresso/80 border border-espresso/10 hover:border-gold">
+          Maternity &amp; Baby
+        </button>
+        <button data-filter="corporate" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all bg-white text-espresso/80 border border-espresso/10 hover:border-gold">
+          Events &amp; Corporate
+        </button>
+      </div>
+
+      <!-- Responsive Masonry Photo Grid (Populated via JS for Lightbox Sync) -->
+      <div id="portfolioGrid" class="masonry-grid reveal"></div>
+    </div>
+  </section>
+
+  <!-- Full-Screen Lightbox Modal -->
+  <div id="lightboxModal" class="fixed inset-0 z-[100] bg-obsidian/95 backdrop-blur-md hidden items-center justify-center p-4 sm:p-8">
+    <button id="lightboxClose" class="absolute top-5 right-5 p-3 rounded-full bg-white/10 text-pearl hover:bg-gold hover:text-obsidian transition-colors z-20" aria-label="Close Lightbox">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+    <button id="lightboxPrev" class="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 text-pearl hover:bg-gold hover:text-obsidian transition-colors z-20" aria-label="Previous Image">
+      <i data-lucide="chevron-left" class="w-6 h-6"></i>
+    </button>
+    <button id="lightboxNext" class="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 text-pearl hover:bg-gold hover:text-obsidian transition-colors z-20" aria-label="Next Image">
+      <i data-lucide="chevron-right" class="w-6 h-6"></i>
+    </button>
+
+    <div class="max-w-5xl w-full flex flex-col items-center">
+      <img id="lightboxImg" src="" alt="Portfolio Preview" class="max-h-[78vh] w-auto rounded-2xl shadow-2xl object-contain" />
+      <div class="mt-4 text-center">
+        <p id="lightboxCategory" class="text-xs uppercase tracking-[0.2em] text-gold font-medium"></p>
+        <h3 id="lightboxTitle" class="font-serif text-xl sm:text-2xl text-pearl mt-1"></h3>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       5. WEDDING FILMS & YOUTUBE VIDEO SHOWCASE (DARK SECTION)
+  ========================================================== -->
+  <section id="films" class="py-24 bg-obsidian text-pearl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+        <div>
+          <p class="text-xs uppercase tracking-[0.28em] text-gold font-semibold mb-3">Motion &amp; Cinema</p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-pearl">Cinematic Wedding Films</h2>
+        </div>
+        <p class="text-pearl/70 max-w-md text-sm sm:text-base">
+          Relive the laughter, music, and sacred rituals in 4K cinema. Select a film below to watch our storytelling style.
+        </p>
+      </div>
+
+      <!--
+        NOTE FOR DSR PHOTO POINT STUDIO:
+        To feature your own YouTube videos, simply replace the `youtubeId` values
+        inside the `filmPlaylist` array in the JavaScript section at the bottom of this file!
+      -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start reveal">
+        <!-- Main 16:9 YouTube Player -->
+        <div class="lg:col-span-8">
+          <div class="relative w-full pt-[56.25%] rounded-3xl overflow-hidden bg-charcoal border border-white/10 shadow-2xl">
+            <iframe
+              id="youtubePlayer"
+              class="absolute inset-0 w-full h-full"
+              src="https://www.youtube.com/embed/ysz5S6PUM-U?rel=0&modestbranding=1"
+              title="DSR Photo Point Wedding Film"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
+            <div>
+              <span id="activeFilmTag" class="text-xs uppercase tracking-widest text-gold font-semibold">Featured Film</span>
+              <h3 id="activeFilmTitle" class="font-serif text-2xl text-pearl mt-1">Traditional South Indian Wedding Film</h3>
+            </div>
+            <a href="#contact" class="inline-flex items-center gap-2 text-sm text-gold hover:text-pearl transition-colors font-medium">
+              <span>Inquire for Wedding Cinema</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive 4-Film Playlist Selector -->
+        <div class="lg:col-span-4 space-y-3" id="filmPlaylistContainer">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. SERVICES SECTION (INTERACTIVE BENTO CARDS)
+  ========================================================== -->
+  <section id="services" class="py-24 bg-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <p class="text-xs uppercase tracking-[0.28em] text-gold font-semibold mb-3">What We Do</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-espresso mb-4">Tailored Photography Services</h2>
+        <p class="text-espresso/70 text-sm sm:text-base">
+          Whether it is a grand three-day Coimbatore wedding or a precision industrial catalog, we bring studio-grade excellence to every frame.
+        </p>
+      </div>
+
+      <!-- 5 Interactive Bento Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 reveal">
+        <!-- Card 1 -->
+        <div class="lg:col-span-3 group bg-white rounded-3xl p-8 border border-espresso/10 hover:border-gold transition-all duration-300 hover:-translate-y-1.5 shadow-sm hover:shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-ivory border border-gold/30 flex items-center justify-center text-gold mb-6 group-hover:bg-gold group-hover:text-obsidian transition-colors">
+              <i data-lucide="heart" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-espresso mb-3">Wedding &amp; Pre-Wedding</h3>
+            <p class="text-espresso/70 text-sm leading-relaxed mb-6">
+              Traditional &amp; cinematic wedding films, editorial couple portraits, and seamless multi-day coverage capturing every ritual and blessing.
+            </p>
+          </div>
+          <button onclick="selectServiceAndScroll('Wedding')" class="inline-flex items-center gap-2 text-sm font-semibold text-espresso group-hover:text-gold transition-colors">
+            <span>Get Quote</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+          </button>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="lg:col-span-3 group bg-white rounded-3xl p-8 border border-espresso/10 hover:border-gold transition-all duration-300 hover:-translate-y-1.5 shadow-sm hover:shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-ivory border border-gold/30 flex items-center justify-center text-gold mb-6 group-hover:bg-gold group-hover:text-obsidian transition-colors">
+              <i data-lucide="sparkles" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-espresso mb-3">Candid Photography &amp; Videography</h3>
+            <p class="text-espresso/70 text-sm leading-relaxed mb-6">
+              Unscripted, raw emotional storytelling and high-energy highlight reels that capture genuine glances, tears of joy, and spontaneous celebrations.
+            </p>
+          </div>
+          <button onclick="selectServiceAndScroll('Candid')" class="inline-flex items-center gap-2 text-sm font-semibold text-espresso group-hover:text-gold transition-colors">
+            <span>Get Quote</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+          </button>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="lg:col-span-2 group bg-white rounded-3xl p-8 border border-espresso/10 hover:border-gold transition-all duration-300 hover:-translate-y-1.5 shadow-sm hover:shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-ivory border border-gold/30 flex items-center justify-center text-gold mb-6 group-hover:bg-gold group-hover:text-obsidian transition-colors">
+              <i data-lucide="baby" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-espresso mb-3">Maternity, Newborn &amp; Baby Showers</h3>
+            <p class="text-espresso/70 text-sm leading-relaxed mb-6">
+              Warm, comfortable studio and outdoor sessions designed around expectant mothers, newborns, and joyful Valaikappu ceremonies.
+            </p>
+          </div>
+          <button onclick="selectServiceAndScroll('Maternity/Newborn')" class="inline-flex items-center gap-2 text-sm font-semibold text-espresso group-hover:text-gold transition-colors">
+            <span>Get Quote</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+          </button>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="lg:col-span-2 group bg-white rounded-3xl p-8 border border-espresso/10 hover:border-gold transition-all duration-300 hover:-translate-y-1.5 shadow-sm hover:shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-ivory border border-gold/30 flex items-center justify-center text-gold mb-6 group-hover:bg-gold group-hover:text-obsidian transition-colors">
+              <i data-lucide="party-popper" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-espresso mb-3">Events &amp; Family Celebrations</h3>
+            <p class="text-espresso/70 text-sm leading-relaxed mb-6">
+              Receptions, engagements, milestone birthdays, and intimate family gatherings documented with warmth and complete coverage.
+            </p>
+          </div>
+          <button onclick="selectServiceAndScroll('Baby Shower')" class="inline-flex items-center gap-2 text-sm font-semibold text-espresso group-hover:text-gold transition-colors">
+            <span>Get Quote</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+          </button>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="lg:col-span-2 group bg-obsidian text-pearl rounded-3xl p-8 border border-gold/30 hover:border-gold transition-all duration-300 hover:-translate-y-1.5 shadow-lg flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/40 flex items-center justify-center text-gold mb-6 group-hover:bg-gold group-hover:text-obsidian transition-colors">
+              <i data-lucide="briefcase" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-xl font-semibold text-pearl mb-3">Product, Industrial &amp; Album Craft</h3>
+            <p class="text-pearl/70 text-sm leading-relaxed mb-6">
+              High-precision commercial &amp; corporate photography for Coimbatore businesses, plus bespoke album post-processing and retouching.
+            </p>
+          </div>
+          <button onclick="selectServiceAndScroll('Product/Industrial')" class="inline-flex items-center gap-2 text-sm font-semibold text-gold hover:text-pearl transition-colors">
+            <span>Get Quote</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. THE DSR EXPERIENCE (ABOUT MURALIDHARAN & BEFORE/AFTER)
+  ========================================================== -->
+  <section id="experience" class="py-24 bg-white border-y border-espresso/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <!-- Left: Interactive Before / After Color Grading Slider -->
+        <div class="lg:col-span-6 reveal">
+          <div class="ba-slider-container rounded-3xl shadow-2xl aspect-[4/3] bg-obsidian border border-espresso/10">
+            <!-- After Image (Full Color Graded Final Edit) -->
+            <img
+              src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1200&q=85"
+              onerror="this.onerror=null;this.src='https://placehold.co/1000x750/141414/C6A25E?text=Final+Graded+Edit';"
+              alt="Color Graded Final Edit by DSR Photo Point"
+              class="w-full h-full object-cover"
+            />
+
+            <!-- Before Image (Simulated Flat RAW Photo clipped dynamically) -->
+            <div id="baBeforeWrapper" class="absolute inset-0 overflow-hidden" style="clip-path: inset(0 50% 0 0);">
+              <img
+                src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1200&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/1000x750/333333/CCCCCC?text=Original+RAW';"
+                alt="Original Ungraded RAW Photo"
+                class="w-full h-full object-cover ba-raw-filter"
+              />
+            </div>
+
+            <!-- Vertical Divider Line & Drag Handle -->
+            <div id="baDivider" class="absolute top-0 bottom-0 w-0.5 bg-white/90 shadow-lg pointer-events-none z-20" style="left: 50%;">
+              <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-gold text-obsidian shadow-xl border-2 border-white flex items-center justify-center">
+                <i data-lucide="move-horizontal" class="w-5 h-5"></i>
+              </div>
+            </div>
+
+            <!-- Labels -->
+            <span class="absolute top-4 left-4 z-10 px-3 py-1 rounded-full bg-obsidian/70 backdrop-blur-md text-[11px] uppercase tracking-wider text-pearl font-medium pointer-events-none">
+              RAW Capture
+            </span>
+            <span class="absolute top-4 right-4 z-10 px-3 py-1 rounded-full bg-gold/90 text-[11px] uppercase tracking-wider text-obsidian font-semibold pointer-events-none">
+              DSR Signature Grade
+            </span>
+
+            <!-- Accessible Range Input for Smooth Mouse & Touch Dragging -->
+            <input
+              id="baRangeInput"
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              aria-label="Compare RAW photo and DSR Color Graded edit"
+              class="ba-range-input"
+            />
+          </div>
+          <p class="text-center text-xs text-espresso/60 mt-3 flex items-center justify-center gap-1.5">
+            <i data-lucide="hand" class="w-3.5 h-3.5 text-gold"></i>
+            Drag the slider left or right to see our signature album color grading
+          </p>
+        </div>
+
+        <!-- Right: Story of Muralidharan & Album Craft -->
+        <div class="lg:col-span-6 reveal">
+          <p class="text-xs uppercase tracking-[0.28em] text-gold font-semibold mb-3">The DSR Experience</p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-espresso leading-tight mb-6">
+            Led by Muralidharan. Built on Trust &amp; Craft.
+          </h2>
+          <p class="text-espresso/75 text-base leading-relaxed mb-5">
+            Located in the heart of <strong class="text-espresso">Saibaba Colony, K. K. Pudur</strong>, DSR Photo Point (DSR Photos &amp; Videos) has earned a reputation in Coimbatore for combining warm personal care with technical mastery.
+          </p>
+          <p class="text-espresso/75 text-base leading-relaxed mb-8">
+            Owner <strong class="text-espresso">Muralidharan</strong> personally oversees every booking—from planning lighting and timelines to our signature <strong class="text-espresso">handcrafted album post-processing</strong>. Every skin tone, silk saree hue, and candid smile is color-graded to remain timeless for generations.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+            <div class="p-4 rounded-2xl bg-ivory border border-espresso/10">
+              <p class="font-serif text-lg font-semibold text-espresso">Responsive Team</p>
+              <p class="text-xs text-espresso/70 mt-1">Punctual, polite, and unobtrusive during sacred ceremonies.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-ivory border border-espresso/10">
+              <p class="font-serif text-lg font-semibold text-espresso">Heirloom Albums</p>
+              <p class="text-xs text-espresso/70 mt-1">Lay-flat luxury prints with custom editorial layouts.</p>
+            </div>
+          </div>
+
+          <a href="#contact" class="inline-flex items-center gap-2 bg-obsidian hover:bg-charcoal text-pearl px-7 py-3.5 rounded-full text-sm font-semibold transition-all shadow-lg">
+            <span>Schedule a Studio Visit</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 text-gold"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       8. INSTAGRAM SHOWCASE (@dsr.photopoint)
+  ========================================================== -->
+  <section id="instagram" class="py-24 bg-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Instagram Header -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-12 reveal">
+        <div class="flex items-center gap-4">
+          <div class="w-16 h-16 rounded-full p-0.5 bg-gradient-to-tr from-gold via-amber-500 to-rose-500 shrink-0">
+            <div class="w-full h-full rounded-full bg-obsidian flex items-center justify-center text-gold font-serif text-xl font-bold">
+              DSR
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">@dsr.photopoint</h2>
+              <span class="px-2 py-0.5 text-[10px] uppercase tracking-wider bg-gold/20 text-espresso font-semibold rounded-full">Coimbatore</span>
+            </div>
+            <p class="text-sm text-espresso/70 mt-1">
+              Weddings • Candid Reels • Maternity • Commercial | Saibaba Colony, Coimbatore
+            </p>
+          </div>
+        </div>
+
+        <a
+          href="https://www.instagram.com/dsr.photopoint/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 bg-obsidian hover:bg-gold hover:text-obsidian text-pearl font-semibold text-sm px-6 py-3.5 rounded-full transition-all shadow-md"
+        >
+          <i data-lucide="instagram" class="w-4 h-4"></i>
+          <span>Follow on Instagram</span>
+        </a>
+      </div>
+
+      <!-- 6-Tile Square Instagram Grid -->
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 reveal">
+        <!-- Tile 1 (Reel) -->
+        <a href="https://www.instagram.com/dsr.photopoint/" target="_blank" rel="noopener noreferrer" class="group relative aspect-square rounded-2xl overflow-hidden bg-obsidian">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x600/141414/C6A25E?text=Instagram+Reel';" alt="Wedding Reel" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+          <div class="absolute top-3 right-3 text-white drop-shadow">
+            <i data-lucide="clapperboard" class="w-4 h-4"></i>
+          </div>
+          <div class="absolute inset-0 bg-obsidian/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-4 text-center">
+            <i data-lucide="play" class="w-7 h-7 text-gold fill-gold mb-2"></i>
+            <p class="text-xs text-pearl font-medium line-clamp-2">Muhurtham Teaser Reel • Coimbatore</p>
+          </div>
+        </a>
+
+        <!-- Tile 2 (Photo) -->
+        <a href="https://www.instagram.com/dsr.photopoint/" target="_blank" rel="noopener noreferrer" class="group relative aspect-square rounded-2xl overflow-hidden bg-obsidian">
+          <img src="https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x600/141414/C6A25E?text=Bridal+Portrait';" alt="Bridal Portrait" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+          <div class="absolute inset-0 bg-obsidian/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-4 text-center">
+            <i data-lucide="instagram" class="w-6 h-6 text-gold mb-2"></i>
+            <p class="text-xs text-pearl font-medium line-clamp-2">Timeless Bridal Jewellery &amp; Portraits</p>
+          </div>
+        </a>
+
+        <!-- Tile 3 (Reel) -->
+        <a href="https://www.instagram.com/dsr.photopoint/" target="_blank" rel="noopener noreferrer" class="group relative aspect-square rounded-2xl overflow-hidden bg-obsidian">
+          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x600/141414/C6A25E?text=Candid+Reel';" alt="Candid Couple Reel" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+          <div class="absolute top-3 right-3 text-white drop-shadow">
+            <i data-lucide="clapperboard" class="w-4 h-4"></i>
+          </div>
+          <div class="absolute inset-0 bg-obsidian/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-4 text-center">
+            <i data-lucide="play" class="w-7 h-7 text-gold fill-gold mb-2"></i>
+            <p class="text-xs text-pearl font-medium line-clamp-2">Golden Hour Pre-Wedding Story</p>
+          </div>
+        </a>
+
+        <!-- Tile 4 (Photo) -->
+        <a href="https://www.instagram.com/dsr.photopoint/" target="_blank" rel="noopener noreferrer" class="group relative aspect-square rounded-2xl overflow-hidden bg-obsidian">
+          <img src="https://images.unsplash.com/photo-1544126592-807ade215a0b?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x600/141414/C6A25E?text=Maternity';" alt="Maternity Session" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+          <div class="absolute inset-0 bg-obsidian/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-4 text-center">
+            <i data-lucide="instagram" class="w-6 h-6 text-gold mb-2"></i>
+            <p class="text-xs text-pearl font-medium line-clamp-2">Warm Maternity &amp; Baby Shower Glow</p>
+          </div>
+        </a>
+
+        <!-- Tile 5 (Reel) -->
+        <a href="https://www.instagram.com/dsr.photopoint/" target="_blank" rel="noopener noreferrer" class="group relative aspect-square rounded-2xl overflow-hidden bg-obsidian">
+          <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x600/141414/C6A25E?text=Reception+Reel';" alt="Reception Highlight" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+          <div class="absolute top-3 right-3 text-white drop-shadow">
+            <i data-lucide="clapperboard" class="w-4 h-4"></i>
+          </div>
+          <div class="absolute inset-0 bg-obsidian/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-4 text-center">
+            <i data-lucide="play" class="w-7 h-7 text-gold fill-gold mb-2"></i>
+            <p class="text-xs text-pearl font-medium line-clamp-2">Evening Reception Highlights</p>
+          </div>
+        </a>
+
+        <!-- Tile 6 (Photo) -->
+        <a href="https://www.instagram.com/dsr.photopoint/" target="_blank" rel="noopener noreferrer" class="group relative aspect-square rounded-2xl overflow-hidden bg-obsidian">
+          <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=600&q=80" onerror="this.onerror=null;this.src='https://placehold.co/600x600/141414/C6A25E?text=Studio+BTS';" alt="Studio Behind the Scenes" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+          <div class="absolute inset-0 bg-obsidian/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-4 text-center">
+            <i data-lucide="instagram" class="w-6 h-6 text-gold mb-2"></i>
+            <p class="text-xs text-pearl font-medium line-clamp-2">Behind the Lens • DSR Studio</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       9. CLIENT LOVE (TESTIMONIALS)
+  ========================================================== -->
+  <section id="reviews" class="py-24 bg-obsidian text-pearl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header + Prominent Google 5.0 Badge -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+        <div>
+          <p class="text-xs uppercase tracking-[0.28em] text-gold font-semibold mb-3">Client Love</p>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-pearl">Words From Our Families</h2>
+        </div>
+
+        <div class="inline-flex items-center gap-4 bg-white/5 border border-white/10 rounded-2xl px-5 py-3.5">
+          <div class="text-3xl font-serif font-bold text-gold">5.0</div>
+          <div>
+            <div class="flex items-center gap-0.5 text-gold">
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+            </div>
+            <p class="text-xs text-pearl/70 mt-0.5">Based on 14 Google Maps Reviews</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Editorial Testimonial Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+        <article class="bg-charcoal border border-white/10 rounded-3xl p-8 flex flex-col justify-between hover:border-gold/50 transition-colors">
+          <div>
+            <div class="flex gap-1 text-gold mb-5">
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+            </div>
+            <p class="font-serif text-lg text-pearl/95 leading-relaxed mb-6">
+              "The album quality exceeded all our expectations! Muralidharan and his team captured every candid emotion of our wedding without ever making us feel posed."
+            </p>
+          </div>
+          <div class="pt-4 border-t border-white/10">
+            <p class="font-semibold text-sm text-pearl">Karthik &amp; Divya</p>
+            <p class="text-xs text-gold">Wedding &amp; Candid Coverage • Coimbatore</p>
+          </div>
+        </article>
+
+        <article class="bg-charcoal border border-white/10 rounded-3xl p-8 flex flex-col justify-between hover:border-gold/50 transition-colors">
+          <div>
+            <div class="flex gap-1 text-gold mb-5">
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+            </div>
+            <p class="font-serif text-lg text-pearl/95 leading-relaxed mb-6">
+              "Super responsive team from day one. They guided us patiently through our baby shower and maternity shoot, and delivered the edited photos right on schedule."
+            </p>
+          </div>
+          <div class="pt-4 border-t border-white/10">
+            <p class="font-semibold text-sm text-pearl">Priya &amp; Arvind</p>
+            <p class="text-xs text-gold">Baby Shower &amp; Maternity • Saibaba Colony</p>
+          </div>
+        </article>
+
+        <article class="bg-charcoal border border-white/10 rounded-3xl p-8 flex flex-col justify-between hover:border-gold/50 transition-colors">
+          <div>
+            <div class="flex gap-1 text-gold mb-5">
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-gold"></i>
+            </div>
+            <p class="font-serif text-lg text-pearl/95 leading-relaxed mb-6">
+              "We hired DSR Photos &amp; Videos for our corporate event and industrial product catalog. Crisp lighting, professional crew, and truly hassle-free shoot experience."
+            </p>
+          </div>
+          <div class="pt-4 border-t border-white/10">
+            <p class="font-semibold text-sm text-pearl">Senthil Kumar</p>
+            <p class="text-xs text-gold">Industrial &amp; Corporate Shoot • Coimbatore</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       10. SMART INTERACTIVE BOOKING & CONTACT SECTION
+  ========================================================== -->
+  <section id="contact" class="py-24 bg-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <p class="text-xs uppercase tracking-[0.28em] text-gold font-semibold mb-3">Let's Create Together</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-espresso mb-4">Book Your Shoot</h2>
+        <p class="text-espresso/70 text-sm sm:text-base">
+          Share your event date, shoot type, and deliverables needed. Send your inquiry directly or launch a pre-filled WhatsApp chat with Muralidharan.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Left Column: Studio Info & Google Maps -->
+        <div class="lg:col-span-5 space-y-6 reveal">
+          <div class="bg-white rounded-3xl p-8 border border-espresso/10 shadow-sm space-y-6">
+            <div>
+              <h3 class="font-serif text-2xl font-semibold text-espresso">DSR Photo Point</h3>
+              <p class="text-xs uppercase tracking-widest text-gold font-semibold mt-1">DSR Photos &amp; Videos • Led by Muralidharan</p>
+            </div>
+
+            <div class="space-y-4 text-sm text-espresso/80">
+              <div class="flex items-start gap-3.5">
+                <i data-lucide="map-pin" class="w-5 h-5 text-gold shrink-0 mt-0.5"></i>
+                <p>
+                  Village Complex, 2, 6th St (Maniam Velappar 6th Street), Saibaba Colony, K. K. Pudur, Coimbatore, Tamil Nadu 641038
+                </p>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <i data-lucide="clock" class="w-5 h-5 text-gold shrink-0 mt-0.5"></i>
+                <div>
+                  <p class="font-medium text-espresso">Monday – Saturday: 9:00 AM – 9:00 PM</p>
+                  <p class="text-xs text-espresso/60">Appointments recommended for studio consultations</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <i data-lucide="phone" class="w-5 h-5 text-gold shrink-0 mt-0.5"></i>
+                <div class="flex flex-col space-y-1">
+                  <a href="tel:+919345143445" class="font-semibold text-espresso hover:text-gold transition-colors">+91 93451 43445</a>
+                  <a href="tel:+919843619091" class="font-semibold text-espresso hover:text-gold transition-colors">+91 98436 19091</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Direct External Links -->
+            <div class="pt-4 border-t border-espresso/10 flex flex-wrap gap-3">
+              <a
+                href="https://www.instagram.com/dsr.photopoint/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ivory border border-espresso/15 text-xs font-semibold text-espresso hover:border-gold hover:text-gold transition-colors"
+              >
+                <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+                Instagram
+              </a>
+              <a
+                href="https://www.justdial.com/Coimbatore/Dsr-Photos-Videos-KK-Pudur-back-to-kannan-department-store-Saibaba-Colony/0422PX422-X422-110224152524-D6N5_BZDET"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ivory border border-espresso/15 text-xs font-semibold text-espresso hover:border-gold hover:text-gold transition-colors"
+              >
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                Justdial Profile
+              </a>
+            </div>
+          </div>
+
+          <!-- Embedded Google Map centered on Saibaba Colony, K. K. Pudur, Coimbatore -->
+          <div class="rounded-3xl overflow-hidden border border-espresso/10 shadow-sm h-64 bg-white">
+            <iframe
+              title="DSR Photo Point Location Map - Saibaba Colony, Coimbatore"
+              src="https://www.google.com/maps?q=DSR+Photo+Point+Saibaba+Colony+KK+Pudur+Coimbatore+641038&output=embed"
+              width="100%"
+              height="100%"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Booking Form -->
+        <div class="lg:col-span-7 reveal">
+          <form id="bookingForm" class="bg-white rounded-3xl p-6 sm:p-10 border border-espresso/10 shadow-xl space-y-6">
+            <!-- Name & Phone -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="clientName" class="block text-xs font-semibold uppercase tracking-wider text-espresso/70 mb-2">Your Name *</label>
+                <input
+                  id="clientName"
+                  type="text"
+                  required
+                  placeholder="e.g. Arun & Meera"
+                  class="w-full px-4 py-3.5 rounded-2xl bg-ivory border border-espresso/15 text-sm text-espresso focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all"
+                />
+              </div>
+              <div>
+                <label for="clientPhone" class="block text-xs font-semibold uppercase tracking-wider text-espresso/70 mb-2">Phone / WhatsApp *</label>
+                <input
+                  id="clientPhone"
+                  type="tel"
+                  required
+                  placeholder="+91 98XXX XXXXX"
+                  class="w-full px-4 py-3.5 rounded-2xl bg-ivory border border-espresso/15 text-sm text-espresso focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all"
+                />
+              </div>
+            </div>
+
+            <!-- Selectable Shoot Type Pills -->
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-espresso/70 mb-3">Shoot Type</label>
+              <div id="shootTypePills" class="flex flex-wrap gap-2.5">
+                <button type="button" data-shoot="Wedding" class="shoot-pill active px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all bg-obsidian text-pearl border-obsidian">Wedding</button>
+                <button type="button" data-shoot="Pre-Wedding" class="shoot-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all bg-ivory text-espresso border-espresso/15 hover:border-gold">Pre-Wedding</button>
+                <button type="button" data-shoot="Candid" class="shoot-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all bg-ivory text-espresso border-espresso/15 hover:border-gold">Candid</button>
+                <button type="button" data-shoot="Baby Shower" class="shoot-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all bg-ivory text-espresso border-espresso/15 hover:border-gold">Baby Shower</button>
+                <button type="button" data-shoot="Maternity/Newborn" class="shoot-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all bg-ivory text-espresso border-espresso/15 hover:border-gold">Maternity/Newborn</button>
+                <button type="button" data-shoot="Product/Industrial" class="shoot-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all bg-ivory text-espresso border-espresso/15 hover:border-gold">Product/Industrial</button>
+                <button type="button" data-shoot="Corporate" class="shoot-pill px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all bg-ivory text-espresso border-espresso/15 hover:border-gold">Corporate</button>
+              </div>
+            </div>
+
+            <!-- Date & Duration -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="eventDate" class="block text-xs font-semibold uppercase tracking-wider text-espresso/70 mb-2">Event Date</label>
+                <input
+                  id="eventDate"
+                  type="date"
+                  class="w-full px-4 py-3.5 rounded-2xl bg-ivory border border-espresso/15 text-sm text-espresso focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all"
+                />
+              </div>
+              <div>
+                <label for="eventDuration" class="block text-xs font-semibold uppercase tracking-wider text-espresso/70 mb-2">Duration</label>
+                <select
+                  id="eventDuration"
+                  class="w-full px-4 py-3.5 rounded-2xl bg-ivory border border-espresso/15 text-sm text-espresso focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all"
+                >
+                  <option value="Half Day">Half Day</option>
+                  <option value="Full Day" selected>Full Day</option>
+                  <option value="Multi-Day">Multi-Day (2+ Days)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Deliverables Checkboxes -->
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-espresso/70 mb-3">Deliverables Needed</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-ivory border border-espresso/10 cursor-pointer hover:border-gold transition-colors">
+                  <input type="checkbox" name="deliverables" value="Luxury Printed Albums" checked class="w-4 h-4 accent-gold rounded" />
+                  <span class="text-sm text-espresso">Luxury Printed Albums</span>
+                </label>
+                <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-ivory border border-espresso/10 cursor-pointer hover:border-gold transition-colors">
+                  <input type="checkbox" name="deliverables" value="Cinematic Reels" checked class="w-4 h-4 accent-gold rounded" />
+                  <span class="text-sm text-espresso">Cinematic Reels</span>
+                </label>
+                <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-ivory border border-espresso/10 cursor-pointer hover:border-gold transition-colors">
+                  <input type="checkbox" name="deliverables" value="Edited Photos" checked class="w-4 h-4 accent-gold rounded" />
+                  <span class="text-sm text-espresso">Edited Photos</span>
+                </label>
+                <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-ivory border border-espresso/10 cursor-pointer hover:border-gold transition-colors">
+                  <input type="checkbox" name="deliverables" value="Raw Footage" class="w-4 h-4 accent-gold rounded" />
+                  <span class="text-sm text-espresso">Raw Footage</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Optional Notes -->
+            <div>
+              <label for="clientNotes" class="block text-xs font-semibold uppercase tracking-wider text-espresso/70 mb-2">Venue / Additional Notes</label>
+              <textarea
+                id="clientNotes"
+                rows="3"
+                placeholder="Tell us about your venue, ceremony timings, or special requests..."
+                class="w-full px-4 py-3.5 rounded-2xl bg-ivory border border-espresso/15 text-sm text-espresso focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all"
+              ></textarea>
+            </div>
+
+            <!-- Dual Submit Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 pt-2">
+              <button
+                type="submit"
+                class="flex-1 bg-gold hover:bg-goldHover text-obsidian font-semibold py-4 px-6 rounded-full transition-all shadow-lg shadow-gold/20 flex items-center justify-center gap-2"
+              >
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Send Inquiry</span>
+              </button>
+              <button
+                type="button"
+                id="whatsappSubmitBtn"
+                class="flex-1 bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold py-4 px-6 rounded-full transition-all shadow-lg shadow-[#25D366]/20 flex items-center justify-center gap-2"
+              >
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Send via WhatsApp</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       11. LUXURY DARK FOOTER
+  ========================================================== -->
+  <footer class="bg-obsidian text-pearl border-t border-white/10 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <div class="md:col-span-5">
+          <p class="font-serif text-2xl font-semibold text-pearl">DSR Photo Point</p>
+          <p class="text-[11px] uppercase tracking-[0.25em] text-gold mt-1">DSR Photos &amp; Videos • Coimbatore</p>
+          <p class="text-sm text-pearl/65 mt-4 max-w-sm leading-relaxed">
+            Framing weddings, candid celebrations, maternity milestones, and commercial stories across Coimbatore with timeless luxury and craftsmanship.
+          </p>
+        </div>
+
+        <div class="md:col-span-3">
+          <p class="text-xs uppercase tracking-widest text-gold font-semibold mb-4">Quick Links</p>
+          <ul class="space-y-2.5 text-sm text-pearl/75">
+            <li><a href="#portfolio" class="hover:text-gold transition-colors">Portfolio</a></li>
+            <li><a href="#films" class="hover:text-gold transition-colors">Wedding Films</a></li>
+            <li><a href="#services" class="hover:text-gold transition-colors">Services</a></li>
+            <li><a href="#reviews" class="hover:text-gold transition-colors">Client Reviews</a></li>
+            <li><a href="#contact" class="hover:text-gold transition-colors">Book a Shoot</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4">
+          <p class="text-xs uppercase tracking-widest text-gold font-semibold mb-4">Connect With Us</p>
+          <div class="flex flex-wrap gap-3 mb-5">
+            <a href="https://www.instagram.com/dsr.photopoint/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-full bg-white/5 border border-white/10 hover:border-gold hover:text-gold transition-colors" aria-label="Instagram">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a href="#films" class="p-3 rounded-full bg-white/5 border border-white/10 hover:border-gold hover:text-gold transition-colors" aria-label="YouTube Films">
+              <i data-lucide="youtube" class="w-4 h-4"></i>
+            </a>
+            <a href="https://wa.me/919345143445" target="_blank" rel="noopener noreferrer" class="p-3 rounded-full bg-white/5 border border-white/10 hover:border-gold hover:text-gold transition-colors" aria-label="WhatsApp">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+            </a>
+            <a href="https://www.justdial.com/Coimbatore/Dsr-Photos-Videos-KK-Pudur-back-to-kannan-department-store-Saibaba-Colony/0422PX422-X422-110224152524-D6N5_BZDET" target="_blank" rel="noopener noreferrer" class="p-3 rounded-full bg-white/5 border border-white/10 hover:border-gold hover:text-gold transition-colors" aria-label="Justdial">
+              <i data-lucide="globe" class="w-4 h-4"></i>
+            </a>
+          </div>
+          <p class="text-xs text-pearl/60">
+            Saibaba Colony, K. K. Pudur, Coimbatore 641038<br />
+            +91 93451 43445 / +91 98436 19091
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-pearl/50">
+        <p>&copy; <span id="currentYear"></span> DSR Photo Point (DSR Photos &amp; Videos), Coimbatore. All rights reserved.</p>
+        <p>Crafted with elegance for timeless memories.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Action Button -->
+  <a
+    href="https://wa.me/919345143445?text=Hi%20DSR%20Photo%20Point%2C%20I%20would%20like%20to%20inquire%20about%20a%20photoshoot%20in%20Coimbatore."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with DSR Photo Point on WhatsApp"
+    class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-2xl whatsapp-pulse hover:scale-105 transition-transform"
+  >
+    <i data-lucide="message-circle" class="w-7 h-7"></i>
+  </a>
+
+  <!-- Sleek Custom Toast Notification (No alert() used) -->
+  <div id="toastNotification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[110] bg-obsidian text-pearl border border-gold/50 px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 transition-all duration-300 opacity-0 pointer-events-none translate-y-4">
+    <div class="w-8 h-8 rounded-full bg-gold/20 text-gold flex items-center justify-center shrink-0">
+      <i data-lucide="check" class="w-4 h-4"></i>
+    </div>
+    <div>
+      <p id="toastTitle" class="text-sm font-semibold text-pearl">Inquiry Received!</p>
+      <p id="toastMessage" class="text-xs text-pearl/75">Muralidharan &amp; team will reach out to you shortly.</p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: INTERACTIVITY, LIGHTBOX, YOUTUBE, SLIDER, FORM
+  ========================================================== -->
+  <script>
+    // Initialize Lucide Icons & Current Year
+    lucide.createIcons();
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    /* ---------------------------------------------------------
+       1. MOBILE DRAWER MENU
+    ---------------------------------------------------------- */
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const closeMobileMenuBtn = document.getElementById('closeMobileMenuBtn');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const mobileDrawerOverlay = document.getElementById('mobileDrawerOverlay');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    function openMobileDrawer() {
+      mobileDrawerOverlay.classList.remove('hidden');
+      setTimeout(() => mobileDrawerOverlay.classList.remove('opacity-0'), 10);
+      mobileDrawer.classList.remove('translate-x-full');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileDrawer() {
+      mobileDrawer.classList.add('translate-x-full');
+      mobileDrawerOverlay.classList.add('opacity-0');
+      setTimeout(() => mobileDrawerOverlay.classList.add('hidden'), 300);
+      document.body.style.overflow = '';
+    }
+
+    mobileMenuBtn.addEventListener('click', openMobileDrawer);
+    closeMobileMenuBtn.addEventListener('click', closeMobileDrawer);
+    mobileDrawerOverlay.addEventListener('click', closeMobileDrawer);
+    mobileNavLinks.forEach(link => link.addEventListener('click', closeMobileDrawer));
+
+    /* ---------------------------------------------------------
+       2. SCROLL REVEAL (INTERSECTION OBSERVER)
+    ---------------------------------------------------------- */
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    /* ---------------------------------------------------------
+       3. PORTFOLIO DATA, FILTERING & LIGHTBOX MODAL
+    ---------------------------------------------------------- */
+    const portfolioItems = [
+      {
+        id: 1,
+        category: 'wedding',
+        categoryLabel: 'Weddings & Pre-Wedding',
+        title: 'Sacred Muhurtham Rituals',
+        src: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        id: 2,
+        category: 'candid',
+        categoryLabel: 'Candid',
+        title: 'Unscripted Bridal Laughter',
+        src: 'https://images.unsplash.com/photo-1591604466107-ec97de577aff?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        id: 3,
+        category: 'maternity',
+        categoryLabel: 'Maternity & Baby',
+        title: 'Golden Hour Maternity Glow',
+        src: 'https://images.unsplash.com/photo-1544126592-807ade215a0b?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        id: 4,
+        category: 'wedding',
+        categoryLabel: 'Weddings & Pre-Wedding',
+        title: 'Royal Reception Portraits',
+        src: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        id: 5,
+        category: 'corporate',
+        categoryLabel: 'Events & Corporate',
+        title: 'Precision Industrial & Studio Lighting',
+        src: 'https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        id: 6,
+        category: 'candid',
+        categoryLabel: 'Candid',
+        title: 'Evening Couple Walk',
+        src: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        id: 7,
+        category: 'maternity',
+        categoryLabel: 'Maternity & Baby',
+        title: 'Newborn Tiny Details',
+        src: 'https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        id: 8,
+        category: 'corporate',
+        categoryLabel: 'Events & Corporate',
+        title: 'Grand Gala & Corporate Summit',
+        src: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=80',
+      },
+      {
+        id: 9,
+        category: 'wedding',
+        categoryLabel: 'Weddings & Pre-Wedding',
+        title: 'Intimate Outdoor Pre-Wedding',
+        src: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=900&q=80',
+      }
+    ];
+
+    let currentFilter = 'all';
+    let filteredPortfolio = [...portfolioItems];
+    let currentLightboxIndex = 0;
+
+    const portfolioGrid = document.getElementById('portfolioGrid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    function renderPortfolio(filter) {
+      currentFilter = filter;
+      filteredPortfolio = filter === 'all'
+        ? [...portfolioItems]
+        : portfolioItems.filter(item => item.category === filter);
+
+      portfolioGrid.innerHTML = filteredPortfolio.map((item, idx) => `
+        <div
+          onclick="openLightbox(${idx})"
+          class="masonry-item group relative rounded-3xl overflow-hidden bg-obsidian cursor-pointer shadow-sm hover:shadow-xl transition-all duration-300"
+        >
+          <img
+            src="${item.src}"
+            onerror="this.onerror=null;this.src='https://placehold.co/800x600/141414/C6A25E?text=${encodeURIComponent(item.title)}';"
+            alt="${item.title}"
+            loading="lazy"
+            class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian/85 via-obsidian/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+            <span class="text-[11px] uppercase tracking-[0.2em] text-gold font-semibold">${item.categoryLabel}</span>
+            <h3 class="font-serif text-xl text-pearl mt-1">${item.title}</h3>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-obsidian', 'text-pearl', 'shadow-md');
+          b.classList.add('bg-white', 'text-espresso/80', 'border', 'border-espresso/10');
+        });
+        btn.classList.remove('bg-white', 'text-espresso/80', 'border', 'border-espresso/10');
+        btn.classList.add('bg-obsidian', 'text-pearl', 'shadow-md');
+        renderPortfolio(btn.dataset.filter);
+      });
+    });
+
+    renderPortfolio('all');
+
+    // Lightbox Controls
+    const lightboxModal = document.getElementById('lightboxModal');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxCategory = document.getElementById('lightboxCategory');
+
+    function updateLightboxContent() {
+      const item = filteredPortfolio[currentLightboxIndex];
+      if (!item) return;
+      lightboxImg.src = item.src;
+      lightboxImg.alt = item.title;
+      lightboxTitle.textContent = item.title;
+      lightboxCategory.textContent = item.categoryLabel;
+    }
+
+    window.openLightbox = function(index) {
+      currentLightboxIndex = index;
+      updateLightboxContent();
+      lightboxModal.classList.remove('hidden');
+      lightboxModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    };
+
+    function closeLightbox() {
+      lightboxModal.classList.add('hidden');
+      lightboxModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function nextLightbox() {
+      currentLightboxIndex = (currentLightboxIndex + 1) % filteredPortfolio.length;
+      updateLightboxContent();
+    }
+
+    function prevLightbox() {
+      currentLightboxIndex = (currentLightboxIndex - 1 + filteredPortfolio.length) % filteredPortfolio.length;
+      updateLightboxContent();
+    }
+
+    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+    document.getElementById('lightboxNext').addEventListener('click', nextLightbox);
+    document.getElementById('lightboxPrev').addEventListener('click', prevLightbox);
+    lightboxModal.addEventListener('click', (e) => {
+      if (e.target === lightboxModal) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (lightboxModal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') nextLightbox();
+      if (e.key === 'ArrowLeft') prevLightbox();
+    });
+
+    /* ---------------------------------------------------------
+       4. YOUTUBE WEDDING FILMS PLAYLIST SWITCHER
+    ---------------------------------------------------------- */
+    // Swap `youtubeId` with your actual DSR Photo Point YouTube video IDs
+    const filmPlaylist = [
+      {
+        title: 'Traditional South Indian Wedding Film',
+        tag: 'Wedding Cinema • 4K',
+        duration: '04:15',
+        youtubeId: 'ysz5S6PUM-U',
+        thumb: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=400&q=75'
+      },
+      {
+        title: 'Candid Couple Teaser Reel',
+        tag: 'Candid Highlight • Reel',
+        duration: '01:45',
+        youtubeId: 'jNQXAC9IVRw',
+        thumb: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=400&q=75'
+      },
+      {
+        title: 'Pre-Wedding Cinematic Story',
+        tag: 'Pre-Wedding • Outdoor',
+        duration: '03:10',
+        youtubeId: 'aqz-KE-bpKQ',
+        thumb: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=400&q=75'
+      },
+      {
+        title: 'Corporate & Industrial Film',
+        tag: 'Commercial • Coimbatore',
+        duration: '02:30',
+        youtubeId: 'ScMzIvxBSi4',
+        thumb: 'https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=400&q=75'
+      }
+    ];
+
+    let activeFilmIndex = 0;
+    const filmPlaylistContainer = document.getElementById('filmPlaylistContainer');
+    const youtubePlayer = document.getElementById('youtubePlayer');
+    const activeFilmTitle = document.getElementById('activeFilmTitle');
+    const activeFilmTag = document.getElementById('activeFilmTag');
+
+    function renderFilmPlaylist() {
+      filmPlaylistContainer.innerHTML = filmPlaylist.map((film, idx) => {
+        const isActive = idx === activeFilmIndex;
+        return `
+          <button
+            type="button"
+            onclick="selectFilm(${idx})"
+            class="w-full text-left flex items-center gap-4 p-3 rounded-2xl border transition-all ${
+              isActive
+                ? 'bg-white/10 border-gold shadow-lg'
+                : 'bg-charcoal border-white/10 hover:border-white/25 hover:bg-white/5'
+            }"
+          >
+            <div class="relative w-24 h-16 rounded-xl overflow-hidden shrink-0 bg-obsidian">
+              <img src="${film.thumb}" onerror="this.onerror=null;this.src='https://placehold.co/240x160/141414/C6A25E?text=Film';" alt="${film.title}" class="w-full h-full object-cover" />
+              <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+                <i data-lucide="play" class="w-5 h-5 ${isActive ? 'text-gold fill-gold' : 'text-white'}"></i>
+              </div>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="text-[10px] uppercase tracking-wider text-gold font-semibold">${film.tag}</p>
+              <p class="font-serif text-sm sm:text-base text-pearl truncate mt-0.5">${film.title}</p>
+              <p class="text-xs text-pearl/50 mt-0.5">${film.duration}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    window.selectFilm = function(index) {
+      activeFilmIndex = index;
+      const selected = filmPlaylist[index];
+      youtubePlayer.src = `https://www.youtube.com/embed/${selected.youtubeId}?rel=0&modestbranding=1&autoplay=1`;
+      activeFilmTitle.textContent = selected.title;
+      activeFilmTag.textContent = selected.tag;
+      renderFilmPlaylist();
+    };
+
+    renderFilmPlaylist();
+
+    /* ---------------------------------------------------------
+       5. BEFORE / AFTER COLOR GRADING SLIDER
+    ---------------------------------------------------------- */
+    const baRangeInput = document.getElementById('baRangeInput');
+    const baBeforeWrapper = document.getElementById('baBeforeWrapper');
+    const baDivider = document.getElementById('baDivider');
+
+    baRangeInput.addEventListener('input', (e) => {
+      const val = e.target.value;
+      baBeforeWrapper.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+      baDivider.style.left = `${val}%`;
+    });
+
+    /* ---------------------------------------------------------
+       6. BOOKING FORM, SHOOT PILLS, SERVICE PRE-SELECT & WHATSAPP
+    ---------------------------------------------------------- */
+    let selectedShootType = 'Wedding';
+    const shootPills = document.querySelectorAll('.shoot-pill');
+
+    function setActiveShootPill(shootName) {
+      selectedShootType = shootName;
+      shootPills.forEach(pill => {
+        if (pill.dataset.shoot === shootName) {
+          pill.classList.remove('bg-ivory', 'text-espresso', 'border-espresso/15');
+          pill.classList.add('bg-obsidian', 'text-pearl', 'border-obsidian');
+        } else {
+          pill.classList.remove('bg-obsidian', 'text-pearl', 'border-obsidian');
+          pill.classList.add('bg-ivory', 'text-espresso', 'border-espresso/15');
+        }
+      });
+    }
+
+    shootPills.forEach(pill => {
+      pill.addEventListener('click', () => setActiveShootPill(pill.dataset.shoot));
+    });
+
+    // Called from Services "Get Quote →" buttons
+    window.selectServiceAndScroll = function(serviceName) {
+      setActiveShootPill(serviceName);
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    // Toast Helper
+    const toastEl = document.getElementById('toastNotification');
+    const toastTitle = document.getElementById('toastTitle');
+    const toastMessage = document.getElementById('toastMessage');
+    let toastTimeout;
+
+    function showToast(title, message) {
+      toastTitle.textContent = title;
+      toastMessage.textContent = message;
+      toastEl.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastEl.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+      }, 4500);
+    }
+
+    function getFormDetails() {
+      const name = document.getElementById('clientName').value.trim();
+      const phone = document.getElementById('clientPhone').value.trim();
+      const date = document.getElementById('eventDate').value || 'Flexible / TBD';
+      const duration = document.getElementById('eventDuration').value;
+      const notes = document.getElementById('clientNotes').value.trim();
+      const deliverables = Array.from(document.querySelectorAll('input[name="deliverables"]:checked'))
+        .map(cb => cb.value);
+
+      return { name, phone, date, duration, notes, deliverables };
+    }
+
+    // Standard Inquiry Submit
+    document.getElementById('bookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const details = getFormDetails();
+      showToast(
+        'Inquiry Sent Successfully!',
+        `Thank you ${details.name || ''}. Muralidharan & team will contact you shortly regarding your ${selectedShootType} shoot.`
+      );
+      e.target.reset();
+      setActiveShootPill('Wedding');
+    });
+
+    // Dynamic WhatsApp Booking Submit
+    document.getElementById('whatsappSubmitBtn').addEventListener('click', () => {
+      const details = getFormDetails();
+      const deliverablesText = details.deliverables.length > 0 ? details.deliverables.join(', ') : 'To be discussed';
+      const message = [
+        `Hello DSR Photo Point! I'd like to book a shoot.`,
+        ``,
+        `*Name:* ${details.name || 'Not provided'}`,
+        `*Phone:* ${details.phone || 'Not provided'}`,
+        `*Shoot Type:* ${selectedShootType}`,
+        `*Event Date:* ${details.date}`,
+        `*Duration:* ${details.duration}`,
+        `*Deliverables:* ${deliverablesText}`,
+        details.notes ? `*Notes:* ${details.notes}` : ''
+      ].filter(Boolean).join('\n');
+
+      const whatsappUrl = `https://wa.me/919345143445?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      showToast('Opening WhatsApp...', 'Your shoot details have been pre-filled for Muralidharan.');
+    });
+  </script>
+</body>
+</html>
