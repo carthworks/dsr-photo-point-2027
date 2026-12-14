@@ -1,5 +1,5 @@
 import React from "react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Portfolio } from "@/components/Portfolio";
@@ -114,6 +114,43 @@ describe("Navbar mobile drawer", () => {
         screen.queryByRole("dialog", { name: /mobile navigation/i })
       ).not.toBeInTheDocument();
     });
+  });
+
+  it("unlocks scroll, closes drawer, and scrolls to target section when a mobile link is tapped", async () => {
+    const user = userEvent.setup();
+    const targetSection = document.createElement("section");
+    targetSection.id = "portfolio";
+    const scrollSpy = vi.fn();
+    targetSection.scrollIntoView = scrollSpy;
+    document.body.appendChild(targetSection);
+
+    render(<Navbar />);
+
+    await user.click(
+      screen.getByRole("button", { name: /open navigation menu/i })
+    );
+    expect(document.body.style.overflow).toBe("hidden");
+
+    const dialog = screen.getByRole("dialog", { name: /mobile navigation/i });
+    const portfolioLink = dialog.querySelector('a[href="#portfolio"]');
+    expect(portfolioLink).not.toBeNull();
+
+    await user.click(portfolioLink as HTMLElement);
+
+    await waitFor(() => {
+      expect(
+        screen.queryByRole("dialog", { name: /mobile navigation/i })
+      ).not.toBeInTheDocument();
+    });
+    expect(document.body.style.overflow).toBe("");
+    await waitFor(() => {
+      expect(scrollSpy).toHaveBeenCalledWith({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
+
+    targetSection.remove();
   });
 
   it("toggles between English and Tamil via the EN/தமிழ் button", async () => {
