@@ -1,10 +1,9 @@
 "use client";
 
-import React from "react";
-import { aboutAssets } from "@/content/portfolio";
 import { BeforeAfter } from "@/components/BeforeAfter";
 import { useLanguage } from "@/components/LanguageContext";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
+import { aboutAssets } from "@/content/portfolio";
 
 export function About() {
   const { locale, t } = useLanguage();
