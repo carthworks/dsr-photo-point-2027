@@ -48,6 +48,27 @@ describe("WhatsApp message builder & security", () => {
     expect(msg).toContain("*Notes:*\nMorning muhurtham & evening reception");
   });
 
+  it("includes shortlisted style references when provided (capped at 5)", () => {
+    const msg = buildWhatsAppMessage({
+      name: "Karthik",
+      phone: "9843619091",
+      shootTypes: ["Wedding"],
+      styleReferences: [
+        "The Ceremonial Walk",
+        "Playful Wedding Candid",
+        "Adiyogi at Twilight — Coimbatore",
+        "Avenue Walk",
+        "Heirloom Details",
+        "Extra Sixth Item",
+      ],
+    });
+
+    expect(msg).toContain(
+      "*Style references:* The Ceremonial Walk, Playful Wedding Candid, Adiyogi at Twilight — Coimbatore, Avenue Walk, Heirloom Details"
+    );
+    expect(msg).not.toContain("Extra Sixth Item");
+  });
+
   it("properly URL-encodes Tamil characters and ampersands (&)", () => {
     const url = buildWhatsAppUrl({
       name: "கார்த்திக் & பிரியா",

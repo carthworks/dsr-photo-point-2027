@@ -24,6 +24,15 @@ const plusJakarta = localFont({
   preload: true,
 });
 
+const notoSansTamil = localFont({
+  src: "./fonts/noto-sans-tamil-tamil-wght-normal.woff2",
+  weight: "300 800",
+  style: "normal",
+  display: "swap",
+  variable: "--font-noto-tamil",
+  preload: false,
+});
+
 const SITE_TITLE = "Wedding & Candid Photographer Coimbatore | DSR Photo Point";
 const SITE_DESCRIPTION =
   "Wedding, candid, maternity, and commercial photography & films in Saibaba Colony, Coimbatore — crafted personally by Muralidharan & team.";
@@ -123,7 +132,7 @@ export default async function RootLayout({
     <html
       lang="en-IN"
       suppressHydrationWarning
-      className={`${fraunces.variable} ${plusJakarta.variable}`}
+      className={`${fraunces.variable} ${plusJakarta.variable} ${notoSansTamil.variable}`}
     >
       <body
         suppressHydrationWarning

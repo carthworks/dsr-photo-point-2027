@@ -15,9 +15,9 @@
   --color-pearl: #F5F2EB;
   --color-whatsapp: #25D366;
 
-  /* Modern editorial typography */
-  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-plus-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Modern editorial typography + Tamil web font fallback */
+  --font-serif: var(--font-fraunces), var(--font-noto-tamil), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-plus-jakarta), var(--font-noto-tamil), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 @layer base {

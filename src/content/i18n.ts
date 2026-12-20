@@ -15,8 +15,8 @@ export const copy = {
       whatsappBtn: "Message on WhatsApp",
     },
     hero: {
-      h1: "Framing Moments That Outlive Time.",
-      sub: "Wedding, candid and commercial photography & films in Coimbatore — crafted personally by Muralidharan & team.",
+      h1: "Weddings, Films & Commercial Craft in Coimbatore.",
+      sub: "Candid storytelling, luxury albums, showrooms & documentary films — led personally by Muralidharan & team.",
       ctaPrimary: "Check Date Availability",
       ctaSecondary: "Explore Portfolio",
       scroll: "Scroll",
@@ -58,6 +58,7 @@ export const copy = {
       heading: "Crafted for Milestones & Brands Alike",
       sub: "Every assignment receives the same personal attention, dependable scheduling, and in-house colour & album finishing.",
       getQuote: "Get Quote",
+      seeWork: "See Work",
       items: {
         wedding: {
           title: "Wedding & Pre-Wedding",
@@ -200,8 +201,8 @@ export const copy = {
       whatsappBtn: "WhatsApp-இல் செய்தி அனுப்பவும்",
     },
     hero: {
-      h1: "காலத்தை வெல்லும் இனிய தருணங்கள்.",
-      sub: "கோயம்புத்தூரில் திருமண, கேன்டிட் மற்றும் வணிக புகைப்படம் & வீடியோ சேவைகள் — முரளிதரன் & குழுவினரின் நேரடி வழிகாட்டலில்.",
+      h1: "கோயம்புத்தூரின் திருமண, சினிமா & வணிக புகைப்பட ஸ்டுடியோ.",
+      sub: "கேன்டிட் படங்கள், ஆல்பம் எடிட்டிங், ஷோரூம் & ஆவணப்படங்கள் — முரளிதரன் & குழுவினரின் நேரடி வழிகாட்டலில்.",
       ctaPrimary: "தேதி சரிபார்க்கவும்",
       ctaSecondary: "படைப்புகளைப் பார்க்கவும்",
       scroll: "கீழே நகர்த்தவும்",
@@ -243,6 +244,7 @@ export const copy = {
       heading: "குடும்ப விழாக்கள் & வணிகத்திற்கான சிறந்த பதிவு",
       sub: "ஒவ்வொரு நிகழ்விற்கும் தனிப்பட்ட கவனம், சரியான நேர வருகை மற்றும் தரமான ஆல்பம் வடிவமைப்பு.",
       getQuote: "விலை விவரம் கேட்க",
+      seeWork: "படைப்புகளைப் பார்க்க",
       items: {
         wedding: {
           title: "திருமணம் & ப்ரீ-வெட்டிங்",

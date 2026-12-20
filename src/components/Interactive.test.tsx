@@ -7,6 +7,7 @@ import { BeforeAfter } from "@/components/BeforeAfter";
 import { Navbar } from "@/components/Navbar";
 import { LanguageProvider } from "@/components/LanguageContext";
 import { ScrollProgressRail } from "@/components/ScrollProgressRail";
+import { Faq } from "@/components/Faq";
 
 describe("Portfolio & Lightbox accessibility", () => {
   it("filters by category and navigates Lightbox with keyboard arrows and Escape", async () => {
@@ -198,5 +199,39 @@ describe("ScrollProgressRail", () => {
     expect(
       screen.getByRole("link", { name: /jump to contact/i })
     ).toHaveAttribute("href", "#booking");
+  });
+});
+
+describe("FAQ accordion & Portfolio shortlist", () => {
+  it("toggles FAQ items cleanly", async () => {
+    const user = userEvent.setup();
+    render(
+      <LanguageProvider>
+        <Faq />
+      </LanguageProvider>
+    );
+
+    const secondQuestion = screen.getByRole("button", {
+      name: /visit the saibaba colony studio/i,
+    });
+    expect(secondQuestion).toHaveAttribute("aria-expanded", "false");
+
+    await user.click(secondQuestion);
+    expect(secondQuestion).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByText(/appointments are recommended/i)).toBeInTheDocument();
+  });
+
+  it("shortlists a portfolio item via heart button and shows shortlist banner", async () => {
+    const user = userEvent.setup();
+    render(<Portfolio />);
+
+    const saveBtn = screen.getByRole("button", {
+      name: /save the ceremonial walk as style reference/i,
+    });
+    await user.click(saveBtn);
+
+    expect(
+      screen.getByText(/style reference saved — attached to your whatsapp enquiry/i)
+    ).toBeInTheDocument();
   });
 });

@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 import type { ShootType } from "@/lib/whatsapp";
+import type { PortfolioCategory } from "@/content/portfolio";
 
 import sliderWedding from "../../public/images/slider-wedding.webp";
 import bridePullsGroom from "../../public/images/bride-pulls-groom-funny01.webp";
@@ -24,6 +25,7 @@ export interface ServiceItem {
   icon: ServiceIconName;
   featured?: boolean;
   preselectTypes: ShootType[];
+  portfolioCategory: PortfolioCategory;
   hashKey: string;
   image: {
     src: StaticImageData | string;
@@ -43,6 +45,7 @@ export const services: ServiceItem[] = [
     icon: "heart",
     featured: true,
     preselectTypes: ["Wedding", "Pre-Wedding"],
+    portfolioCategory: "Weddings & Pre-Wedding",
     hashKey: "wedding",
     image: {
       src: sliderWedding,
@@ -59,6 +62,7 @@ export const services: ServiceItem[] = [
       "Unscripted storytelling, receptions, engagements, ear-piercing ceremonies, and evocative highlight reels.",
     icon: "camera",
     preselectTypes: ["Candid"],
+    portfolioCategory: "Candid",
     hashKey: "candid",
     image: {
       src: bridePullsGroom,
@@ -75,6 +79,7 @@ export const services: ServiceItem[] = [
       "Warm, unhurried studio and outdoor sessions designed around comfort for expectant parents and little ones.",
     icon: "baby",
     preselectTypes: ["Maternity / Newborn", "Baby Shower"],
+    portfolioCategory: "Maternity & Baby",
     hashKey: "maternity",
     image: {
       src: maternityYellow,
@@ -91,6 +96,7 @@ export const services: ServiceItem[] = [
       "Automotive showrooms, retail launches, trade exhibitions, and architectural interiors shot with crisp commercial lighting.",
     icon: "building",
     preselectTypes: ["Showroom / Exhibition"],
+    portfolioCategory: "Showroom & Exhibition",
     hashKey: "showroom",
     image: {
       src: carShowroom01,
@@ -107,6 +113,7 @@ export const services: ServiceItem[] = [
       "Precision product photography, industrial facilities, and corporate conferences for Coimbatore businesses.",
     icon: "briefcase",
     preselectTypes: ["Corporate", "Product / Industrial"],
+    portfolioCategory: "Corporate & Product",
     hashKey: "commercial",
     image: {
       // PLACEHOLDER: replace with studio corporate / product photo
@@ -124,6 +131,7 @@ export const services: ServiceItem[] = [
       "Editorial studio lighting, fashion lookbooks, and expressive portraits tailored for models, actors, and artists.",
     icon: "user",
     preselectTypes: ["Model / Artist Portfolio"],
+    portfolioCategory: "Model & Artist Portfolio",
     hashKey: "model",
     image: {
       src: sliderFashion,
@@ -140,6 +148,7 @@ export const services: ServiceItem[] = [
       "Authentic visual storytelling, environmental features, and short documentary coverage crafted with cinematic depth.",
     icon: "compass",
     preselectTypes: ["Nature / Documentary"],
+    portfolioCategory: "Nature & Documentary",
     hashKey: "documentary",
     image: {
       src: ishaAdiyogi,

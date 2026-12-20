@@ -5,7 +5,7 @@ import { StudioStatusBadge } from "@/components/StudioStatusBadge";
 import { OptimizedImage } from "@/components/ui/OptimizedImage";
 import { heroSlides } from "@/content/portfolio";
 import { site } from "@/content/site";
-import { ChevronDown, Star } from "lucide-react";
+import { Star } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
@@ -37,7 +37,7 @@ export function Hero() {
     <section
       id="top"
       aria-label="Hero showcase"
-      className="surface-midnight relative flex min-h-[100svh] items-end overflow-hidden bg-ink pb-16 pt-28 text-pearl sm:items-center sm:pb-20 sm:pt-32"
+      className="surface-midnight relative flex min-h-[92svh] items-end overflow-hidden bg-ink pb-12 pt-28 text-pearl sm:min-h-[100svh] sm:pb-16 sm:pt-32"
     >
       {/* Background crossfade slideshow */}
       <div className="absolute inset-0 z-0" aria-hidden="true">
@@ -48,7 +48,7 @@ export function Hero() {
               initial={prefersReducedMotion ? false : { opacity: 0, scale: 1 }}
               animate={{
                 opacity: 1,
-                scale: prefersReducedMotion ? 1 : 1.08,
+                scale: prefersReducedMotion ? 1 : 1.06,
               }}
               exit={prefersReducedMotion ? undefined : { opacity: 0 }}
               transition={{
@@ -84,115 +84,114 @@ export function Hero() {
           </div>
         )}
 
-        {/* Lighter bottom-left editorial scrim so hero photographs shine clearly */}
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-midnight/20 to-ink/15" />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/45 via-ink/10 to-transparent" />
+        {/* Photography-first bottom-left scrim so upper 65% of the frame stays crisp and bright */}
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-midnight/22 to-ink/15" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/50 via-ink/10 to-transparent" />
       </div>
 
-      {/* Foreground content */}
+      {/* Foreground editorial content anchored low so the photograph breathes */}
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl">
-          {/* Trust pill + live IST status */}
-          <div className="mb-6 flex flex-wrap items-center gap-2.5">
-            <a
-              href={site.links.googleMaps}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-10 max-w-full flex-wrap items-center gap-2 rounded-full border border-white/20 bg-midnight/55 px-4 py-2 text-xs font-medium text-pearl backdrop-blur-md transition-colors hover:border-cyan/60 sm:text-sm"
-            >
-              <Star
-                className="h-3.5 w-3.5 shrink-0 fill-gold text-gold"
-                aria-hidden="true"
-              />
-              <span>
+        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
+            {/* Single understated hairline metadata bar (replaces stacked glass pills & decorative dash) */}
+            <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-l-2 border-cyan pl-3 text-xs font-medium text-pearl/90 sm:text-sm">
+              <a
+                href={site.links.googleMaps}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-cyan"
+              >
+                <Star
+                  className="h-3.5 w-3.5 shrink-0 fill-gold text-gold"
+                  aria-hidden="true"
+                />
                 <strong className="font-semibold text-white">
                   {site.rating.value.toFixed(1)} {t.hero.onGoogle}
-                </strong>{" "}
-                · {site.rating.count} {t.hero.reviewsLabel} · Saibaba Colony,{" "}
-                {site.address.city}
+                </strong>
+                <span className="text-pearl/75">
+                  ({site.rating.count} {t.hero.reviewsLabel})
+                </span>
+              </a>
+              <span aria-hidden="true" className="text-white/35">
+                ·
               </span>
-            </a>
-            <StudioStatusBadge variant="dark" showDetail={false} />
+              <span className="text-pearl/85">
+                Saibaba Colony, {site.address.city}
+              </span>
+              <span className="hidden sm:inline-flex">
+                <StudioStatusBadge variant="dark" showDetail={false} />
+              </span>
+            </div>
+
+            <h1 className="hero-h1 font-serif font-medium tracking-[-0.02em] text-white drop-shadow-[0_2px_14px_rgba(11,15,23,0.55)]">
+              {t.hero.h1}
+            </h1>
+
+            <p className="mt-4 max-w-[54ch] text-sm leading-relaxed text-pearl/90 drop-shadow-[0_1px_10px_rgba(11,15,23,0.55)] sm:text-base lg:text-lg">
+              {t.hero.sub}
+            </p>
+
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-3.5">
+              <a
+                href="#booking"
+                className="btn-brand inline-flex min-h-12 w-full items-center justify-center rounded-lg px-7 text-sm font-semibold tracking-wide sm:w-auto sm:text-base"
+              >
+                {t.hero.ctaPrimary}
+              </a>
+              <a
+                href="#portfolio"
+                className="inline-flex min-h-12 w-full items-center justify-center rounded-lg border border-white/35 bg-midnight/35 px-7 text-sm font-semibold tracking-wide text-white backdrop-blur-sm transition-colors hover:border-cyan hover:bg-midnight/60 sm:w-auto sm:text-base"
+              >
+                {t.hero.ctaSecondary}
+              </a>
+            </div>
           </div>
 
-          {/* Signature DSR blue -> cyan accent rule */}
-          <div
-            aria-hidden="true"
-            className="dsr-accent-line mb-5 h-1 w-16 rounded-full"
-          />
-
-          <h1 className="hero-h1 font-serif font-medium tracking-[-0.02em] text-white drop-shadow-[0_2px_14px_rgba(11,15,23,0.55)]">
-            {t.hero.h1}
-          </h1>
-
-          <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-pearl/95 drop-shadow-[0_1px_10px_rgba(11,15,23,0.55)] sm:text-lg">
-            {t.hero.sub}
-          </p>
-
-          <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center sm:gap-4">
-            <a
-              href="#booking"
-              className="btn-brand inline-flex min-h-12 w-full items-center justify-center rounded-full px-7 text-sm font-semibold tracking-wide sm:w-auto sm:text-base"
+          {/* Slide frame index + caption (replaces bouncing scroll cue) */}
+          {!prefersReducedMotion && (
+            <div
+              aria-label="Hero slideshow progress"
+              className="hidden flex-col items-end gap-2 sm:flex"
             >
-              {t.hero.ctaPrimary}
-            </a>
-            <a
-              href="#portfolio"
-              className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-white/35 bg-midnight/35 px-7 text-sm font-semibold tracking-wide text-white backdrop-blur-md transition-colors hover:border-cyan hover:bg-midnight/60 sm:w-auto sm:text-base"
-            >
-              {t.hero.ctaSecondary}
-            </a>
-          </div>
+              <div className="flex items-center gap-2 text-xs font-medium tracking-[0.18em] uppercase text-pearl/80">
+                <span className="tabular-nums text-cyan">
+                  0{displayedIndex + 1}
+                </span>
+                <span className="text-white/35">/</span>
+                <span className="tabular-nums text-pearl/60">
+                  0{heroSlides.length}
+                </span>
+                {currentSlide.caption && (
+                  <>
+                    <span className="text-white/35">·</span>
+                    <span>{currentSlide.caption}</span>
+                  </>
+                )}
+              </div>
+              <div className="flex items-center gap-1.5">
+                {heroSlides.map((slide, idx) => (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    aria-label={`View hero photograph ${idx + 1}${slide.caption ? `: ${slide.caption}` : ""}`}
+                    aria-pressed={idx === displayedIndex}
+                    className="inline-flex h-8 w-7 items-center justify-center"
+                  >
+                    <span
+                      className={`block h-0.5 transition-all duration-300 ${
+                        idx === displayedIndex
+                          ? "w-7 bg-cyan"
+                          : "w-3 bg-white/40 hover:bg-white/75"
+                      }`}
+                    />
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </div>
-
-      {/* Subtle slide indicators + caption (desktop) */}
-      {!prefersReducedMotion && (
-        <div
-          aria-label="Hero slideshow progress"
-          className="absolute right-6 bottom-8 z-10 hidden flex-col items-end gap-1.5 sm:flex lg:right-8"
-        >
-          {currentSlide.caption && (
-            <span className="text-[11px] font-semibold tracking-[0.18em] uppercase text-pearl/75">
-              {currentSlide.caption}
-            </span>
-          )}
-          <div className="flex items-center gap-1.5">
-            {heroSlides.map((slide, idx) => (
-              <button
-                key={slide.id}
-                type="button"
-                onClick={() => setActiveIndex(idx)}
-                aria-label={`View hero photograph ${idx + 1}${slide.caption ? `: ${slide.caption}` : ""}`}
-                aria-pressed={idx === displayedIndex}
-                className="inline-flex h-10 w-7 items-center justify-center"
-              >
-                <span
-                  className={`block h-1 rounded-full transition-all duration-300 ${
-                    idx === displayedIndex
-                      ? "w-6 bg-cyan"
-                      : "w-2.5 bg-white/40 hover:bg-white/70"
-                  }`}
-                />
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Animated scroll cue — hidden when reduced motion is enabled */}
-      {!prefersReducedMotion && (
-        <a
-          href="#trust-strip"
-          aria-label="Scroll down to explore studio highlights"
-          className="absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-1 text-xs font-medium tracking-[0.2em] uppercase text-pearl/70 transition-colors hover:text-cyan sm:inline-flex"
-        >
-          <span>Scroll</span>
-          <span className="animate-bounce">
-            <ChevronDown className="h-4 w-4 text-sky" aria-hidden="true" />
-          </span>
-        </a>
-      )}
     </section>
   );
 }

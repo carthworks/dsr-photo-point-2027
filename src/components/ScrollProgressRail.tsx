@@ -14,7 +14,7 @@ const SECTIONS: SectionMeta[] = [
   { id: "portfolio", labelKey: "portfolio", dark: false },
   { id: "services", labelKey: "services", dark: false },
   { id: "about", labelKey: "about", dark: true },
-  { id: "reviews", labelKey: "reviews", dark: true },
+  { id: "reviews", labelKey: "reviews", dark: false },
   { id: "booking", labelKey: "contact", dark: false },
 ];
 

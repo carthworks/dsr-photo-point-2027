@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "^5.3.1",
+    "@fontsource-variable/noto-sans-tamil": "^5.3.1",
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
     "lucide-react": "^0.511.0",
     "motion": "^12.12.1",

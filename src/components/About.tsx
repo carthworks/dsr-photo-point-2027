@@ -13,13 +13,13 @@ export function About() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="surface-midnight bg-midnight py-20 text-pearl sm:py-28"
+      className="surface-midnight bg-midnight py-16 text-pearl sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          {/* Founder & crew on location — first on mobile, left on desktop */}
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          {/* Founder & crew on location — crisp print frame */}
           <div className="lg:col-span-5">
-            <figure className="relative overflow-hidden rounded-2xl border border-navy shadow-2xl">
+            <figure className="overflow-hidden rounded-md border border-navy bg-ink/40">
               <OptimizedImage
                 src={aboutAssets.portrait.src}
                 alt={aboutAssets.portrait.alt}
@@ -29,17 +29,16 @@ export function About() {
                 sizes="(max-width: 1024px) 100vw, 42vw"
                 className="h-auto w-full object-cover"
               />
-              <figcaption className="border-t border-navy bg-midnight/90 px-4 py-3 text-xs font-medium text-pearl/85">
+              <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-navy px-4 py-3 text-xs text-pearl/80">
                 <span className="font-semibold text-white">
                   {locale === "ta"
                     ? "முரளிதரன் & DSR குழுவினர்"
                     : "Muralidharan & DSR Team"}
                 </span>
-                <span className="mx-2 text-sky">·</span>
-                <span>
+                <span className="text-sky">
                   {locale === "ta"
-                    ? "கோயம்புத்தூர் நிகழ்வு படப்பிடிப்பில்"
-                    : "Behind the lens on location"}
+                    ? "கோயம்புத்தூர் படப்பிடிப்பில்"
+                    : "Behind the lens · Coimbatore"}
                 </span>
               </figcaption>
             </figure>
@@ -52,30 +51,27 @@ export function About() {
             </p>
             <h2
               id="about-heading"
-              className="mt-3 font-serif text-3xl font-medium tracking-tight text-white sm:text-5xl"
+              className="mt-2.5 font-serif text-3xl font-medium tracking-tight text-white sm:text-5xl"
             >
               {t.about.heading}
             </h2>
 
-            <div className="mt-6 max-w-[60ch] space-y-4 text-base leading-relaxed text-pearl/85 sm:text-lg">
+            <div className="mt-5 max-w-[58ch] space-y-4 text-base leading-relaxed text-pearl/85 sm:text-lg">
               <p>{t.about.p1}</p>
               <p>{t.about.p2}</p>
             </div>
 
-            {/* 3-step mini process */}
-            <ol className="mt-10 grid grid-cols-1 gap-4 border-t border-gold/30 pt-8 sm:grid-cols-3">
+            {/* Clean hairline-ruled 3-step timeline (replaces 3 nested boxes) */}
+            <ol className="mt-9 grid grid-cols-1 gap-6 border-t border-gold/30 pt-7 sm:grid-cols-3 sm:gap-8">
               {t.about.steps.map((item) => (
-                <li
-                  key={item.step}
-                  className="rounded-xl border border-navy bg-navy/25 p-5"
-                >
-                  <span className="text-xs font-semibold tracking-[0.2em] text-sky">
+                <li key={item.step} className="space-y-1.5">
+                  <span className="font-sans text-[11px] font-semibold tabular-nums tracking-[0.22em] text-sky">
                     {item.step}
                   </span>
-                  <h3 className="mt-2 font-serif text-xl font-medium text-white">
+                  <h3 className="font-serif text-xl font-medium text-white">
                     {item.title}
                   </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-pearl/75">
+                  <p className="text-sm leading-relaxed text-pearl/75">
                     {item.detail}
                   </p>
                 </li>
@@ -84,10 +80,8 @@ export function About() {
           </div>
         </div>
 
-        {/* Before / After colour grading slider */}
-        <div>
-          <BeforeAfter />
-        </div>
+        {/* Before / After colour grading showcase — unboxed, full editorial width */}
+        <BeforeAfter />
       </div>
     </section>
   );

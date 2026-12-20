@@ -61,6 +61,7 @@ export interface InquiryPayload {
   dateNotFixed?: boolean;
   duration?: ShootDuration | "";
   deliverables?: Deliverable[];
+  styleReferences?: string[];
   message?: string;
   meta?: InquiryMeta;
 }
@@ -226,6 +227,16 @@ export function buildWhatsAppMessage(data: InquiryPayload): string {
 
   if (data.deliverables && data.deliverables.length > 0) {
     details.push(`*Deliverables:* ${data.deliverables.join(", ")}`);
+  }
+
+  if (data.styleReferences && data.styleReferences.length > 0) {
+    const cleanRefs = data.styleReferences
+      .map((ref) => sanitizeText(ref, 80))
+      .filter(Boolean)
+      .slice(0, 5);
+    if (cleanRefs.length > 0) {
+      details.push(`*Style references:* ${cleanRefs.join(", ")}`);
+    }
   }
 
   const sections: string[] = [

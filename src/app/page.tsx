@@ -10,6 +10,7 @@ import { Portfolio } from "@/components/Portfolio";
 import { Services } from "@/components/Services";
 import { About } from "@/components/About";
 import { Testimonials } from "@/components/Testimonials";
+import { Faq } from "@/components/Faq";
 import { Booking } from "@/components/Booking";
 import { Footer } from "@/components/Footer";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
@@ -32,6 +33,7 @@ export default async function HomePage() {
             <Services />
             <About />
             <Testimonials />
+            <Faq />
             <Booking clientContext={clientContext} />
           </main>
           <Footer />

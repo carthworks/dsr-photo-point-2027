@@ -11,13 +11,13 @@ export function BeforeAfter() {
   const [position, setPosition] = useState(50);
 
   return (
-    <div className="mt-14 rounded-2xl border border-navy bg-midnight/60 p-4 sm:p-6">
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+    <div className="mt-14 border-t border-navy pt-12">
+      <div className="mb-5 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
         <div>
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-sky">
             {t.about.beforeAfterEyebrow}
           </p>
-          <h3 className="mt-1 font-serif text-2xl font-medium text-pearl">
+          <h3 className="mt-1.5 font-serif text-2xl font-medium text-pearl sm:text-3xl">
             {t.about.beforeAfterHeading}
           </h3>
         </div>
@@ -25,7 +25,7 @@ export function BeforeAfter() {
       </div>
 
       {/* PLACEHOLDER: Replace CSS-filter flattened preview with an authentic studio RAW vs graded image pair */}
-      <div className="relative aspect-[960/701] w-full select-none overflow-hidden rounded-xl border border-navy bg-ink">
+      <div className="relative aspect-[960/701] w-full touch-pan-y select-none overflow-hidden rounded-md border border-navy bg-ink">
         {/* After (Graded) — full base layer */}
         <OptimizedImage
           src={aboutAssets.beforeAfter.src}
@@ -63,13 +63,13 @@ export function BeforeAfter() {
         {/* Visible corner badges */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-3 left-3 rounded-full bg-ink/75 px-3 py-1 text-xs font-semibold tracking-wider uppercase text-pearl backdrop-blur-xs"
+          className="pointer-events-none absolute top-3 left-3 rounded-sm bg-ink/80 px-2.5 py-1 text-[11px] font-semibold tracking-wider uppercase text-pearl backdrop-blur-xs"
         >
           Before
         </span>
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute top-3 right-3 rounded-full bg-brand/90 px-3 py-1 text-xs font-semibold tracking-wider uppercase text-white backdrop-blur-xs"
+          className="pointer-events-none absolute top-3 right-3 rounded-sm bg-brand/90 px-2.5 py-1 text-[11px] font-semibold tracking-wider uppercase text-white backdrop-blur-xs"
         >
           After
         </span>
@@ -87,7 +87,7 @@ export function BeforeAfter() {
           </div>
         </div>
 
-        {/* Accessible native range input covers the frame for smooth pointer, touch, and keyboard control */}
+        {/* Accessible native range input with touch-pan-y so vertical page scroll is never hijacked */}
         <input
           type="range"
           min={0}
@@ -99,7 +99,7 @@ export function BeforeAfter() {
           aria-valuenow={position}
           aria-valuetext={`${position}% Before, ${100 - position}% After`}
           onChange={(e) => setPosition(Number(e.target.value))}
-          className="absolute inset-0 z-20 h-full w-full cursor-ew-resize opacity-0 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-cyan"
+          className="absolute inset-0 z-20 h-full w-full touch-pan-y cursor-ew-resize opacity-0 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-cyan"
         />
       </div>
     </div>

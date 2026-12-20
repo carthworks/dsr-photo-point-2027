@@ -1,237 +1,107 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, ExternalLink, Star } from "lucide-react";
-import { useReducedMotion } from "motion/react";
+import React from "react";
+import { ArrowUpRight, Star } from "lucide-react";
 import { site } from "@/content/site";
 import { testimonials } from "@/content/testimonials";
 import { useLanguage } from "@/components/LanguageContext";
 
-const AUTO_ADVANCE_MS = 6500;
-
 export function Testimonials() {
   const { t } = useLanguage();
-  const prefersReducedMotion = useReducedMotion();
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-  const touchStartXRef = useRef<number | null>(null);
-
-  const count = testimonials.length;
-
-  const goPrev = useCallback(() => {
-    setActiveIndex((prev) => (prev - 1 + count) % count);
-  }, [count]);
-
-  const goNext = useCallback(() => {
-    setActiveIndex((prev) => (prev + 1) % count);
-  }, [count]);
-
-  useEffect(() => {
-    if (prefersReducedMotion || isPaused) return;
-    const timer = window.setInterval(goNext, AUTO_ADVANCE_MS);
-    return () => window.clearInterval(timer);
-  }, [prefersReducedMotion, isPaused, goNext]);
-
-  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    touchStartXRef.current = e.touches[0]?.clientX ?? null;
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (touchStartXRef.current === null) return;
-    const endX = e.changedTouches[0]?.clientX ?? touchStartXRef.current;
-    const delta = endX - touchStartXRef.current;
-    touchStartXRef.current = null;
-    if (Math.abs(delta) >= 45) {
-      if (delta > 0) goPrev();
-      else goNext();
-    }
-  };
-
-  const current = testimonials[activeIndex];
 
   return (
     <section
       id="reviews"
       aria-labelledby="reviews-heading"
-      className="surface-midnight border-t border-gold/25 bg-midnight py-20 text-pearl sm:py-28"
+      className="border-t border-espresso/12 bg-[#F3EFE8] py-16 text-espresso sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-end">
-          <div>
-            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-sky">
+        {/* Asymmetric editorial split: oversized architectural rating left, hairline highlights right */}
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
+          <div className="lg:col-span-4">
+            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-royal">
               {t.reviews.eyebrow}
             </p>
             <h2
               id="reviews-heading"
-              className="mt-3 font-serif text-3xl font-medium tracking-tight text-white sm:text-5xl"
+              className="mt-2.5 font-serif text-3xl font-medium tracking-tight text-espresso sm:text-4xl"
             >
               {t.reviews.heading}
             </h2>
-          </div>
 
-          <a
-            href={site.links.googleMaps}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex items-center gap-4 rounded-2xl border border-navy bg-navy/30 px-6 py-4 transition-colors hover:border-cyan/60"
-          >
-            <div>
-              <div className="flex items-baseline gap-1.5">
-                <span className="font-serif text-4xl font-medium text-white">
+            <div className="mt-8 border-t border-espresso/15 pt-6">
+              <div className="flex items-baseline gap-2">
+                <span className="font-serif text-7xl font-medium leading-none tracking-tight text-espresso sm:text-8xl">
                   {site.rating.value.toFixed(1)}
                 </span>
-                <span className="text-base text-pearl/65">/ 5</span>
+                <span className="text-lg font-medium text-espresso/55">/ 5</span>
               </div>
+
               <div
-                className="mt-1 flex items-center gap-1"
+                className="mt-3 flex items-center gap-1"
                 aria-label={`${site.rating.value} out of 5 stars`}
               >
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star
                     key={i}
-                    className="h-4 w-4 fill-gold text-gold"
+                    className="h-4.5 w-4.5 fill-gold text-gold"
                     aria-hidden="true"
                   />
                 ))}
               </div>
-            </div>
-            <div className="border-l border-navy pl-4">
-              <p className="text-sm font-semibold text-white">
+
+              <p className="mt-2 text-sm font-medium text-espresso/75">
                 {site.rating.count} {t.reviews.onGoogleMaps}
               </p>
-              <p className="mt-0.5 inline-flex items-center gap-1 text-xs text-sky group-hover:text-cyan">
-                <span>{t.reviews.viewListing}</span>
-                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-              </p>
-            </div>
-          </a>
-        </div>
 
-        {/* Accessible carousel */}
-        <div
-          role="region"
-          aria-roledescription="carousel"
-          aria-label="What clients highlight about DSR Photo Point"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-          onFocusCapture={() => setIsPaused(true)}
-          onBlurCapture={() => setIsPaused(false)}
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
-          className="mt-12"
-        >
-          {/* Desktop 3-column overview + active highlight; Mobile single swipeable card */}
-          <div className="hidden grid-cols-3 gap-6 lg:grid">
-            {testimonials.map((item, idx) => {
-              const isActive = idx === activeIndex;
-              return (
-                <article
-                  key={item.id}
-                  onClick={() => setActiveIndex(idx)}
-                  className={`cursor-pointer rounded-2xl border p-8 transition-all duration-300 ${
-                    isActive
-                      ? "border-sky/70 bg-navy/45 shadow-[0_14px_34px_-18px_rgba(53,231,253,0.35)]"
-                      : "border-navy bg-navy/20 opacity-85 hover:border-sky/40 hover:opacity-100"
-                  }`}
-                >
-                  <div className="mb-5 h-0.5 w-10 bg-gold/60" aria-hidden="true" />
-                  <h3 className="font-serif text-2xl font-medium text-white">
+              <a
+                href={site.links.googleMaps}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-royal underline-offset-4 transition-colors hover:text-brand hover:underline"
+              >
+                <span>{t.reviews.viewListing}</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+          {/* Hairline-separated editorial list — zero redundant cards or desktop carousel chrome */}
+          <div className="divide-y divide-espresso/15 border-t border-espresso/15 lg:col-span-8 lg:border-t-0">
+            {testimonials.map((item, idx) => (
+              <article
+                key={item.id}
+                className="grid grid-cols-1 gap-3 py-7 first:pt-7 sm:grid-cols-12 sm:gap-6 lg:first:pt-0"
+              >
+                <div className="sm:col-span-1">
+                  <span className="font-sans text-xs font-semibold tabular-nums tracking-[0.2em] text-royal">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                </div>
+                <div className="sm:col-span-11">
+                  <h3 className="font-serif text-2xl font-medium text-espresso">
                     {item.theme}
                   </h3>
                   {item.quote ? (
                     <>
-                      <p className="mt-4 text-base leading-relaxed text-pearl/85">
+                      <p className="mt-2.5 max-w-[56ch] text-base leading-relaxed text-espresso/80">
                         &ldquo;{item.quote}&rdquo;
                       </p>
                       {item.name && (
-                        <p className="mt-5 text-sm font-semibold text-sky">
+                        <p className="mt-3 text-sm font-semibold text-royal">
                           {item.name}
                           {item.event ? ` · ${item.event}` : ""}
                         </p>
                       )}
                     </>
                   ) : (
-                    <p className="mt-4 text-base leading-relaxed text-pearl/80">
+                    <p className="mt-2.5 max-w-[56ch] text-base leading-relaxed text-espresso/75">
                       {item.summary}
                     </p>
                   )}
-                </article>
-              );
-            })}
-          </div>
-
-          {/* Mobile & tablet single active slide */}
-          <div className="lg:hidden" aria-live="polite">
-            <article
-              key={current.id}
-              className="rounded-2xl border border-sky/50 bg-navy/35 p-7 transition-opacity duration-300"
-            >
-              <div className="mb-4 h-0.5 w-10 bg-gold/60" aria-hidden="true" />
-              <h3 className="font-serif text-2xl font-medium text-white">
-                {current.theme}
-              </h3>
-              {current.quote ? (
-                <>
-                  <p className="mt-3 text-base leading-relaxed text-pearl/85">
-                    &ldquo;{current.quote}&rdquo;
-                  </p>
-                  {current.name && (
-                    <p className="mt-4 text-sm font-semibold text-sky">
-                      {current.name}
-                      {current.event ? ` · ${current.event}` : ""}
-                    </p>
-                  )}
-                </>
-              ) : (
-                <p className="mt-3 text-base leading-relaxed text-pearl/80">
-                  {current.summary}
-                </p>
-              )}
-            </article>
-          </div>
-
-          {/* Controls: arrows + pagination dots */}
-          <div className="mt-8 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-2" role="tablist" aria-label="Choose highlight slide">
-              {testimonials.map((item, idx) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={idx === activeIndex}
-                  aria-label={`Show ${item.theme}`}
-                  onClick={() => setActiveIndex(idx)}
-                  className="inline-flex h-11 w-9 items-center justify-center"
-                >
-                  <span
-                    className={`block h-1.5 rounded-full transition-all duration-300 ${
-                      idx === activeIndex
-                        ? "w-7 bg-cyan"
-                        : "w-2.5 bg-navy hover:bg-sky/70"
-                    }`}
-                  />
-                </button>
-              ))}
-            </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={goPrev}
-                aria-label="Previous highlight"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-navy text-pearl transition-colors hover:border-cyan hover:text-cyan"
-              >
-                <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={goNext}
-                aria-label="Next highlight"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-navy text-pearl transition-colors hover:border-cyan hover:text-cyan"
-              >
-                <ChevronRight className="h-5 w-5" aria-hidden="true" />
-              </button>
-            </div>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </div>

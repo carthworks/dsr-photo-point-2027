@@ -2,18 +2,53 @@
 
 import React, { createContext, useCallback, useContext, useState } from "react";
 import type { ShootType } from "@/lib/whatsapp";
+import type { PortfolioCategory } from "@/content/portfolio";
 
 interface BookingContextValue {
   selectedTypes: ShootType[];
   setSelectedTypes: React.Dispatch<React.SetStateAction<ShootType[]>>;
   toggleShootType: (type: ShootType) => void;
   selectShootTypesAndScroll: (types: ShootType[]) => void;
+  activePortfolioCategory: PortfolioCategory;
+  setActivePortfolioCategory: React.Dispatch<
+    React.SetStateAction<PortfolioCategory>
+  >;
+  selectPortfolioCategoryAndScroll: (category: PortfolioCategory) => void;
+  savedReferences: string[];
+  toggleSavedReference: (title: string) => boolean;
+  clearSavedReferences: () => void;
 }
+
+const MAX_SAVED_REFERENCES = 5;
 
 const BookingContext = createContext<BookingContextValue | null>(null);
 
 export function BookingProvider({ children }: { children: React.ReactNode }) {
   const [selectedTypes, setSelectedTypes] = useState<ShootType[]>([]);
+  const [activePortfolioCategory, setActivePortfolioCategory] =
+    useState<PortfolioCategory>("All");
+  const [savedReferences, setSavedReferences] = useState<string[]>([]);
+
+  const toggleSavedReference = useCallback((title: string): boolean => {
+    let added = false;
+    setSavedReferences((prev) => {
+      if (prev.includes(title)) {
+        added = false;
+        return prev.filter((item) => item !== title);
+      }
+      if (prev.length >= MAX_SAVED_REFERENCES) {
+        added = false;
+        return prev;
+      }
+      added = true;
+      return [...prev, title];
+    });
+    return added;
+  }, []);
+
+  const clearSavedReferences = useCallback(() => {
+    setSavedReferences([]);
+  }, []);
 
   const toggleShootType = useCallback((type: ShootType) => {
     setSelectedTypes((prev) =>
@@ -38,6 +73,19 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  const selectPortfolioCategoryAndScroll = useCallback(
+    (category: PortfolioCategory) => {
+      setActivePortfolioCategory(category);
+      if (typeof document !== "undefined") {
+        const portfolioEl = document.getElementById("portfolio");
+        if (portfolioEl) {
+          portfolioEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    },
+    []
+  );
+
   return (
     <BookingContext.Provider
       value={{
@@ -45,6 +93,12 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
         setSelectedTypes,
         toggleShootType,
         selectShootTypesAndScroll,
+        activePortfolioCategory,
+        setActivePortfolioCategory,
+        selectPortfolioCategoryAndScroll,
+        savedReferences,
+        toggleSavedReference,
+        clearSavedReferences,
       }}
     >
       {children}
@@ -58,4 +112,11 @@ export function useBooking(): BookingContextValue {
     throw new Error("useBooking must be used within a BookingProvider");
   }
   return ctx;
+}
+
+/**
+ * Optional hook for components that may render standalone in unit tests without BookingProvider.
+ */
+export function useOptionalBooking(): BookingContextValue | null {
+  return useContext(BookingContext);
 }

@@ -118,7 +118,14 @@ export function Booking({
 }: {
   clientContext?: ServerClientContext;
 }) {
-  const { selectedTypes, setSelectedTypes, toggleShootType } = useBooking();
+  const {
+    selectedTypes,
+    setSelectedTypes,
+    toggleShootType,
+    savedReferences,
+    toggleSavedReference,
+    clearSavedReferences,
+  } = useBooking();
   const { locale, t } = useLanguage();
   const { showToast } = useToast();
   const clientMeta = useSyncExternalStore(
@@ -201,6 +208,7 @@ export function Booking({
     dateNotFixed,
     duration,
     deliverables,
+    styleReferences: savedReferences,
     message,
   };
 
@@ -285,6 +293,7 @@ export function Booking({
     setDateNotFixed(false);
     setDuration("");
     setDeliverables([]);
+    clearSavedReferences();
     setMessage("");
     setTouched({});
     setErrors({});
@@ -942,6 +951,33 @@ export function Booking({
                         </p>
                       )}
                     </div>
+
+                    {/* Shortlisted portfolio style references (if any) */}
+                    {savedReferences.length > 0 && (
+                      <div className="rounded-lg border border-brand/20 bg-brand/5 px-3.5 py-2.5">
+                        <p className="text-[11px] font-semibold tracking-[0.16em] uppercase text-royal">
+                          {locale === "ta"
+                            ? "தேர்ந்தெடுத்த விருப்பப் பாணிகள்"
+                            : "Saved Style References"}
+                        </p>
+                        <div className="mt-2 flex flex-wrap gap-1.5">
+                          {savedReferences.map((refTitle) => (
+                            <button
+                              key={refTitle}
+                              type="button"
+                              onClick={() => toggleSavedReference(refTitle)}
+                              aria-label={`Remove ${refTitle} from style references`}
+                              className="inline-flex items-center gap-1.5 rounded-md border border-brand/25 bg-white px-2.5 py-1 text-xs font-medium text-espresso transition-colors hover:border-rose-400 hover:text-rose-700"
+                            >
+                              <span>{refTitle}</span>
+                              <span aria-hidden="true" className="text-espresso/45">
+                                ×
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
 
                     {/* Compact Live WhatsApp message preview + one-tap Copy */}
                     <div className="rounded-xl border border-espresso/12 bg-ivory/75 px-3.5 py-2.5">
